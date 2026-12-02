@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  AlertCircle,
+  ArrowDown,
   ArrowRight,
   Check,
   Coins,
@@ -10,6 +10,7 @@ import {
   Repeat,
   ShieldCheck,
   Timer,
+  X,
   type LucideIcon,
 } from "lucide-react";
 import Header from "@/components/Header";
@@ -27,6 +28,33 @@ import CtaBanner from "@/components/ui/CtaBanner";
 import { productHome as p } from "@/lib/site-content";
 
 const ICONS: Record<string, LucideIcon> = { Database, MessagesSquare, ShieldCheck, Repeat, Coins, Timer };
+const nv = p.nowVsWith;
+const hw = p.howItWorks;
+
+function DiagramBox({ title, items }: { title: string; items: readonly string[] }) {
+  return (
+    <div className="rounded-2xl border border-rule bg-surface p-6">
+      <p className="font-display font-bold text-lg text-ink tracking-tight mb-5">{title}</p>
+      <ul className="flex flex-wrap gap-2">
+        {items.map((i) => (
+          <li key={i} className="rounded-full border border-rule bg-surface-2 px-3 py-1.5 text-sm text-ink-soft">
+            {i}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function DiagramArrow({ label }: { label?: string }) {
+  return (
+    <div className="flex lg:flex-col items-center justify-center gap-2 py-1 text-brand" aria-hidden="true">
+      {label ? <span className="font-mono text-xs font-semibold tracking-wider">{label}</span> : null}
+      <ArrowDown className="w-5 h-5 lg:hidden" />
+      <ArrowRight className="w-5 h-5 hidden lg:block" />
+    </div>
+  );
+}
 
 export default function Home() {
   return (
@@ -36,18 +64,65 @@ export default function Home() {
         <FaqSchema items={[...p.faq.items]} />
         <Hero />
 
-        <SectionShell variant="white" eyebrow={p.problems.eyebrow} heading={p.problems.heading}>
-          <ul className="grid md:grid-cols-2 gap-x-12 gap-y-5 max-w-5xl">
-            {p.problems.items.map((item) => (
-              <Reveal as="li" key={item} className="flex items-start gap-4 border-t border-rule pt-5">
-                <AlertCircle className="w-5 h-5 text-brand shrink-0 mt-0.5" aria-hidden="true" />
-                <p className="text-ink-soft leading-relaxed">{item}</p>
-              </Reveal>
-            ))}
-          </ul>
+        <SectionShell variant="white" eyebrow={nv.eyebrow} heading={nv.heading} intro={nv.intro}>
+          <div className="grid lg:grid-cols-2 gap-6">
+            <Reveal className="rounded-2xl border border-rule bg-canvas p-6 md:p-8">
+              <p className="eyebrow text-ink-muted mb-5">{nv.now.label}</p>
+              <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-ink/90 px-4 py-3 text-surface mb-5">
+                {nv.question}
+              </p>
+              <ul className="space-y-3">
+                {nv.now.answers.map((a) => (
+                  <li key={a.who} className="max-w-[90%] rounded-2xl rounded-bl-md border border-rule bg-surface px-4 py-3">
+                    <span className="block text-xs font-semibold text-ink-muted mb-1">{a.who}</span>
+                    <span className="text-ink-soft">{a.text}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 flex items-start gap-3 text-ink-soft leading-relaxed">
+                <X className="w-5 h-5 text-ink-muted shrink-0 mt-0.5" aria-hidden="true" />
+                {nv.now.note}
+              </p>
+            </Reveal>
+            <Reveal delay={80} className="rounded-2xl border border-brand/30 bg-brand-soft/40 p-6 md:p-8">
+              <p className="eyebrow eyebrow-brand mb-5">{nv.with.label}</p>
+              <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-brand px-4 py-3 text-brand-ink mb-5">
+                {nv.question}
+              </p>
+              <div className="max-w-[90%] rounded-2xl rounded-bl-md border border-brand/20 bg-surface px-4 py-3">
+                <p className="text-ink leading-relaxed mb-2">{nv.with.answer}</p>
+                <p className="text-xs text-ink-muted">Bron: {nv.with.source}</p>
+              </div>
+              <p className="mt-6 flex items-start gap-3 text-ink-soft leading-relaxed">
+                <Check className="w-5 h-5 text-brand shrink-0 mt-0.5" aria-hidden="true" />
+                {nv.with.note}
+              </p>
+            </Reveal>
+          </div>
         </SectionShell>
 
-        <SectionShell variant="canvas" eyebrow={p.benefits.eyebrow} heading={p.benefits.heading}>
+        <SectionShell variant="canvas" eyebrow={hw.eyebrow} heading={hw.heading} intro={hw.intro}>
+          <Reveal className="grid lg:grid-cols-[1fr_auto_1.2fr_auto_1fr] items-stretch gap-4 lg:gap-3">
+            <DiagramBox title={hw.sources.title} items={hw.sources.items} />
+            <DiagramArrow />
+            <div className="rounded-2xl border border-brand/40 bg-surface p-6 shadow-lg shadow-brand/10">
+              <p className="font-display font-bold text-lg text-ink tracking-tight">{hw.platform.title}</p>
+              <p className="eyebrow eyebrow-brand mt-1 mb-5">{hw.platform.subtitle}</p>
+              <ul className="space-y-2.5">
+                {hw.platform.items.map((i) => (
+                  <li key={i} className="flex items-center gap-3 text-ink-soft">
+                    <Check className="w-4 h-4 text-brand shrink-0" aria-hidden="true" />
+                    {i}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <DiagramArrow label={hw.link} />
+            <DiagramBox title={hw.ai.title} items={hw.ai.items} />
+          </Reveal>
+        </SectionShell>
+
+        <SectionShell variant="white" eyebrow={p.benefits.eyebrow} heading={p.benefits.heading}>
           <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12">
             {p.benefits.items.map((b, i) => {
               const Icon = ICONS[b.icon];

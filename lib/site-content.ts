@@ -59,17 +59,56 @@ export const hero = {
     label: "Werkt in elk AI-model dat MCP ondersteunt",
     items: ["ChatGPT", "Microsoft Copilot", "Claude", "Gemini", "Mistral"],
   },
-  // Illustrative chat in the hero. Labelled as example; figures are not client data.
+  // Clickable chat demo in the hero. Labelled as example; figures are not client data.
   chat: {
     label: "Voorbeeld",
-    question: "Wat is onze brutomarge per verkoopkanaal deze maand, vergeleken met vorige maand?",
-    answerIntro: "Op basis van je ERP en boekhouding, bijgewerkt vannacht om 04:00:",
-    rows: [
-      { label: "Webshop", value: "58%", delta: "+2 pt" },
-      { label: "Zakelijke klanten", value: "41%", delta: "−1 pt" },
-      { label: "Marketplaces", value: "33%", delta: "0 pt" },
+    hint: "Kies een vraag",
+    examples: [
+      {
+        short: "Marge per kanaal",
+        question: "Wat is onze brutomarge per verkoopkanaal deze maand, vergeleken met vorige maand?",
+        rows: [
+          { label: "Webshop", value: "58%", delta: "+2 pt" },
+          { label: "Zakelijke klanten", value: "41%", delta: "−1 pt" },
+          { label: "Marketplaces", value: "33%", delta: "0 pt" },
+        ],
+        conclusion: "De daling bij zakelijke klanten komt vooral door hogere kortingen op twee grote orders.",
+        source: "ERP en boekhouding · bijgewerkt vannacht",
+      },
+      {
+        short: "Kosten",
+        question: "Welke kosten waren vorige maand hoger dan gemiddeld dit jaar?",
+        rows: [
+          { label: "Transport", value: "€ 18.400", delta: "+32%" },
+          { label: "Marketing", value: "€ 26.100", delta: "+21%" },
+          { label: "Inhuur personeel", value: "€ 9.800", delta: "+15%" },
+        ],
+        conclusion: "Transport stijgt door extra spoedleveringen in de laatste week van de maand.",
+        source: "Exact Online · grootboek",
+      },
+      {
+        short: "Voorraad",
+        question: "Welke orders wachten nog op voorraad?",
+        rows: [
+          { label: "Open orders", value: "37", delta: "" },
+          { label: "Wachten op voorraad", value: "12", delta: "" },
+          { label: "Langst wachtend", value: "9 dagen", delta: "" },
+        ],
+        conclusion: "Acht van de twaalf wachten op hetzelfde artikel. De inkooporder daarvoor komt donderdag binnen.",
+        source: "ERP · orders en voorraad",
+      },
+      {
+        short: "Advertenties",
+        question: "Wat levert elke euro aan advertenties per kanaal op?",
+        rows: [
+          { label: "Google Ads", value: "€ 5,10", delta: "+0,30" },
+          { label: "Meta", value: "€ 3,40", delta: "−0,60" },
+          { label: "Marketplace-advertenties", value: "€ 2,20", delta: "0,00" },
+        ],
+        conclusion: "Meta levert al drie maanden minder op. Google Ads haalt per euro de meeste omzet.",
+        source: "Advertentieplatforms en webshop",
+      },
     ],
-    answerOutro: "De daling bij zakelijke klanten komt vooral door hogere kortingen op twee grote orders.",
   },
 } as const;
 
@@ -147,15 +186,40 @@ export const projects = {
 // Product homepage sections. Example questions are derived from real usage at
 // DrWorker (MCP audit log, Nov 2026), rewritten without names or amounts.
 export const productHome = {
-  problems: {
+  nowVsWith: {
     eyebrow: "Herkenbaar?",
-    heading: "Je cijfers staan overal, behalve waar je ze nodig hebt.",
-    items: [
-      "Omzet in het ERP, kosten in de boekhouding, orders in de webshop. Elk systeem vertelt een deel van het verhaal.",
-      "Elke vraag wordt een Excel-export, of wachten op iemand die er tijd voor heeft.",
-      "Dashboards beantwoorden de vragen van vorig jaar. Voor een nieuwe vraag moet er weer iets gebouwd worden.",
-      "AI-tools zijn er al, maar ze kennen je eigen cijfers niet.",
-    ],
+    heading: "Eén vraag, drie antwoorden.",
+    intro: "Je cijfers staan in het ERP, de boekhouding en de webshop. Elk systeem vertelt een deel van het verhaal.",
+    question: "Wat was onze marge vorige maand?",
+    now: {
+      label: "Nu",
+      answers: [
+        { who: "Finance", text: "38%, volgens de boekhouding." },
+        { who: "Sales", text: "44%, volgens het ERP." },
+        { who: "Controller", text: "Ik zoek het uit. Donderdag heb je een Excel." },
+      ],
+      note: "Drie systemen, drie definities. En de volgende vraag begint weer bij nul.",
+    },
+    with: {
+      label: "Met DC Data",
+      answer: "40,6% vorige maand: omzet uit het ERP min inkoopwaarde en retouren, zoals jullie marge hebben vastgelegd.",
+      source: "ERP, boekhouding en retourplatform",
+      note: "Eén definitie, vastgelegd bij de intake. Iedereen krijgt hetzelfde antwoord, binnen een paar seconden.",
+    },
+  },
+  howItWorks: {
+    eyebrow: "Zo werkt het",
+    heading: "Je systemen, jouw platform, jouw AI-tool.",
+    intro:
+      "Wij koppelen je systemen aan één dataplatform in je eigen cloud. Je AI-tool praat met dat platform via MCP, de open standaard voor AI-koppelingen.",
+    sources: { title: "Je systemen", items: ["ERP", "Boekhouding", "Webshop", "CRM", "Marketing", "Excel"] },
+    platform: {
+      title: "Jouw dataplatform",
+      subtitle: "In je eigen cloud",
+      items: ["Alle bronnen gekoppeld", "Vaste definities", "Rechten per rol", "Automatisch ververst"],
+    },
+    ai: { title: "Je AI-tool", items: ["ChatGPT", "Microsoft Copilot", "Claude", "Gemini", "Mistral"] },
+    link: "MCP",
   },
   benefits: {
     eyebrow: "Wat je krijgt",
@@ -405,6 +469,15 @@ export const contactSection = {
   eyebrow: "Plan een intake",
   heading: "Mail ons of stuur Dennis een bericht via LinkedIn.",
   intro: "Vertel welke systemen je gebruikt en welke vragen je nu niet snel beantwoord krijgt. Dan plannen we een intake van 30 minuten.",
+  person: {
+    name: "Dennis van Burg",
+    role: "Oprichter DC Data Consultancy",
+    image: "/images/profile-dennis.png",
+  },
+  promises: [
+    "Je krijgt zo snel mogelijk antwoord.",
+    "Na de intake krijg je een voorstel: welke bronnen, welke vragen en wat het kost.",
+  ],
 } as const;
 
 export const finalCta = {
