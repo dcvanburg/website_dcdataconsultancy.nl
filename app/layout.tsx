@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     template: "%s | DC Data Consultancy",
   },
   description:
-    "Wij brengen je ERP, boekhouding, webshop en CRM samen op één plek, in je eigen cloud of als dienst, zodat je vragen kunt stellen in ChatGPT, Copilot of Claude. Live binnen 2 weken.",
+    "Wij brengen je ERP, boekhouding, webshop en CRM samen op één plek, in je eigen cloud of als dienst, zodat je vragen stelt in ChatGPT, Copilot of Claude en sneller betere keuzes maakt. Live binnen 2 weken.",
   keywords: [
     "chatten met je data",
     "AI op eigen bedrijfsdata",

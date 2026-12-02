@@ -70,7 +70,7 @@ export const hero = {
   badge: "AI OP JE EIGEN BEDRIJFSDATA",
   heading: "Chat met al je bedrijfsdata.",
   subheading:
-    "Wij brengen je ERP, boekhouding, webshop en CRM samen op één plek, in je eigen cloud of bij ons. Daarna stel je je vragen gewoon in ChatGPT, Copilot of Claude. Live binnen 2 weken.",
+    "Wij brengen je ERP, boekhouding, webshop en CRM samen op één plek, in je eigen cloud of bij ons. Daarna stel je je vragen gewoon in ChatGPT, Copilot of Claude. Zo maak je sneller betere keuzes. Live binnen 2 weken.",
   primaryCta: { label: "Plan een intake", href: "/#contact" },
   secondaryCta: { label: "Bekijk voorbeeldvragen", href: "/voorbeelden" },
   trustBar: {
@@ -352,7 +352,7 @@ export const productHome = {
     cta: { label: "Bekijk de mogelijkheden", href: "/inhuren" },
   },
   cta: {
-    heading: "Voor bedrijven die vooruit willen, en weten dat dat begint bij hun eigen data.",
+    heading: "Sneller betere keuzes, op basis van je eigen data.",
     subheading:
       "Een intake van 30 minuten: welke bronnen, welke vragen, en wat er binnen 2 weken live kan staan.",
     cta: { label: "Plan een intake", href: "/#contact" },
@@ -912,7 +912,7 @@ export const aboutPage = {
     // Two lines; U+2060 word joiner stops the browser breaking "Hands-on" at the hyphen.
     heading: ["Senior data specialist.", "Hands-\u2060on, met oog voor de business."],
     intro:
-      "Sinds 2016 werk ik in data, sinds 2021 met DC Data Consultancy. Ik ontwerp, bouw en denk mee over wat de business nodig heeft.",
+      "Sinds 2016 werk ik in data, sinds 2021 met DC Data Consultancy. Het doel is altijd hetzelfde: dat je sneller betere keuzes maakt op basis van je eigen data, en zo je bedrijf beter stuurt.",
   },
   story: [
     {
@@ -985,7 +985,7 @@ export const aboutPage = {
 
 export const footer = {
   tagline:
-    "AI op je eigen bedrijfsdata. Al je bronnen op één plek, in jouw cloud of de onze. Ook in te huren als data-specialist.",
+    "AI op je eigen bedrijfsdata, zodat je sneller betere keuzes maakt. Al je bronnen op één plek, in jouw cloud of de onze. Ook in te huren als data-specialist.",
   linkedinUrl: siteConfig.linkedin,
   copyright: siteConfig.copyright,
 } as const;

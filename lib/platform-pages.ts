@@ -31,7 +31,7 @@ export const platformPages: readonly PlatformPage[] = [
       eyebrow: "Het dataplatform",
       heading: "Al je bedrijfsdata op één plek. Klaar voor AI.",
       subheading:
-        "Wij koppelen je ERP, boekhouding, webshop, CRM en andere bronnen aan één platform. Met vaste definities, rechten per rol en elke nacht verse data. Daarop bouwen we wat je nodig hebt: chat, prognoses, rapportages of een eigen app.",
+        "Wij koppelen je ERP, boekhouding, webshop, CRM en andere bronnen aan één platform. Met vaste definities, rechten per rol en elke nacht verse data. Daarop bouwen we wat je nodig hebt: chat, prognoses, rapportages of een eigen app. Zodat je sneller betere keuzes maakt en je bedrijf stuurt op cijfers die kloppen.",
     },
     problems: {
       heading: "Herkenbaar?",
