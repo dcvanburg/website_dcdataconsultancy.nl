@@ -48,3 +48,6 @@ docs/cv-dennis.pdf
 
 # graphify knowledge graph (local only)
 graphify-out/
+
+# concurrentie-analyses: lokaal houden, repo is public
+/docs/concurrentie/

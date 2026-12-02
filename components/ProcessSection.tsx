@@ -19,7 +19,7 @@ export default function ProcessSection() {
           </Reveal>
         </div>
 
-        <ol className="relative grid md:grid-cols-4 gap-10 md:gap-6">
+        <ol className="relative grid md:grid-cols-3 gap-10 md:gap-6">
           <div
             aria-hidden="true"
             className="hidden md:block absolute top-6 left-12 right-12 h-px bg-rule"
@@ -42,6 +42,10 @@ export default function ProcessSection() {
             </Reveal>
           ))}
         </ol>
+
+        <Reveal as="p" className="mt-14 max-w-3xl border-t border-rule pt-6 text-ink-soft leading-relaxed">
+          {processSection.note}
+        </Reveal>
       </div>
     </section>
   );

@@ -6,6 +6,7 @@ const baseUrl = siteConfig.url;
 
 const staticPages = [
   { path: "/", priority: 1.0, changeFrequency: "weekly" as const },
+  { path: "/voorbeelden", priority: 0.9, changeFrequency: "monthly" as const },
   { path: "/diensten", priority: 0.95, changeFrequency: "monthly" as const },
   { path: "/diensten/data-engineering", priority: 0.95, changeFrequency: "monthly" as const },
   { path: "/diensten/data-analytics", priority: 0.85, changeFrequency: "monthly" as const },

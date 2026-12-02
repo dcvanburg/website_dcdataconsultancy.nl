@@ -1,5 +1,6 @@
 // Central content file — single source of truth for all copy.
-// Positioning: Senior Data Engineering Consultancy serving all of NL.
+// Positioning (2026-12): product first, AI on your own company data.
+// Freelance hourly work (data/analytics/AI engineer, data analist) is secondary.
 // DC Data Consultancy: actief sinds 2021, ervaring sinds 2016.
 
 export const siteConfig = {
@@ -7,7 +8,7 @@ export const siteConfig = {
   shortName: "DC Data",
   tagline: "Senior Data Consultancy",
   proposition:
-    "Freelance senior data specialist. Ik bouw de dataplatforms waar BI, analytics en AI op kunnen vertrouwen, omdat zonder die fundering elke AI-pilot op ruis strandt.",
+    "Wij brengen al je bedrijfsdata samen in je eigen cloud, zodat je vragen kunt stellen in ChatGPT, Copilot of Claude. Live binnen 2 weken.",
   url: "https://www.dcdataconsultancy.nl",
   email: "dennis@dcdataconsultancy.nl",
   linkedin: "https://www.linkedin.com/in/dennisvanburg/",
@@ -36,6 +37,7 @@ export const footerNav = {
     { label: "AI-interface (MCP & semantic layer)", href: "/diensten/ai-interface" },
   ],
   bedrijf: [
+    { label: "Voorbeelden", href: "/voorbeelden" },
     { label: "Over Dennis", href: "/over-dennis" },
     { label: "Insights", href: "/blog" },
     { label: "Contact", href: "/#contact" },
@@ -47,49 +49,28 @@ export const footerNav = {
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const hero = {
-  badge: "SENIOR DATA ENGINEERING & AI · NL",
-  heading: "Je data klaar voor AI.",
+  badge: "AI OP JE EIGEN BEDRIJFSDATA",
+  heading: "Chat met al je bedrijfsdata.",
   subheading:
-    "Freelance senior data engineer. Ik zorg ervoor dat jij AI kunt gebruiken op je eigen data.",
-  primaryCta: { label: "Plan een kennismaking", href: "/#contact" },
-  secondaryCta: { label: "Bekijk de diensten", href: "/diensten" },
+    "Wij brengen je ERP, boekhouding, webshop en CRM samen op één plek, in je eigen cloud. Daarna stel je je vragen gewoon in ChatGPT, Copilot of Claude. Live binnen 2 weken.",
+  primaryCta: { label: "Plan een intake", href: "/#contact" },
+  secondaryCta: { label: "Bekijk voorbeeldvragen", href: "/voorbeelden" },
   trustBar: {
-    label: "Gewerkt voor o.a.",
-    clients: ["DrWorker", "Rabobank", "de Volksbank", "Achmea", "Obvion", "PostNL", "Mileway", "Gulf", "Brandweer", "ABG"],
+    label: "Werkt in elk AI-model dat MCP ondersteunt",
+    items: ["ChatGPT", "Microsoft Copilot", "Claude", "Gemini", "Mistral"],
   },
-} as const;
-
-export const offerSection = {
-  sectionId: "aanpak",
-  eyebrow: "Wat ik doe",
-  heading: "Een dataplatform dat meegroeit met je organisatie.",
-  intro: "Analytics en AI werken alleen als de basis klopt. Daar ligt mijn focus.",
-  pillars: [
-    {
-      number: "01",
-      title: "Data Engineering",
-      tagline: "Pipelines en architectuur",
-      description: "Data die op tijd, compleet en betrouwbaar binnenkomt, zonder handmatige fixes.",
-      href: "/diensten/data-engineering",
-      primary: true,
-    },
-    {
-      number: "02",
-      title: "Analytics Engineering",
-      tagline: "Eén bron van waarheid",
-      description: "Geteste, gedocumenteerde datamodellen met definities waar business en BI op vertrouwen.",
-      href: "/diensten/analytics-engineering",
-      primary: false,
-    },
-    {
-      number: "03",
-      title: "AI Interface",
-      tagline: "AI die je data begrijpt",
-      description: "MCP-servers, een semantische laag en context, zodat AI-agents je data correct bevragen.",
-      href: "/diensten/ai-interface",
-      primary: false,
-    },
-  ],
+  // Illustrative chat in the hero. Labelled as example; figures are not client data.
+  chat: {
+    label: "Voorbeeld",
+    question: "Wat is onze brutomarge per verkoopkanaal deze maand, vergeleken met vorige maand?",
+    answerIntro: "Op basis van je ERP en boekhouding, bijgewerkt vannacht om 04:00:",
+    rows: [
+      { label: "Webshop", value: "58%", delta: "+2 pt" },
+      { label: "Zakelijke klanten", value: "41%", delta: "−1 pt" },
+      { label: "Marketplaces", value: "33%", delta: "0 pt" },
+    ],
+    answerOutro: "De daling bij zakelijke klanten komt vooral door hogere kortingen op twee grote orders.",
+  },
 } as const;
 
 export const aboutSection = {
@@ -113,84 +94,42 @@ export const aboutSection = {
 } as const;
 
 export const processSection = {
-  sectionId: "proces",
+  sectionId: "aanpak",
   eyebrow: "Aanpak",
-  heading: "Geen powerpoint-strategie, maar werkende oplossingen.",
-  intro: "Ik ontwerp, bouw en draag over, zodat je team het zelf verder kan.",
+  heading: "Intake, bouwen, live. Binnen 2 weken.",
+  intro: "Geen lang traject vooraf. Na de intake weet je wat het oplevert en wat het kost.",
   steps: [
     {
       number: "01",
-      title: "Discovery",
-      description: "Een korte intake over je huidige situatie, knelpunten en doelen.",
+      title: "Intake",
+      description:
+        "We bespreken welke systemen je gebruikt en welke vragen je wilt kunnen stellen. Daarna krijg je een voorstel met prijs.",
     },
     {
       number: "02",
-      title: "Architectuur & plan",
-      description: "Een doelarchitectuur met fasering en technologiekeuzes.",
+      title: "Bouwen",
+      description:
+        "We koppelen je bronnen, leggen de definities vast (wat is omzet, wat is marge) en richten in wie wat mag zien.",
     },
     {
       number: "03",
-      title: "Bouwen",
-      description: "Hands-on, in sprints die elk iets bruikbaars opleveren.",
-    },
-    {
-      number: "04",
-      title: "Overdracht",
-      description: "Documentatie, code reviews en kennisoverdracht aan je eigen team.",
+      title: "Live",
+      description:
+        "Je team stelt vragen aan de eigen data, in de AI-tool die jullie al gebruiken. Daarna breiden we stap voor stap uit.",
     },
   ],
+  note: "Heb je al een dataplatform? Dan sluiten we daarop aan. Zo niet, dan bouwen we de basis mee.",
 } as const;
 
 export const quote = {
   text: "To ask the right question is harder than to answer it.",
 } as const;
 
-// ─────────────────────────────────────────────────────────────────────────────
-// HOMEPAGE — AI INTERFACE (MCP · SEMANTIC LAYER · CONTEXT ENGINEERING)
-// ─────────────────────────────────────────────────────────────────────────────
-
-export const aiInterfaceSection = {
-  sectionId: "ai-interface",
-  eyebrow: "AI-interface",
-  heading: "De interface bouwen waar AI-agents je data door lezen.",
-  intro:
-    "Een agent ziet alleen wat je hem aanreikt: tools, metrics en context. Die interface bouw je in je dataplatform, niet in een prompt.",
-  layers: [
-    {
-      number: "01",
-      title: "MCP",
-      subtitle: "Model Context Protocol",
-      summary:
-        "Eén open protocol waarmee een LLM je data aanroept. Met access control en freshness-checks, zodat de agent geen data lekt of oude cijfers geeft.",
-      href: "/diensten/ai-interface#mcp",
-    },
-    {
-      number: "02",
-      title: "Semantische laag",
-      subtitle: "Metrics als contract",
-      summary:
-        "Business logic één keer vastleggen, in een semantic layer of een geteste gold-laag. Dan raadt de LLM geen definities en klopt het cijfer met het dashboard.",
-      href: "/diensten/ai-interface#semantic-layer",
-    },
-    {
-      number: "03",
-      title: "Context engineering",
-      subtitle: "Het venster vullen dat telt",
-      summary:
-        "Bepalen welke documenten en metadata het model ziet. Dat is een retrieval-pipeline met tests en verversing, geen promptkunstje.",
-      href: "/diensten/ai-interface#context-engineering",
-    },
-  ],
-  closing:
-    "Alle drie draaien op betrouwbare pipelines en geteste metrics. AI verandert niet wat goede data engineering is, het maakt weglaten alleen duurder.",
-  cta: { label: "Lees hoe ik dit bouw", href: "/diensten/ai-interface" },
-} as const;
-
 export const projects = {
-  sectionId: "projecten",
-  eyebrow: "Track record",
-  heading: "Gewerkt voor partijen die data serieus nemen.",
-  intro: "Van banken en verzekeraars tot logistiek en publieke sector.",
+  sectionId: "ervaring",
+  eyebrow: "Ervaring",
+  heading: "Van groeiend merk tot bank.",
+  intro: "Achter het product zit meer dan tien jaar data engineering, bij onder andere deze organisaties.",
   clients: [
     { name: "DrWorker", logo: "/images/logo-drworker.png" },
     { name: "Gulf", logo: "/images/logo-gulf.png" },
@@ -203,6 +142,237 @@ export const projects = {
     { name: "Brandweer", logo: "/images/logo-brandweer.png" },
     { name: "ABG", logo: "/images/logo-abg.png" },
   ],
+} as const;
+
+// Product homepage sections. Example questions are derived from real usage at
+// DrWorker (MCP audit log, Nov 2026), rewritten without names or amounts.
+export const productHome = {
+  problems: {
+    eyebrow: "Herkenbaar?",
+    heading: "Je cijfers staan overal, behalve waar je ze nodig hebt.",
+    items: [
+      "Omzet in het ERP, kosten in de boekhouding, orders in de webshop. Elk systeem vertelt een deel van het verhaal.",
+      "Elke vraag wordt een Excel-export, of wachten op iemand die er tijd voor heeft.",
+      "Dashboards beantwoorden de vragen van vorig jaar. Voor een nieuwe vraag moet er weer iets gebouwd worden.",
+      "AI-tools zijn er al, maar ze kennen je eigen cijfers niet.",
+    ],
+  },
+  benefits: {
+    eyebrow: "Wat je krijgt",
+    heading: "Eén plek voor al je data. Vragen stel je zelf.",
+    items: [
+      {
+        icon: "Database",
+        title: "Al je bronnen op één plek",
+        description:
+          "ERP, boekhouding, webshop, CRM en marketing komen samen in één dataplatform. Gekoppeld, opgeschoond en klaar voor analyse met AI.",
+      },
+      {
+        icon: "MessagesSquare",
+        title: "Chat met je data",
+        description:
+          "Stel je vraag in gewone taal, in de AI-tool die je al gebruikt. ChatGPT, Copilot, Claude of een ander model dat MCP ondersteunt.",
+      },
+      {
+        icon: "ShieldCheck",
+        title: "Volledig in eigen beheer",
+        description:
+          "Het platform draait in je eigen cloud. Jij bepaalt waar de data staat en wie wat te zien krijgt.",
+      },
+      {
+        icon: "Repeat",
+        title: "Geen dashboard per vraag",
+        description:
+          "Een nieuwe vraag stel je gewoon. Terugkerende overzichten laat je automatisch maken, bijvoorbeeld elke maandagochtend.",
+      },
+      {
+        icon: "Coins",
+        title: "Lage vaste lasten",
+        description:
+          "Het platform draait alleen als het nodig is. Je betaalt geen capaciteit die de hele dag stilstaat.",
+      },
+      {
+        icon: "Timer",
+        title: "Live binnen 2 weken",
+        description:
+          "Van intake tot de eerste vragen aan je eigen data. Daarna breiden we uit met meer bronnen en vragen.",
+      },
+    ],
+  },
+  examples: {
+    eyebrow: "Uit de praktijk",
+    heading: "Dit vraagt het team van DrWorker aan hun eigen data.",
+    intro: "Een greep uit de vragen die dagelijks gesteld worden, door directie, finance, sales en inkoop.",
+    questions: [
+      "Welke kosten waren vorige maand hoger dan gemiddeld dit jaar?",
+      "Wat is onze brutomarge per verkoopkanaal, per maand?",
+      "Klopt de omzet in ons ERP met wat er in de boekhouding is geboekt?",
+      "Welke maten verkopen het best in deze productgroep?",
+      "Welke orders wachten nog op voorraad?",
+      "Wat leveren onze advertentiekosten per kanaal op?",
+    ],
+    cta: { label: "Bekijk alle voorbeelden", href: "/voorbeelden" },
+  },
+  comparison: {
+    eyebrow: "Vergelijking",
+    heading: "Waarom niet een losse koppeling of een dashboard?",
+    columns: ["Losse AI-koppeling", "BI-dashboard", "DC Data"],
+    rows: [
+      { label: "Bronnen", values: ["Eén systeem", "Meerdere", "Alle, gecombineerd"] },
+      { label: "Waar staat de data", values: ["Bij de leverancier", "Bij de leverancier", "In je eigen cloud"] },
+      { label: "Nieuwe vraag", values: ["Kan, binnen één systeem", "Nieuw rapport bouwen", "Gewoon stellen"] },
+      { label: "Wie ziet wat", values: ["Per koppeling", "Per rapport", "Per rol, door jou bepaald"] },
+      { label: "AI-model", values: ["Vast lijstje", "Niet van toepassing", "Elk model met MCP"] },
+    ],
+  },
+  case: {
+    eyebrow: "Case",
+    heading: "DrWorker: vier systemen, één plek om vragen te stellen.",
+    intro:
+      "DrWorker is een groeiend kledingmerk dat verkoopt via de eigen webshop en aan zakelijke klanten. De cijfers zaten verspreid over het ERP, de boekhouding, de webshop en het retourplatform.",
+    points: [
+      "Vier bronnen gekoppeld: IT's Perfect, Exact Online, Shopify en Returnless.",
+      "Directie en personeel stellen vragen in Claude, ieder met eigen rechten.",
+      "Marge per kanaal, aansluiting tussen ERP en boekhouding en een voorraadprognose op één plek.",
+      "Elke nacht ververst. Daarna gaat het platform weer uit, zodat de kosten laag blijven.",
+    ],
+    logo: "/images/logo-drworker.png",
+  },
+  faq: {
+    eyebrow: "Veelgestelde vragen",
+    heading: "Wat je wilt weten voor de intake.",
+    items: [
+      {
+        q: "Waar staat mijn data?",
+        a: "In je eigen cloudomgeving, bijvoorbeeld Microsoft Azure. Wij bouwen het platform daarin, jij bent eigenaar. Je kiest zelf in welke regio de data staat.",
+      },
+      {
+        q: "Wie kan wat zien?",
+        a: "Dat bepaal je per groep gebruikers. Bijvoorbeeld: de directie ziet de boekhouding en marges, het personeel alleen orders en voorraad. Inloggen gaat met je bestaande Microsoft-account.",
+      },
+      {
+        q: "Met welke AI-tools werkt het?",
+        a: "Met elk AI-model dat MCP ondersteunt, de open standaard om AI aan data te koppelen. Denk aan ChatGPT, Microsoft Copilot, Claude, Gemini en Mistral. Je zit dus niet vast aan één leverancier.",
+      },
+      {
+        q: "Krijgt de AI-leverancier al mijn data?",
+        a: "Nee. De AI-tool krijgt alleen het antwoord op de vraag die je stelt, niet je hele database. Wat de leverancier daarmee mag, hangt af van je abonnement. Kies een zakelijk abonnement waarbij je data niet wordt gebruikt om modellen te trainen.",
+      },
+      {
+        q: "Welke bronnen kunnen gekoppeld worden?",
+        a: "Vrijwel alles met een API of export: ERP, boekhouding (zoals Exact Online, AFAS of Twinfield), webshop (zoals Shopify of WooCommerce), CRM, marketing en Excel-bestanden. Bij de intake kijken we welke bronnen voor jou tellen.",
+      },
+      {
+        q: "We hebben al een dataplatform. Kan dat ook?",
+        a: "Ja. Dan sluiten we aan op wat er staat en bouwen we alleen de laag waarmee AI je data veilig kan bevragen.",
+      },
+      {
+        q: "Wat kost het?",
+        a: "Dat hangt af van het aantal bronnen en wat er al staat. Na de intake krijg je een voorstel met de prijs voor de bouw en een inschatting van de maandelijkse kosten.",
+      },
+      {
+        q: "Is live binnen 2 weken realistisch?",
+        a: "Ja, voor de eerste versie met je belangrijkste bronnen. We bouwen op een vaste basis die bij elke klant hetzelfde is. Alleen de koppelingen en definities zijn maatwerk. Daarna breiden we stap voor stap uit.",
+      },
+    ],
+  },
+  freelance: {
+    heading: "Liever een data-specialist op uurbasis?",
+    text: "Naast het product zijn we in te huren als data engineer, analytics engineer, data analist of AI engineer.",
+    cta: { label: "Bekijk de mogelijkheden", href: "/diensten" },
+  },
+  cta: {
+    heading: "Voor bedrijven die vooruit willen, en weten dat dat begint bij hun eigen data.",
+    subheading:
+      "Een intake van 30 minuten: welke bronnen, welke vragen, en wat er binnen 2 weken live kan staan.",
+    cta: { label: "Plan een intake", href: "/#contact" },
+  },
+} as const;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// VOORBEELDEN
+// ─────────────────────────────────────────────────────────────────────────────
+
+export const examplesPage = {
+  metaTitle: "Voorbeeldvragen: chat met je bedrijfsdata",
+  metaDescription:
+    "Wat je aan je eigen bedrijfsdata kunt vragen in ChatGPT, Copilot of Claude. Echte voorbeelden voor directie, finance, sales, inkoop en personeel.",
+  hero: {
+    eyebrow: "Voorbeelden",
+    heading: "Wat je aan je eigen data kunt vragen.",
+    subheading:
+      "Deze vragen komen uit de praktijk. Het team van DrWorker stelt ze dagelijks aan hun eigen data, in Claude. Geen vaste rapporten: elke vraag levert direct een antwoord op.",
+  },
+  roles: [
+    {
+      id: "directie-finance",
+      title: "Directie en finance",
+      intro: "Resultaat, kosten en de aansluiting met de boekhouding, zonder te wachten op de maandrapportage.",
+      questions: [
+        "Hoe ontwikkelt ons resultaat zich per maand dit jaar?",
+        "Welke kosten waren vorige maand hoger dan gemiddeld dit jaar?",
+        "Is de maand al afgesloten, en welke posten staan nog open?",
+        "Klopt de omzet in ons ERP met wat er in de boekhouding is geboekt?",
+        "Wat is al verzonden maar nog niet geboekt?",
+        "Waar is de factuur van deze leverancier geboekt?",
+        "Welke klanten hebben nog openstaande facturen?",
+        "Hoeveel omzet en btw hebben we per EU-land?",
+      ],
+    },
+    {
+      id: "sales-marketing",
+      title: "Sales en marketing",
+      intro: "Marge, klanten en campagnes over alle kanalen heen.",
+      questions: [
+        "Wat is onze brutomarge per verkoopkanaal, per maand?",
+        "Wie zijn onze grootste zakelijke klanten, en wanneer bestelden ze voor het laatst?",
+        "Hoeveel omzet komt van nieuwe klanten?",
+        "Wat leveren onze advertentiekosten per kanaal op?",
+        "Hoeveel korting gaven we in de webshop, per soort korting?",
+        "Hoeveel producten hebben we weggegeven, en wat kostte dat?",
+      ],
+    },
+    {
+      id: "inkoop-voorraad",
+      title: "Inkoop en voorraad",
+      intro: "Beter inkopen op basis van wat er echt verkoopt.",
+      questions: [
+        "Welke maten verkopen het best in deze productgroep?",
+        "Hoeveel voorraad hebben we per artikel, kleur en maat?",
+        "Welke artikelen raken de komende weken op?",
+        "Welke orders wachten nog op voorraad?",
+        "Wanneer komt deze inkooporder binnen?",
+        "Hoeveel wordt er per maand omgeruild of geretourneerd?",
+      ],
+    },
+    {
+      id: "personeel",
+      title: "Klantenservice en personeel",
+      intro: "Met beperkte rechten: medewerkers zien alleen wat jij toestaat, bijvoorbeeld geen boekhouding.",
+      questions: [
+        "Welke facturen hebben we deze maand naar deze klant gestuurd?",
+        "Wat is de status van deze inkooporder?",
+        "Wat heeft deze klant het afgelopen jaar besteld?",
+      ],
+    },
+  ],
+  automation: {
+    eyebrow: "Automatiseren",
+    heading: "Vragen die je elke week stelt, laat je automatisch beantwoorden.",
+    intro:
+      "Een terugkerende vraag zet je op een vast moment. Het antwoord staat klaar in je mailbox of chat, zonder dat iemand een rapport hoeft te bouwen.",
+    items: [
+      { when: "Elke maandag", what: "Omzet en marge van vorige week, per kanaal." },
+      { when: "Elke ochtend", what: "Orders die wachten op voorraad." },
+      { when: "Elke maand", what: "Kosten die duidelijk afwijken van het gemiddelde." },
+      { when: "Na de maandafsluiting", what: "Verschillen tussen ERP en boekhouding." },
+    ],
+  },
+  cta: {
+    heading: "Welke vragen wil jij aan je eigen data stellen?",
+    subheading: "In een intake van 30 minuten kijken we welke bronnen en vragen voor jou tellen.",
+    cta: { label: "Plan een intake", href: "/#contact" },
+  },
 } as const;
 
 export const testimonialsSection = {
@@ -232,9 +402,9 @@ export const testimonialsSection = {
 
 export const contactSection = {
   sectionId: "contact",
-  eyebrow: "Plan een kennismaking",
-  heading: "Mail me of stuur een bericht via LinkedIn.",
-  intro: "Vertel kort waar je staat. Dan kijken we samen of en hoe ik kan helpen.",
+  eyebrow: "Plan een intake",
+  heading: "Mail ons of stuur Dennis een bericht via LinkedIn.",
+  intro: "Vertel welke systemen je gebruikt en welke vragen je nu niet snel beantwoord krijgt. Dan plannen we een intake van 30 minuten.",
 } as const;
 
 export const finalCta = {
