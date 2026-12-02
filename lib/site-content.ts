@@ -90,9 +90,9 @@ export const hero = {
         short: "Wat bestellen?",
         question: "Wat moeten we deze week bestellen, per artikel?",
         rows: [
-          { label: "Hoodie zwart M", value: "120 stuks", delta: "op in 9 dgn" },
-          { label: "Jas navy L", value: "80 stuks", delta: "op in 14 dgn" },
-          { label: "T-shirt wit L", value: "60 stuks", delta: "op in 18 dgn" },
+          { label: "Hoodie zwart M", value: "120 stuks", delta: "nog 9 dagen" },
+          { label: "Jas navy L", value: "80 stuks", delta: "nog 14 dagen" },
+          { label: "T-shirt wit L", value: "60 stuks", delta: "nog 18 dagen" },
         ],
         conclusion:
           "Berekend op de verkoop van de afgelopen 12 weken, hetzelfde seizoen vorig jaar en 4 weken levertijd. Bestel je later dan vrijdag, dan raakt de hoodie uitverkocht.",
