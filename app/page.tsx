@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowDown,
@@ -167,10 +166,13 @@ export default function Home() {
                 </Reveal>
               ))}
             </ul>
-            <Reveal className="lg:col-span-4 rounded-2xl border border-rule bg-surface-2 aspect-[3/2] flex items-center justify-center p-8">
-              <div className="relative w-full max-w-[220px] aspect-[2/1]">
-                <Image src={p.case.logo} alt="DrWorker" fill className="object-contain" sizes="220px" />
-              </div>
+            <Reveal as="dl" className="lg:col-span-4 rounded-2xl border border-rule bg-surface-2 p-8 space-y-6">
+              {p.case.stats.map((s) => (
+                <div key={s.label} className="flex flex-col-reverse">
+                  <dt className="text-sm text-ink-muted">{s.label}</dt>
+                  <dd className="font-display font-bold text-3xl text-ink">{s.value}</dd>
+                </div>
+              ))}
             </Reveal>
           </div>
         </SectionShell>

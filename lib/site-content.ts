@@ -208,8 +208,8 @@ export const projects = {
   ],
 } as const;
 
-// Product homepage sections. Example questions are derived from real usage at
-// DrWorker (MCP audit log, Nov 2026), rewritten without names or amounts.
+// Product homepage sections. Example questions are derived from real client usage,
+// rewritten without names or amounts. Do not name the case client on the site.
 export const productHome = {
   nowVsWith: {
     eyebrow: "Herkenbaar?",
@@ -290,7 +290,7 @@ export const productHome = {
   },
   examples: {
     eyebrow: "Uit de praktijk",
-    heading: "Dit vraagt het team van DrWorker aan hun eigen data.",
+    heading: "Dit vragen teams dagelijks aan hun eigen data.",
     intro: "Een greep uit de vragen die dagelijks gesteld worden, door directie, finance, sales en inkoop.",
     questions: [
       "Welke kosten waren vorige maand hoger dan gemiddeld dit jaar?",
@@ -318,16 +318,20 @@ export const productHome = {
   },
   case: {
     eyebrow: "Case",
-    heading: "DrWorker: vier systemen, één plek om vragen te stellen.",
+    heading: "Groeiend kledingmerk: vier systemen, één plek om vragen te stellen.",
     intro:
-      "DrWorker is een groeiend kledingmerk dat verkoopt via de eigen webshop en aan zakelijke klanten. De cijfers zaten verspreid over het ERP, de boekhouding, de webshop en het retourplatform.",
+      "Een groeiend kledingmerk verkoopt via de eigen webshop en aan zakelijke klanten. De cijfers zaten verspreid over het ERP, de boekhouding, de webshop en het retourplatform.",
     points: [
       "Vier bronnen gekoppeld: IT's Perfect, Exact Online, Shopify en Returnless.",
       "Directie en personeel stellen vragen in Claude, ieder met eigen rechten.",
       "Marge per kanaal, aansluiting tussen ERP en boekhouding en een voorraadprognose op één plek.",
       "Elke nacht ververst. Daarna gaat het platform weer uit, zodat de kosten laag blijven.",
     ],
-    logo: "/images/logo-drworker.png",
+    stats: [
+      { value: "4", label: "bronnen gekoppeld" },
+      { value: "1", label: "plek om vragen te stellen" },
+      { value: "Elke nacht", label: "ververst" },
+    ],
   },
   faq: {
     eyebrow: "Veelgestelde vragen",
@@ -392,7 +396,7 @@ export const examplesPage = {
     eyebrow: "Voorbeelden",
     heading: "Wat je aan je eigen data kunt vragen.",
     subheading:
-      "Deze vragen komen uit de praktijk. Het team van DrWorker stelt ze dagelijks aan hun eigen data, in Claude. Geen vaste rapporten: elke vraag levert direct een antwoord op.",
+      "Deze vragen komen uit de praktijk. Teams stellen ze dagelijks aan hun eigen data, in Claude. Geen vaste rapporten: elke vraag levert direct een antwoord op.",
   },
   roles: [
     {
