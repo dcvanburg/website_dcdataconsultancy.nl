@@ -121,17 +121,14 @@ export default function DienstenPage() {
             <WorkType
               title="Projectgebaseerd"
               description="Een afgebakend doel met een duidelijke oplevering, zoals een nieuw datamodel of dataplatform."
-              duration="2 tot 6 maanden"
             />
             <WorkType
               title="Interim of lead rol"
               description="Senior of lead data engineer in je team."
-              duration="3 tot 9 maanden"
             />
             <WorkType
               title="Strategisch advies"
               description="Kort en intensief: architectuurreview, technologiekeuze of code-audit."
-              duration="1 tot 4 weken"
             />
           </ul>
         </SectionShell>
@@ -146,19 +143,14 @@ export default function DienstenPage() {
 function WorkType({
   title,
   description,
-  duration,
 }: {
   title: string;
   description: string;
-  duration: string;
 }) {
   return (
     <li className="border-t border-rule pt-6">
       <h3 className="font-display font-bold text-xl text-ink mb-3">{title}</h3>
-      <p className="text-ink-soft leading-relaxed mb-5">{description}</p>
-      <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-brand">
-        Typische doorlooptijd: {duration}
-      </p>
+      <p className="text-ink-soft leading-relaxed">{description}</p>
     </li>
   );
 }
