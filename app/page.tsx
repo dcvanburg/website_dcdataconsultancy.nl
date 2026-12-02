@@ -3,14 +3,7 @@ import {
   ArrowDown,
   ArrowRight,
   Check,
-  Coins,
-  Database,
-  MessagesSquare,
-  Repeat,
-  ShieldCheck,
-  Timer,
   X,
-  type LucideIcon,
 } from "lucide-react";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
@@ -25,8 +18,9 @@ import FaqList from "@/components/ui/FaqList";
 import QuestionList from "@/components/ui/QuestionList";
 import CtaBanner from "@/components/ui/CtaBanner";
 import { productHome as p } from "@/lib/site-content";
+import { platformPages } from "@/lib/platform-pages";
+import { PlatformCards } from "@/components/PlatformPageTemplate";
 
-const ICONS: Record<string, LucideIcon> = { Database, MessagesSquare, ShieldCheck, Repeat, Coins, Timer };
 const nv = p.nowVsWith;
 const hw = p.howItWorks;
 
@@ -119,23 +113,21 @@ export default function Home() {
             <DiagramArrow label={hw.link} />
             <DiagramBox title={hw.ai.title} items={hw.ai.items} />
           </Reveal>
+          <Reveal className="mt-8">
+            <Link href="/platform" className="group inline-flex items-center gap-2 font-display font-semibold text-ink hover:text-brand transition-colors">
+              Meer over het dataplatform
+              <ArrowRight className="w-4 h-4 text-brand group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </Reveal>
         </SectionShell>
 
-        <SectionShell variant="white" eyebrow={p.benefits.eyebrow} heading={p.benefits.heading}>
-          <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12">
-            {p.benefits.items.map((b, i) => {
-              const Icon = ICONS[b.icon];
-              return (
-                <Reveal as="li" key={b.title} delay={(i % 3) * 70} className="border-t border-rule pt-6">
-                  <div className="w-11 h-11 rounded-xl border border-rule bg-surface flex items-center justify-center mb-5">
-                    <Icon className="w-5 h-5 text-brand" aria-hidden="true" />
-                  </div>
-                  <h3 className="font-display font-bold text-xl text-ink mb-2 tracking-tight">{b.title}</h3>
-                  <p className="text-ink-soft leading-relaxed">{b.description}</p>
-                </Reveal>
-              );
-            })}
-          </ul>
+        <SectionShell
+          variant="white"
+          eyebrow="Wat je ermee doet"
+          heading="Wat je met het platform doet."
+          intro="Een wisselende vraag stel je in de chat. Vooruitkijken doe je met een prognose. Een vast overzicht krijg je automatisch. Een eigen scherm bouw je op het platform. Alleen het fundament? Begin met het datawarehouse."
+        >
+          <PlatformCards pages={platformPages.filter((pg) => pg.slug)} />
         </SectionShell>
 
         <SectionShell

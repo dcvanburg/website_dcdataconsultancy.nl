@@ -29,11 +29,11 @@ const USE_CASE_ICONS: Record<string, LucideIcon> = {
 const data = aiInterfacePage;
 
 export default function AiInterfacePageContent() {
-  const url = `${siteConfig.url}/diensten/${data.slug}`;
+  const url = `${siteConfig.url}/inhuren/${data.slug}`;
   const breadcrumbs = [
     { name: "Home", href: "/" },
-    { name: "Diensten", href: "/diensten" },
-    { name: data.title, href: `/diensten/${data.slug}` },
+    { name: "Freelance inhuren", href: "/inhuren" },
+    { name: data.title, href: `/inhuren/${data.slug}` },
   ];
 
   return (
@@ -96,7 +96,7 @@ export default function AiInterfacePageContent() {
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
                 <Link
-                  href="/diensten/data-engineering"
+                  href="/inhuren/data-engineer"
                   className="group inline-flex items-center justify-center gap-2 px-6 py-4 font-display font-semibold text-base text-night-ink border border-white/15 rounded-lg hover:bg-white/5 transition-colors"
                 >
                   Bekijk data engineering
@@ -232,24 +232,24 @@ export default function AiInterfacePageContent() {
           <ul className="grid md:grid-cols-3 gap-px bg-rule border border-rule rounded-xl overflow-hidden">
             {[
               {
-                slug: "data-engineering",
+                slug: "data-engineer",
                 title: "Data Engineering",
                 desc: "Betrouwbare pipelines en een lakehouse waar agents op kunnen bouwen.",
               },
               {
-                slug: "analytics-engineering",
+                slug: "analytics-engineer",
                 title: "Analytics Engineering",
                 desc: "Geteste marts en metrics: wat een LLM ervan weerhoudt definities te verzinnen.",
               },
               {
-                slug: "data-analytics",
+                slug: "data-analist",
                 title: "Data Analytics",
                 desc: "Business metrics en dashboards op dezelfde definities die agents gebruiken.",
               },
             ].map((s, i) => (
               <Reveal as="li" key={s.slug} delay={i * 80} className="h-full">
                 <Link
-                  href={`/diensten/${s.slug}`}
+                  href={`/inhuren/${s.slug}`}
                   className="group flex flex-col h-full p-8 bg-surface hover:bg-canvas transition-colors"
                 >
                   <h3 className="font-display font-bold text-xl text-ink mb-3 tracking-tight group-hover:text-brand transition-colors">

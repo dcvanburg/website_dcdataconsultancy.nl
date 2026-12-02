@@ -29,11 +29,11 @@ type ServicePageData = {
 };
 
 export default function ServicePageTemplate({ data }: { data: ServicePageData }) {
-  const url = `${siteConfig.url}/diensten/${data.slug}`;
+  const url = `${siteConfig.url}/inhuren/${data.slug}`;
   const breadcrumbs = [
     { name: "Home", href: "/" },
-    { name: "Diensten", href: "/diensten" },
-    { name: data.title, href: `/diensten/${data.slug}` },
+    { name: "Freelance inhuren", href: "/inhuren" },
+    { name: data.title, href: `/inhuren/${data.slug}` },
   ];
 
   return (
@@ -162,17 +162,17 @@ export default function ServicePageTemplate({ data }: { data: ServicePageData })
 
 function RelatedServices({ currentSlug }: { currentSlug: string }) {
   const all = [
-    { slug: "data-engineering", title: "Data Engineering", desc: "Schaalbare pipelines en cloud datawarehousing." },
-    { slug: "data-analytics", title: "Data Analytics", desc: "Heldere business metrics en self service BI." },
-    { slug: "analytics-engineering", title: "Analytics Engineering", desc: "Geteste marts, metrics en semantic layers voor BI." },
-    { slug: "ai-interface", title: "AI-interface", desc: "MCP, een semantische laag en context engineering voor AI-agents." },
+    { slug: "data-engineer", title: "Data Engineering", desc: "Schaalbare pipelines en cloud datawarehousing." },
+    { slug: "data-analist", title: "Data Analytics", desc: "Heldere business metrics en self service BI." },
+    { slug: "analytics-engineer", title: "Analytics Engineering", desc: "Geteste marts, metrics en semantic layers voor BI." },
+    { slug: "ai-engineer", title: "AI-interface", desc: "MCP, een semantische laag en context engineering voor AI-agents." },
   ];
   const others = all.filter((a) => a.slug !== currentSlug).slice(0, 3);
   return (
     <ul className="grid md:grid-cols-3 gap-px bg-rule border border-rule rounded-xl overflow-hidden">
       {others.map((s, i) => (
         <Reveal as="li" key={s.slug} delay={i * 80} className="h-full">
-          <Link href={`/diensten/${s.slug}`} className="group flex flex-col h-full p-8 bg-surface hover:bg-canvas transition-colors">
+          <Link href={`/inhuren/${s.slug}`} className="group flex flex-col h-full p-8 bg-surface hover:bg-canvas transition-colors">
             <h3 className="font-display font-bold text-xl text-ink mb-3 tracking-tight group-hover:text-brand transition-colors">
               {s.title}
             </h3>

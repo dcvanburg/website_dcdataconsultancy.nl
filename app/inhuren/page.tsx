@@ -10,35 +10,35 @@ import { BreadcrumbSchema } from "@/components/SchemaMarkup";
 import { siteConfig } from "@/lib/site-content";
 
 export const metadata: Metadata = {
-  title: "Diensten | Senior Data Engineering Consultancy",
+  title: "Freelance data engineer inhuren | DC Data Consultancy",
   description:
     "Data engineering, analytics engineering, data analytics en de AI-interface (MCP, semantic layer, context engineering) door een senior consultant, voor heel Nederland.",
-  alternates: { canonical: `${siteConfig.url}/diensten` },
+  alternates: { canonical: `${siteConfig.url}/inhuren` },
 };
 
 const services = [
   {
     title: "Data Engineering",
-    slug: "data-engineering",
+    slug: "data-engineer",
     tagline: "Hoofdspecialisatie",
     description: "Pipelines, datawarehousing en datamodellen: de fundering onder BI en AI.",
     primary: true,
   },
   {
     title: "Data Analytics",
-    slug: "data-analytics",
+    slug: "data-analist",
     tagline: "Inzicht met onderbouwing",
     description: "Van losse rapporten naar dashboards op heldere, gedeelde metrics.",
   },
   {
     title: "Analytics Engineering",
-    slug: "analytics-engineering",
+    slug: "analytics-engineer",
     tagline: "Betrouwbare metrics",
     description: "Geteste datamodellen en een semantische laag als één bron van waarheid.",
   },
   {
     title: "AI-interface",
-    slug: "ai-interface",
+    slug: "ai-engineer",
     tagline: "MCP & semantische laag",
     description: "MCP-servers en context waarmee AI-agents je data correct bevragen.",
   },
@@ -52,14 +52,14 @@ export default function DienstenPage() {
         <BreadcrumbSchema
           items={[
             { name: "Home", url: siteConfig.url },
-            { name: "Diensten", url: `${siteConfig.url}/diensten` },
+            { name: "Freelance inhuren", url: `${siteConfig.url}/inhuren` },
           ]}
         />
 
         <PageHero
-          eyebrow="DIENSTEN"
-          heading="Wat ik voor je kan doen."
-          subheading="Vier diensten, één fundering: data die klopt, voor BI, analytics en AI."
+          eyebrow="FREELANCE INHUREN"
+          heading="Een senior data-specialist in je team."
+          subheading="Liever zelf bouwen met je eigen team? Huur Dennis in als data engineer, analytics engineer, data analist of AI engineer."
           primaryCta={{ label: "Plan een kennismaking", href: "/#contact" }}
         />
 
@@ -73,7 +73,7 @@ export default function DienstenPage() {
                 } relative`}
               >
                 <Link
-                  href={`/diensten/${s.slug}`}
+                  href={`/inhuren/${s.slug}`}
                   className="group block p-8 md:p-10 h-full"
                 >
                   <p

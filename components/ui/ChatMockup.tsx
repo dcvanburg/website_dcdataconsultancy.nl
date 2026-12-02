@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { hero } from "@/lib/site-content";
+import { hero, type ChatData } from "@/lib/site-content";
 
 /** Hero visual: clickable example questions with the answer as it would look in an AI chat. */
-export default function ChatMockup() {
-  const c = hero.chat;
+export default function ChatMockup({ data = hero.chat }: { data?: ChatData }) {
+  const c = data;
   const [active, setActive] = useState(0);
   const ex = c.examples[active];
 

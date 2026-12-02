@@ -5,11 +5,11 @@ import { analyticsEngineeringPage, siteConfig } from "@/lib/site-content";
 export const metadata: Metadata = {
   title: analyticsEngineeringPage.metaTitle,
   description: analyticsEngineeringPage.metaDescription,
-  alternates: { canonical: `${siteConfig.url}/diensten/analytics-engineering` },
+  alternates: { canonical: `${siteConfig.url}/inhuren/analytics-engineer` },
   openGraph: {
     title: analyticsEngineeringPage.metaTitle,
     description: analyticsEngineeringPage.metaDescription,
-    url: `${siteConfig.url}/diensten/analytics-engineering`,
+    url: `${siteConfig.url}/inhuren/analytics-engineer`,
     type: "website",
   },
 };

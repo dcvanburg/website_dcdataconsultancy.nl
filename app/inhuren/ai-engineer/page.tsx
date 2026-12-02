@@ -5,11 +5,11 @@ import { aiInterfacePage, siteConfig } from "@/lib/site-content";
 export const metadata: Metadata = {
   title: aiInterfacePage.metaTitle,
   description: aiInterfacePage.metaDescription,
-  alternates: { canonical: `${siteConfig.url}/diensten/ai-interface` },
+  alternates: { canonical: `${siteConfig.url}/inhuren/ai-engineer` },
   openGraph: {
     title: aiInterfacePage.metaTitle,
     description: aiInterfacePage.metaDescription,
-    url: `${siteConfig.url}/diensten/ai-interface`,
+    url: `${siteConfig.url}/inhuren/ai-engineer`,
     type: "website",
   },
 };

@@ -21,24 +21,25 @@ export const siteConfig = {
   copyright: `© ${new Date().getFullYear()} DC Data Consultancy. KvK Breda.`,
 } as const;
 
-export const navigation = [
-  { label: "Diensten", href: "/diensten" },
-  { label: "Data Engineering", href: "/diensten/data-engineering" },
-  { label: "AI-interface", href: "/diensten/ai-interface" },
-  { label: "Over Dennis", href: "/over-dennis" },
-  { label: "Contact", href: "/#contact" },
-] as const;
-
 export const footerNav = {
-  diensten: [
-    { label: "Data Engineering", href: "/diensten/data-engineering" },
-    { label: "Data Analytics", href: "/diensten/data-analytics" },
-    { label: "Analytics Engineering", href: "/diensten/analytics-engineering" },
-    { label: "AI-interface (MCP & semantic layer)", href: "/diensten/ai-interface" },
+  // Keep in sync with lib/platform-pages.ts (kept here so the client Header doesn't bundle all page copy).
+  platform: [
+    { label: "Het dataplatform", href: "/platform" },
+    { label: "Chat met je data", href: "/platform/chat-met-je-data" },
+    { label: "Prognoses", href: "/platform/prognoses" },
+    { label: "Automatische rapportages", href: "/platform/rapportages" },
+    { label: "Bouwen op je data", href: "/platform/bouwen-op-je-data" },
+    { label: "Datawarehouse", href: "/platform/datawarehouse" },
+  ],
+  freelance: [
+    { label: "Data engineer", href: "/inhuren/data-engineer" },
+    { label: "Analytics engineer", href: "/inhuren/analytics-engineer" },
+    { label: "Data analist", href: "/inhuren/data-analist" },
+    { label: "AI engineer", href: "/inhuren/ai-engineer" },
   ],
   bedrijf: [
     { label: "Voorbeelden", href: "/voorbeelden" },
-    { label: "Over Dennis", href: "/over-dennis" },
+    { label: "Over ons", href: "/over-ons" },
     { label: "Insights", href: "/blog" },
     { label: "Contact", href: "/#contact" },
   ],
@@ -47,6 +48,15 @@ export const footerNav = {
 // ─────────────────────────────────────────────────────────────────────────────
 // HOMEPAGE
 // ─────────────────────────────────────────────────────────────────────────────
+
+export type ChatExample = {
+  short: string;
+  question: string;
+  rows: readonly { label: string; value: string; delta: string }[];
+  conclusion: string;
+  source: string;
+};
+export type ChatData = { label: string; hint: string; examples: readonly ChatExample[] };
 
 export const hero = {
   badge: "AI OP JE EIGEN BEDRIJFSDATA",
@@ -145,7 +155,7 @@ export const aboutSection = {
   bio: [
     "Sinds 2016 werk ik in data, sinds 2021 met DC Data Consultancy. Ik ontwerp, bouw en denk mee, samen met je team, door heel Nederland.",
   ],
-  // highlights are only rendered on /over-dennis.
+  // highlights are only rendered on /over-ons.
   highlights: [
     { value: "10+", label: "jaar ervaring in data" },
     { value: "2021", label: "DC Data Consultancy gestart" },
@@ -154,7 +164,7 @@ export const aboutSection = {
   ],
   profileImage: "/images/profile-dennis.png",
   profileImageAlt: "Dennis van Burg, senior data specialist bij DC Data Consultancy",
-  cta: { label: "Lees meer over Dennis", href: "/over-dennis" },
+  cta: { label: "Lees meer over Dennis", href: "/over-ons" },
 } as const;
 
 export const processSection = {
@@ -246,48 +256,6 @@ export const productHome = {
     ai: { title: "Je AI-tool", items: ["ChatGPT", "Microsoft Copilot", "Claude", "Gemini", "Mistral"] },
     link: "MCP",
   },
-  benefits: {
-    eyebrow: "Wat je krijgt",
-    heading: "Eén plek voor al je data. Vragen stel je zelf.",
-    items: [
-      {
-        icon: "Database",
-        title: "Al je bronnen op één plek",
-        description:
-          "ERP, boekhouding, webshop, CRM en marketing komen samen in één dataplatform. Gekoppeld, opgeschoond en klaar voor analyse met AI.",
-      },
-      {
-        icon: "MessagesSquare",
-        title: "Chat met je data",
-        description:
-          "Stel je vraag in gewone taal, in de AI-tool die je al gebruikt. ChatGPT, Copilot, Claude of een ander model dat MCP ondersteunt.",
-      },
-      {
-        icon: "ShieldCheck",
-        title: "Volledig in eigen beheer",
-        description:
-          "Het platform draait in je eigen cloud. Jij bepaalt waar de data staat en wie wat te zien krijgt.",
-      },
-      {
-        icon: "Repeat",
-        title: "Geen dashboard per vraag",
-        description:
-          "Een nieuwe vraag stel je gewoon. Terugkerende overzichten laat je automatisch maken, bijvoorbeeld elke maandagochtend.",
-      },
-      {
-        icon: "Coins",
-        title: "Lage vaste lasten",
-        description:
-          "Het platform draait alleen als het nodig is. Je betaalt geen capaciteit die de hele dag stilstaat.",
-      },
-      {
-        icon: "Timer",
-        title: "Live binnen 2 weken",
-        description:
-          "Van intake tot de eerste vragen aan je eigen data. Daarna breiden we uit met meer bronnen en vragen.",
-      },
-    ],
-  },
   examples: {
     eyebrow: "Uit de praktijk",
     heading: "Dit vragen teams dagelijks aan hun eigen data.",
@@ -374,7 +342,7 @@ export const productHome = {
   freelance: {
     heading: "Liever een data-specialist op uurbasis?",
     text: "Naast het product zijn we in te huren als data engineer, analytics engineer, data analist of AI engineer.",
-    cta: { label: "Bekijk de mogelijkheden", href: "/diensten" },
+    cta: { label: "Bekijk de mogelijkheden", href: "/inhuren" },
   },
   cta: {
     heading: "Voor bedrijven die vooruit willen, en weten dat dat begint bij hun eigen data.",
@@ -528,7 +496,7 @@ export const finalCta = {
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const dataEngineeringPage = {
-  slug: "data-engineering",
+  slug: "data-engineer",
   title: "Data Engineering Consultancy",
   metaTitle: "Data Engineering Consultancy | DC Data Consultancy",
   metaDescription:
@@ -618,7 +586,7 @@ export const dataEngineeringPage = {
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const dataAnalyticsPage = {
-  slug: "data-analytics",
+  slug: "data-analist",
   title: "Data Analytics Consultancy",
   metaTitle: "Data Analytics Consultancy | Dashboards & Semantic Layers",
   metaDescription:
@@ -708,7 +676,7 @@ export const dataAnalyticsPage = {
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const analyticsEngineeringPage = {
-  slug: "analytics-engineering",
+  slug: "analytics-engineer",
   title: "Analytics Engineering Consultancy",
   metaTitle: "Analytics Engineering Consultancy | Betrouwbare metrics en marts",
   metaDescription:
@@ -785,7 +753,7 @@ export const analyticsEngineeringPage = {
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const aiInterfacePage = {
-  slug: "ai-interface",
+  slug: "ai-engineer",
   title: "De interface voor AI-agents",
   metaTitle: "MCP, semantic layer & context engineering | DC Data Consultancy",
   metaDescription:
@@ -929,11 +897,11 @@ export const aiInterfacePage = {
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const aboutPage = {
-  metaTitle: "Over Dennis van Burg | AI/Data Engineering Consultant",
+  metaTitle: "Over ons | DC Data Consultancy",
   metaDescription:
     "Dennis van Burg is AI/Data Engineering Consultant en oprichter van DC Data Consultancy. Sinds 2016 actief in data, sinds 2021 als zelfstandig consultant.",
   hero: {
-    eyebrow: "Over Dennis van Burg",
+    eyebrow: "Over ons",
     // Two lines; U+2060 word joiner stops the browser breaking "Hands-on" at the hyphen.
     heading: ["Senior data specialist.", "Hands-\u2060on, met oog voor de business."],
     intro:
@@ -1010,7 +978,7 @@ export const aboutPage = {
 
 export const footer = {
   tagline:
-    "Senior data engineering consultancy voor organisaties in heel Nederland die meer uit hun data willen halen.",
+    "AI op je eigen bedrijfsdata. Al je bronnen op één plek, in je eigen cloud. Ook in te huren als data-specialist.",
   linkedinUrl: siteConfig.linkedin,
   copyright: siteConfig.copyright,
 } as const;
