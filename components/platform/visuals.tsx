@@ -1,0 +1,376 @@
+import {
+  ArrowDown,
+  ArrowRight,
+  BarChart3,
+  Bell,
+  BookOpen,
+  Boxes,
+  Check,
+  FileSpreadsheet,
+  LayoutDashboard,
+  LineChart,
+  Mail,
+  Megaphone,
+  ShoppingCart,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
+import { aiTools } from "@/lib/site-content";
+
+// Illustrations built in code. All names and figures are fictitious.
+
+const SOURCES: { icon: LucideIcon; name: string; examples: string }[] = [
+  { icon: Boxes, name: "ERP", examples: "IT's Perfect, AFAS, SAP" },
+  { icon: BookOpen, name: "Boekhouding", examples: "Exact Online, Twinfield" },
+  { icon: ShoppingCart, name: "Webshop", examples: "Shopify, WooCommerce" },
+  { icon: Users, name: "CRM", examples: "HubSpot, Salesforce" },
+  { icon: Megaphone, name: "Marketing", examples: "Google Ads, Meta, Triple Whale" },
+  { icon: FileSpreadsheet, name: "Excel en bestanden", examples: "SharePoint, OneDrive" },
+];
+
+export function AiLogo({ name, logo, size = "md" }: { name: string; logo: string; size?: "sm" | "md" }) {
+  const box = size === "sm" ? "w-6 h-6 p-1" : "w-9 h-9 p-1.5";
+  return (
+    <span className={`${box} shrink-0 rounded-lg bg-white flex items-center justify-center shadow-sm`}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- tiny static SVG */}
+      <img src={logo} alt="" className="w-full h-full" />
+      <span className="sr-only">{name}</span>
+    </span>
+  );
+}
+
+function FlowArrow() {
+  return (
+    <div aria-hidden="true" className="flex items-center justify-center text-brand-bright py-1 lg:py-0">
+      <ArrowDown className="w-5 h-5 lg:hidden" />
+      <div className="hidden lg:flex flex-col items-center gap-2">
+        <span className="h-16 w-px bg-gradient-to-b from-transparent via-brand-bright/60 to-transparent" />
+        <ArrowRight className="w-5 h-5" />
+        <span className="h-16 w-px bg-gradient-to-b from-transparent via-brand-bright/60 to-transparent" />
+      </div>
+    </div>
+  );
+}
+
+/** Sources → platform → AI tools and applications. Dark surfaces. */
+export function PlatformDiagram() {
+  return (
+    <div className="grid lg:grid-cols-[1fr_auto_1.15fr_auto_1fr] gap-4 lg:gap-5 items-stretch">
+      <div className="rounded-2xl border border-white/10 bg-night-soft/80 p-5">
+        <p className="eyebrow text-night-muted-ink mb-4">Je systemen</p>
+        <ul className="space-y-3">
+          {SOURCES.map(({ icon: Icon, name, examples }) => (
+            <li key={name} className="flex items-center gap-3">
+              <span className="w-9 h-9 shrink-0 rounded-lg border border-white/10 bg-night-elevated flex items-center justify-center">
+                <Icon className="w-4 h-4 text-brand-bright" aria-hidden="true" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-sm font-medium text-night-ink">{name}</span>
+                <span className="block text-xs text-night-muted-ink truncate">{examples}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <FlowArrow />
+
+      <div className="relative rounded-2xl border border-brand-bright/50 bg-night-elevated p-6 shadow-[0_0_60px_-10px] shadow-brand/50">
+        <p className="font-display font-bold text-xl text-night-ink tracking-tight">Jouw dataplatform</p>
+        <p className="eyebrow text-brand-bright mt-1 mb-5">Gebouwd door DC Data</p>
+        <div className="space-y-2 mb-6" aria-hidden="true">
+          {["Vaste definities", "Opgeschoond en gekoppeld", "Ruwe data uit je bronnen"].map((layer, i) => (
+            <div
+              key={layer}
+              className="rounded-lg border border-brand-bright/30 px-4 py-2.5 text-xs font-mono text-night-soft-ink"
+              style={{ background: `rgba(76,130,255,${0.22 - i * 0.07})` }}
+            >
+              {layer}
+            </div>
+          ))}
+        </div>
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-night-soft-ink">
+          {["Alle bronnen gekoppeld", "Rechten per rol", "Automatisch ververst", "Jouw cloud of de onze"].map((i) => (
+            <li key={i} className="flex items-start gap-2">
+              <Check className="w-4 h-4 text-brand-bright shrink-0 mt-0.5" aria-hidden="true" />
+              {i}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <FlowArrow />
+
+      <div className="rounded-2xl border border-white/10 bg-night-soft/80 p-5 flex flex-col gap-5">
+        <div>
+          <p className="eyebrow text-night-muted-ink mb-4">Je AI-tool, via MCP</p>
+          <ul className="space-y-2.5">
+            {aiTools.map((t) => (
+              <li key={t.name} className="flex items-center gap-3 text-sm text-night-ink">
+                <AiLogo {...t} size="sm" />
+                {t.name}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="border-t border-white/10 pt-4">
+          <p className="eyebrow text-night-muted-ink mb-3">En verder</p>
+          <ul className="flex flex-wrap gap-2">
+            {[
+              { icon: LineChart, label: "Prognoses" },
+              { icon: Mail, label: "Rapportages" },
+              { icon: LayoutDashboard, label: "Eigen apps" },
+            ].map(({ icon: Icon, label }) => (
+              <li key={label} className="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-1 text-xs text-night-soft-ink">
+                <Icon className="w-3.5 h-3.5 text-brand-bright" aria-hidden="true" />
+                {label}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Row of AI tool logos on a light surface. */
+export function AiLogoRow() {
+  return (
+    <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+      {aiTools.map((t) => (
+        <li key={t.name} className="flex items-center gap-3 rounded-xl border border-rule bg-surface px-4 py-4">
+          <AiLogo {...t} />
+          <span className="font-display font-semibold text-ink text-sm">{t.name}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Weekly report mail with a Teams-style alert on top. */
+export function ReportMockup() {
+  const bars = [52, 61, 48, 70, 66, 78, 84];
+  return (
+    <div className="relative pb-16 sm:pb-12">
+      <div className="rounded-2xl bg-surface text-ink shadow-2xl shadow-black/40 overflow-hidden">
+        <div className="border-b border-rule px-5 py-3 text-xs text-ink-muted space-y-1">
+          <p><span className="text-ink-soft">Van</span> Rapportages · Jouw dataplatform</p>
+          <p><span className="text-ink-soft">Aan</span> directie@jouwbedrijf.nl</p>
+          <p className="text-sm font-semibold text-ink pt-1">Weekrapport: omzet per kanaal</p>
+        </div>
+        <div className="p-5">
+          <p className="text-xs text-ink-muted mb-3">Maandag 8:00 · week 48</p>
+          <div className="grid grid-cols-3 gap-2 mb-5">
+            {[
+              { label: "Omzet", value: "€ 92.300", delta: "+4%" },
+              { label: "Marge", value: "41,2%", delta: "+0,8 pt" },
+              { label: "Orders", value: "612", delta: "+7%" },
+            ].map((k) => (
+              <div key={k.label} className="rounded-lg bg-canvas px-3 py-2.5">
+                <p className="text-[11px] text-ink-muted">{k.label}</p>
+                <p className="font-display font-bold text-base sm:text-lg leading-tight">{k.value}</p>
+                <p className="text-[11px] text-brand font-medium">{k.delta}</p>
+              </div>
+            ))}
+          </div>
+          <div className="flex items-end gap-2 h-24 mb-16 sm:mb-12" aria-hidden="true">
+            {bars.map((h, i) => (
+              <span
+                key={i}
+                className={`flex-1 rounded-t ${i === bars.length - 1 ? "bg-brand" : "bg-brand/25"}`}
+                style={{ height: `${h}%` }}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="absolute -bottom-2 left-4 right-4 sm:right-auto sm:-left-6 sm:w-80 rounded-xl border border-white/10 bg-night-elevated p-4 shadow-2xl shadow-black/50">
+        <div className="flex items-start gap-3">
+          <span className="w-8 h-8 shrink-0 rounded-lg bg-brand/20 flex items-center justify-center">
+            <Bell className="w-4 h-4 text-brand-bright" aria-hidden="true" />
+          </span>
+          <div className="text-sm">
+            <p className="text-night-ink font-medium">Teams · kanaal Inkoop · 9:00</p>
+            <p className="text-night-soft-ink leading-snug mt-0.5">3 orders wachten langer dan 5 dagen op voorraad.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Browser window with a small app built on the platform API. */
+export function AppMockup() {
+  const rows = [
+    { team: "Webshop", value: "€ 162.000", pct: 92 },
+    { team: "Zakelijk", value: "€ 118.500", pct: 104 },
+    { team: "Marketplaces", value: "€ 41.300", pct: 77 },
+  ];
+  return (
+    <div className="relative pb-14">
+      <div className="rounded-2xl bg-surface text-ink shadow-2xl shadow-black/40 overflow-hidden">
+        <div className="flex items-center gap-3 border-b border-rule bg-canvas px-4 py-2.5">
+          <span className="flex gap-1.5" aria-hidden="true">
+            <span className="w-2.5 h-2.5 rounded-full bg-rule" />
+            <span className="w-2.5 h-2.5 rounded-full bg-rule" />
+            <span className="w-2.5 h-2.5 rounded-full bg-rule" />
+          </span>
+          <span className="flex-1 rounded-md bg-surface border border-rule px-3 py-1 text-[11px] text-ink-muted font-mono truncate">
+            doelen.jouwbedrijf.nl
+          </span>
+        </div>
+        <div className="p-5">
+          <div className="flex items-center justify-between mb-5">
+            <p className="font-display font-bold">Omzet tegenover doel</p>
+            <span className="text-xs text-ink-muted">December</span>
+          </div>
+          <ul className="space-y-4">
+            {rows.map((r) => (
+              <li key={r.team}>
+                <div className="flex justify-between text-sm mb-1.5">
+                  <span className="font-medium">{r.team}</span>
+                  <span className="font-mono text-ink-soft">{r.value}</span>
+                </div>
+                <div className="h-2.5 rounded-full bg-canvas overflow-hidden">
+                  <div
+                    className={`h-full rounded-full ${r.pct >= 100 ? "bg-brand" : "bg-brand/50"}`}
+                    style={{ width: `${Math.min(r.pct, 100)}%` }}
+                  />
+                </div>
+                <p className="text-[11px] text-ink-muted mt-1">{r.pct}% van doel</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div className="absolute bottom-0 right-4 sm:-right-4 rounded-xl border border-white/10 bg-night-elevated px-4 py-3 font-mono text-[12px] shadow-2xl shadow-black/50">
+        <p className="text-brand-bright">GET /api/omzet?per=team</p>
+        <p className="text-night-muted-ink">200 OK · sleutel: alleen omzet</p>
+      </div>
+    </div>
+  );
+}
+
+/** Weekly sales: actuals, forecast and band. Fictitious data. */
+export function ForecastChart() {
+  const actual = [42, 48, 45, 53, 58, 55, 63, 66, 71, 74];
+  const forecast = [74, 79, 85, 88, 93, 97];
+  const W = 640;
+  const H = 260;
+  const pad = { l: 36, r: 16, t: 16, b: 32 };
+  const weeks = actual.length + forecast.length - 1;
+  const x = (i: number) => pad.l + (i / (weeks - 1)) * (W - pad.l - pad.r);
+  const y = (v: number) => pad.t + (1 - (v - 30) / 80) * (H - pad.t - pad.b);
+  const line = (vals: number[], offset: number) =>
+    vals.map((v, i) => `${i ? "L" : "M"}${x(i + offset).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+  const off = actual.length - 1;
+  const band =
+    forecast.map((v, i) => `${i ? "L" : "M"}${x(i + off)},${y(v + i * 1.6)}`).join(" ") +
+    " " +
+    [...forecast].reverse().map((v, i) => { const j = forecast.length - 1 - i; return `L${x(j + off)},${y(v - j * 1.6)}`; }).join(" ") +
+    " Z";
+  const stockOut = off + 3;
+
+  return (
+    <figure className="rounded-2xl border border-white/10 bg-night-soft/80 p-5 md:p-6">
+      <figcaption className="flex flex-wrap items-baseline justify-between gap-3 mb-4">
+        <span className="font-display font-semibold text-night-ink">Hoodie zwart, verkoop per week</span>
+        <span className="flex gap-4 text-xs text-night-soft-ink">
+          <span className="flex items-center gap-1.5"><span className="w-4 h-0.5 bg-night-ink" />Verkocht</span>
+          <span className="flex items-center gap-1.5"><span className="w-4 border-t-2 border-dashed border-brand-bright" />Prognose</span>
+        </span>
+      </figcaption>
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label="Voorbeeld: verkoop stijgt van 42 naar 74 per week, prognose loopt op naar 97 per week.">
+        {[40, 60, 80, 100].map((v) => (
+          <g key={v}>
+            <line x1={pad.l} x2={W - pad.r} y1={y(v)} y2={y(v)} stroke="currentColor" className="text-white/8" />
+            <text x={pad.l - 8} y={y(v) + 4} textAnchor="end" className="fill-night-muted-ink text-[11px]">{v}</text>
+          </g>
+        ))}
+        <path d={band} className="fill-brand-bright/15" />
+        <path d={line(actual, 0)} fill="none" strokeWidth="2.5" className="stroke-night-ink" />
+        <path d={line(forecast, off)} fill="none" strokeWidth="2.5" strokeDasharray="6 6" className="stroke-brand-bright" />
+        <line x1={x(stockOut)} x2={x(stockOut)} y1={pad.t} y2={H - pad.b} strokeDasharray="3 4" className="stroke-white/30" />
+        <text x={x(stockOut) + 6} y={pad.t + 12} className="fill-night-soft-ink text-[11px]">Voorraad op</text>
+        {Array.from({ length: weeks }, (_, i) => i).filter((i) => i % 3 === 0).map((i) => (
+          <text key={i} x={x(i)} y={H - 10} textAnchor="middle" className="fill-night-muted-ink text-[11px]">wk {38 + i}</text>
+        ))}
+      </svg>
+      <p className="mt-3 text-sm text-night-soft-ink">
+        Bestelvoorstel: <span className="text-night-ink font-medium">120 stuks voor vrijdag</span>, anders is de voorraad op in week 50.
+      </p>
+    </figure>
+  );
+}
+
+/** Sources flowing into three warehouse layers and out to tools. Dark surfaces. */
+export function WarehouseVisual() {
+  const layers = [
+    { label: "Ruwe data", sub: "kopie van elke bron, met historie", alpha: 0.1 },
+    { label: "Opgeschoond en gekoppeld", sub: "klanten, orders, artikelen", alpha: 0.2 },
+    { label: "Vaste definities", sub: "omzet, marge, voorraad", alpha: 0.32 },
+  ];
+  return (
+    <div className="rounded-2xl border border-white/10 bg-night-soft/80 p-5 md:p-6">
+      <div className="flex flex-wrap gap-2 mb-5" aria-label="Bronnen">
+        {SOURCES.slice(0, 5).map(({ icon: Icon, name }) => (
+          <span key={name} className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-night-elevated px-3 py-1 text-xs text-night-soft-ink">
+            <Icon className="w-3.5 h-3.5 text-brand-bright" aria-hidden="true" />
+            {name}
+          </span>
+        ))}
+      </div>
+      <ArrowDown className="w-5 h-5 text-brand-bright mx-auto mb-3" aria-hidden="true" />
+      <div className="space-y-2.5 [perspective:900px]">
+        {layers.map((l) => (
+          <div
+            key={l.label}
+            className="rounded-xl border border-brand-bright/40 px-5 py-4 flex items-center justify-between gap-4"
+            style={{ background: `rgba(76,130,255,${l.alpha})`, transform: "rotateX(18deg)" }}
+          >
+            <span className="font-display font-semibold text-night-ink text-sm sm:text-base">{l.label}</span>
+            <span className="text-xs text-night-soft-ink text-right">{l.sub}</span>
+          </div>
+        ))}
+      </div>
+      <ArrowDown className="w-5 h-5 text-brand-bright mx-auto my-3" aria-hidden="true" />
+      <div className="grid grid-cols-3 gap-2 text-center text-xs text-night-soft-ink">
+        {[
+          { icon: BarChart3, label: "Power BI" },
+          { icon: LineChart, label: "AI-tools" },
+          { icon: Mail, label: "Rapportages" },
+        ].map(({ icon: Icon, label }) => (
+          <span key={label} className="rounded-lg border border-white/10 bg-night-elevated px-2 py-2.5 flex flex-col items-center gap-1.5">
+            <Icon className="w-4 h-4 text-brand-bright" aria-hidden="true" />
+            {label}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Settings dialog for adding the MCP connector. Light surface. */
+export function ConnectMock() {
+  return (
+    <div className="rounded-2xl border border-rule bg-surface shadow-xl shadow-ink/5 overflow-hidden">
+      <div className="border-b border-rule bg-canvas px-5 py-3 text-xs text-ink-muted">Instellingen › Connectors › Toevoegen</div>
+      <div className="p-5 space-y-4">
+        <label className="block">
+          <span className="text-xs text-ink-muted">Naam</span>
+          <span className="mt-1 block rounded-lg border border-rule px-3 py-2 text-sm text-ink">Bedrijfsdata</span>
+        </label>
+        <label className="block">
+          <span className="text-xs text-ink-muted">Adres van de server</span>
+          <span className="mt-1 block rounded-lg border border-brand/50 px-3 py-2 text-sm font-mono text-ink truncate">https://mcp.jouwbedrijf.nl</span>
+        </label>
+        <div className="flex items-center justify-between pt-1">
+          <span className="inline-flex items-center gap-1.5 text-sm text-ink-soft">
+            <Check className="w-4 h-4 text-brand" aria-hidden="true" /> Verbonden als jan@jouwbedrijf.nl
+          </span>
+          <span className="rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-brand-ink">Klaar</span>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { hero } from "@/lib/site-content";
+import { aiTools, hero } from "@/lib/site-content";
+import { AiLogo } from "@/components/platform/visuals";
 import Reveal from "@/components/ui/Reveal";
 import ChatMockup from "@/components/ui/ChatMockup";
 
@@ -67,12 +68,13 @@ export default function Hero() {
         <Reveal delay={120} className="mt-16 md:mt-24 border-t border-white/8 pt-8">
           <p className="eyebrow text-night-muted-ink mb-5">{hero.trustBar.label}</p>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
-            {hero.trustBar.items.map((c) => (
+            {aiTools.map((t) => (
               <span
-                key={c}
-                className="font-display font-medium text-night-soft-ink/80 text-sm sm:text-base tracking-tight"
+                key={t.name}
+                className="inline-flex items-center gap-2.5 font-display font-medium text-night-soft-ink/80 text-sm sm:text-base tracking-tight"
               >
-                {c}
+                <AiLogo {...t} size="sm" />
+                {t.name}
               </span>
             ))}
           </div>

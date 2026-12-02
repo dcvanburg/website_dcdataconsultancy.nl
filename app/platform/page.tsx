@@ -1,10 +1,48 @@
-import PlatformPageTemplate, { platformMetadata } from "@/components/PlatformPageTemplate";
-import { platformPages } from "@/lib/platform-pages";
+import { Check, Building2, Cloud } from "lucide-react";
+import SectionShell from "@/components/ui/SectionShell";
+import Reveal from "@/components/ui/Reveal";
+import {
+  PlatformShell, PlatformHero, ProblemsSection, FeaturesSection, StepsSection, FaqSection, MoreOnPlatform, platformMetadata,
+} from "@/components/platform/sections";
+import { PlatformDiagram } from "@/components/platform/visuals";
+import { getPlatformPage, hosting } from "@/lib/platform-pages";
 
-const page = platformPages[0];
-
+const page = getPlatformPage("");
 export const metadata = platformMetadata(page);
 
 export default function PlatformPage() {
-  return <PlatformPageTemplate page={page} />;
+  return (
+    <PlatformShell page={page}>
+      <PlatformHero page={page} layout="stacked" visual={<PlatformDiagram />} />
+      <ProblemsSection page={page} style="cards" variant="canvas" />
+      <FeaturesSection page={page} variant="white" />
+      <SectionShell variant="canvas" eyebrow={hosting.eyebrow} heading={hosting.heading} intro={hosting.intro}>
+        <div className="grid md:grid-cols-2 gap-4">
+          {hosting.options.map((o, i) => {
+            const Icon = i === 0 ? Building2 : Cloud;
+            return (
+              <Reveal key={o.title} delay={i * 80} className="rounded-2xl border border-rule bg-surface p-8">
+                <span className="w-12 h-12 rounded-xl bg-brand-soft flex items-center justify-center mb-6">
+                  <Icon className="w-6 h-6 text-brand" aria-hidden="true" />
+                </span>
+                <h3 className="font-display font-bold text-2xl text-ink tracking-tight mb-2">{o.title}</h3>
+                <p className="text-ink-soft leading-relaxed mb-6">{o.text}</p>
+                <ul className="space-y-3">
+                  {o.points.map((pt) => (
+                    <li key={pt} className="flex items-start gap-3 text-ink">
+                      <Check className="w-5 h-5 text-brand shrink-0 mt-0.5" aria-hidden="true" />
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            );
+          })}
+        </div>
+      </SectionShell>
+      <MoreOnPlatform page={page} variant="white" />
+      <StepsSection page={page} variant="canvas" />
+      <FaqSection page={page} variant="white" />
+    </PlatformShell>
+  );
 }

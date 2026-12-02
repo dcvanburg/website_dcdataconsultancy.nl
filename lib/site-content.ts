@@ -8,7 +8,7 @@ export const siteConfig = {
   shortName: "DC Data",
   tagline: "Senior Data Consultancy",
   proposition:
-    "Wij brengen al je bedrijfsdata samen in je eigen cloud, zodat je vragen kunt stellen in ChatGPT, Copilot of Claude. Live binnen 2 weken.",
+    "Wij brengen al je bedrijfsdata samen op één plek, in je eigen cloud of bij ons, zodat je vragen kunt stellen in ChatGPT, Copilot of Claude. Live binnen 2 weken.",
   url: "https://www.dcdataconsultancy.nl",
   email: "dennis@dcdataconsultancy.nl",
   linkedin: "https://www.linkedin.com/in/dennisvanburg/",
@@ -49,6 +49,14 @@ export const footerNav = {
 // HOMEPAGE
 // ─────────────────────────────────────────────────────────────────────────────
 
+export const aiTools = [
+  { name: "ChatGPT", logo: "/logos/ai/chatgpt.svg" },
+  { name: "Microsoft Copilot", logo: "/logos/ai/copilot.svg" },
+  { name: "Claude", logo: "/logos/ai/claude.svg" },
+  { name: "Gemini", logo: "/logos/ai/gemini.svg" },
+  { name: "Mistral", logo: "/logos/ai/mistral.svg" },
+] as const;
+
 export type ChatExample = {
   short: string;
   question: string;
@@ -62,12 +70,11 @@ export const hero = {
   badge: "AI OP JE EIGEN BEDRIJFSDATA",
   heading: "Chat met al je bedrijfsdata.",
   subheading:
-    "Wij brengen je ERP, boekhouding, webshop en CRM samen op één plek, in je eigen cloud. Daarna stel je je vragen gewoon in ChatGPT, Copilot of Claude. Live binnen 2 weken.",
+    "Wij brengen je ERP, boekhouding, webshop en CRM samen op één plek, in je eigen cloud of bij ons. Daarna stel je je vragen gewoon in ChatGPT, Copilot of Claude. Live binnen 2 weken.",
   primaryCta: { label: "Plan een intake", href: "/#contact" },
   secondaryCta: { label: "Bekijk voorbeeldvragen", href: "/voorbeelden" },
   trustBar: {
     label: "Werkt in elk AI-model dat MCP ondersteunt",
-    items: ["ChatGPT", "Microsoft Copilot", "Claude", "Gemini", "Mistral"],
   },
   // Clickable chat demo in the hero. Labelled as example; figures are not client data.
   chat: {
@@ -246,14 +253,14 @@ export const productHome = {
     eyebrow: "Zo werkt het",
     heading: "Je systemen, jouw platform, jouw AI-tool.",
     intro:
-      "Wij koppelen je systemen aan één dataplatform in je eigen cloud. Je AI-tool praat met dat platform via MCP, de open standaard voor AI-koppelingen.",
+      "Wij koppelen je systemen aan één dataplatform, in jouw cloud of de onze. Je AI-tool praat met dat platform via MCP, de open standaard voor AI-koppelingen.",
     sources: { title: "Je systemen", items: ["ERP", "Boekhouding", "Webshop", "CRM", "Marketing", "Excel"] },
     platform: {
       title: "Jouw dataplatform",
-      subtitle: "In je eigen cloud",
+      subtitle: "In jouw cloud of de onze",
       items: ["Alle bronnen gekoppeld", "Vaste definities", "Rechten per rol", "Automatisch ververst"],
     },
-    ai: { title: "Je AI-tool", items: ["ChatGPT", "Microsoft Copilot", "Claude", "Gemini", "Mistral"] },
+    ai: { title: "Je AI-tool" },
     link: "MCP",
   },
   examples: {
@@ -278,7 +285,7 @@ export const productHome = {
     columns: ["Losse AI-koppeling", "BI-dashboard", "DC Data"],
     rows: [
       { label: "Bronnen", values: ["Eén systeem", "Meerdere", "Alle, gecombineerd"] },
-      { label: "Waar staat de data", values: ["Bij de leverancier", "Bij de leverancier", "In je eigen cloud"] },
+      { label: "Waar staat de data", values: ["Bij de leverancier", "Bij de leverancier", "Jij kiest: jouw cloud of de onze"] },
       { label: "Nieuwe vraag", values: ["Kan, binnen één systeem", "Nieuw rapport bouwen", "Gewoon stellen"] },
       { label: "Wie ziet wat", values: ["Per koppeling", "Per rapport", "Per rol, door jou bepaald"] },
       { label: "AI-model", values: ["Vast lijstje", "Niet van toepassing", "Elk model met MCP"] },
@@ -286,17 +293,17 @@ export const productHome = {
   },
   case: {
     eyebrow: "Case",
-    heading: "Groeiend kledingmerk: vier systemen, één plek om vragen te stellen.",
+    heading: "Groeiend kledingmerk: vijf systemen, één plek om vragen te stellen.",
     intro:
-      "Een groeiend kledingmerk verkoopt via de eigen webshop en aan zakelijke klanten. De cijfers zaten verspreid over het ERP, de boekhouding, de webshop en het retourplatform.",
+      "Een groeiend kledingmerk verkoopt via de eigen webshop en aan zakelijke klanten. De cijfers zaten verspreid over het ERP, de boekhouding, de webshop, het retourplatform en de advertentiedata.",
     points: [
-      "Vier bronnen gekoppeld: IT's Perfect, Exact Online, Shopify en Returnless.",
+      "Vijf bronnen gekoppeld: IT's Perfect, Exact Online, Shopify, Returnless en Triple Whale voor de advertentiekosten.",
       "Directie en personeel stellen vragen in Claude, ieder met eigen rechten.",
       "Marge per kanaal, aansluiting tussen ERP en boekhouding en een voorraadprognose op één plek.",
       "Elke nacht ververst. Daarna gaat het platform weer uit, zodat de kosten laag blijven.",
     ],
     stats: [
-      { value: "4", label: "bronnen gekoppeld" },
+      { value: "5", label: "bronnen gekoppeld" },
       { value: "1", label: "plek om vragen te stellen" },
       { value: "Elke nacht", label: "ververst" },
     ],
@@ -307,7 +314,7 @@ export const productHome = {
     items: [
       {
         q: "Waar staat mijn data?",
-        a: "In je eigen cloudomgeving, bijvoorbeeld Microsoft Azure. Wij bouwen het platform daarin, jij bent eigenaar. Je kiest zelf in welke regio de data staat.",
+        a: "Dat kies je zelf. In je eigen cloudomgeving, bijvoorbeeld Microsoft Azure: wij bouwen het platform daarin en jij bent eigenaar. Of je neemt het af als dienst: dan draait het in onze omgeving en regelen wij het beheer. In beide gevallen blijft de data van jou en ziet niemand meer dan jij toestaat.",
       },
       {
         q: "Wie kan wat zien?",
@@ -978,7 +985,7 @@ export const aboutPage = {
 
 export const footer = {
   tagline:
-    "AI op je eigen bedrijfsdata. Al je bronnen op één plek, in je eigen cloud. Ook in te huren als data-specialist.",
+    "AI op je eigen bedrijfsdata. Al je bronnen op één plek, in jouw cloud of de onze. Ook in te huren als data-specialist.",
   linkedinUrl: siteConfig.linkedin,
   copyright: siteConfig.copyright,
 } as const;

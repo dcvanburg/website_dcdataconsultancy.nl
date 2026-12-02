@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     template: "%s | DC Data Consultancy",
   },
   description:
-    "Wij brengen je ERP, boekhouding, webshop en CRM samen in je eigen cloud, zodat je vragen kunt stellen in ChatGPT, Copilot of Claude. Volledig in eigen beheer. Live binnen 2 weken.",
+    "Wij brengen je ERP, boekhouding, webshop en CRM samen op één plek, in je eigen cloud of als dienst, zodat je vragen kunt stellen in ChatGPT, Copilot of Claude. Live binnen 2 weken.",
   keywords: [
     "chatten met je data",
     "AI op eigen bedrijfsdata",
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     title: "Chat met je bedrijfsdata in ChatGPT, Copilot en Claude | DC Data Consultancy",
     description:
-      "Al je bedrijfsdata op één plek, in je eigen cloud. Stel je vragen in ChatGPT, Copilot of Claude. Live binnen 2 weken.",
+      "Al je bedrijfsdata op één plek, in je eigen cloud of als dienst. Stel je vragen in ChatGPT, Copilot of Claude. Live binnen 2 weken.",
     images: [
       {
         url: "/images/og-default.png",
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Chat met je bedrijfsdata | DC Data Consultancy",
     description:
-      "Al je bedrijfsdata op één plek, in je eigen cloud. Stel je vragen in ChatGPT, Copilot of Claude. Live binnen 2 weken.",
+      "Al je bedrijfsdata op één plek, in je eigen cloud of als dienst. Stel je vragen in ChatGPT, Copilot of Claude. Live binnen 2 weken.",
   },
   robots: {
     index: true,

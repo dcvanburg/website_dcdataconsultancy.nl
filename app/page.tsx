@@ -17,20 +17,22 @@ import Reveal from "@/components/ui/Reveal";
 import FaqList from "@/components/ui/FaqList";
 import QuestionList from "@/components/ui/QuestionList";
 import CtaBanner from "@/components/ui/CtaBanner";
-import { productHome as p } from "@/lib/site-content";
+import { aiTools, productHome as p } from "@/lib/site-content";
+import { AiLogo } from "@/components/platform/visuals";
 import { platformPages } from "@/lib/platform-pages";
-import { PlatformCards } from "@/components/PlatformPageTemplate";
+import { PlatformCards } from "@/components/platform/sections";
 
 const nv = p.nowVsWith;
 const hw = p.howItWorks;
 
-function DiagramBox({ title, items }: { title: string; items: readonly string[] }) {
+function DiagramBox({ title, items, logos }: { title: string; items: readonly string[]; logos?: Record<string, string> }) {
   return (
     <div className="rounded-2xl border border-rule bg-surface p-6">
       <p className="font-display font-bold text-lg text-ink tracking-tight mb-5">{title}</p>
       <ul className="flex flex-wrap gap-2">
         {items.map((i) => (
-          <li key={i} className="rounded-full border border-rule bg-surface-2 px-3 py-1.5 text-sm text-ink-soft">
+          <li key={i} className="inline-flex items-center gap-2 rounded-full border border-rule bg-surface-2 px-3 py-1.5 text-sm text-ink-soft">
+            {logos?.[i] ? <AiLogo name={i} logo={logos[i]} size="sm" /> : null}
             {i}
           </li>
         ))}
@@ -111,7 +113,7 @@ export default function Home() {
               </ul>
             </div>
             <DiagramArrow label={hw.link} />
-            <DiagramBox title={hw.ai.title} items={hw.ai.items} />
+            <DiagramBox title={hw.ai.title} items={aiTools.map((t) => t.name)} logos={Object.fromEntries(aiTools.map((t) => [t.name, t.logo]))} />
           </Reveal>
           <Reveal className="mt-8">
             <Link href="/platform" className="group inline-flex items-center gap-2 font-display font-semibold text-ink hover:text-brand transition-colors">

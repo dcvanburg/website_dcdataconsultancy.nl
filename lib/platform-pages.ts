@@ -10,7 +10,7 @@ export type PlatformPage = {
   metaTitle: string;
   metaDescription: string;
   hero: { eyebrow: string; heading: string; subheading: string };
-  demo: ChatData;
+  demo?: ChatData;
   problems: { heading: string; items: readonly string[] };
   features: { heading: string; intro?: string; items: readonly { title: string; text: string }[] };
   steps: { heading: string; items: readonly { title: string; text: string }[] };
@@ -23,17 +23,16 @@ export const platformPages: readonly PlatformPage[] = [
   {
     slug: "",
     navLabel: "Het dataplatform",
-    card: "Al je bronnen op één plek, in je eigen cloud. De basis onder alles hieronder.",
-    metaTitle: "AI-dataplatform in je eigen cloud | DC Data Consultancy",
+    card: "Al je bronnen op één plek, in jouw cloud of de onze. De basis onder alles hieronder.",
+    metaTitle: "AI-dataplatform voor je bedrijfsdata | DC Data Consultancy",
     metaDescription:
-      "Al je bedrijfsdata op één plek, in je eigen cloud. Met vaste definities en rechten per rol. De basis voor chat met je data, prognoses, rapportages en eigen apps.",
+      "Al je bedrijfsdata op één plek, in je eigen cloud of als dienst. Met vaste definities en rechten per rol. De basis voor chat met je data, prognoses, rapportages en eigen apps.",
     hero: {
       eyebrow: "Het dataplatform",
-      heading: "Al je bedrijfsdata op één plek, in je eigen cloud.",
+      heading: "Al je bedrijfsdata op één plek. Klaar voor AI.",
       subheading:
         "Wij koppelen je ERP, boekhouding, webshop, CRM en andere bronnen aan één platform. Met vaste definities, rechten per rol en elke nacht verse data. Daarop bouwen we wat je nodig hebt: chat, prognoses, rapportages of een eigen app.",
     },
-    demo: hero.chat,
     problems: {
       heading: "Herkenbaar?",
       items: [
@@ -50,7 +49,7 @@ export const platformPages: readonly PlatformPage[] = [
         { title: "Vaste definities", text: "Marge, omzet en voorraad betekenen overal hetzelfde. Zoals jullie ze hebben vastgelegd, niet zoals een tool ze raadt." },
         { title: "Rechten per rol", text: "Je bepaalt wie wat ziet. Iemand van de klantenservice ziet bijvoorbeeld geen boekhouding." },
         { title: "Automatisch ververst", text: "Elke nacht, of vaker als dat nodig is. Daarna kan het platform uit, zodat de kosten laag blijven." },
-        { title: "In je eigen cloud", text: "Het platform draait in jouw cloudomgeving, bijvoorbeeld Microsoft Azure. Jij bent eigenaar van de data en de code." },
+        { title: "Jouw cloud of de onze", text: "We bouwen het platform in jouw cloudomgeving, of je neemt het af als dienst bij ons. In beide gevallen blijft de data van jou." },
         { title: "Open standaard", text: "AI-tools praten via MCP met het platform. Je zit niet vast aan één AI-leverancier." },
       ],
     },
@@ -64,7 +63,7 @@ export const platformPages: readonly PlatformPage[] = [
     },
     faqs: [
       { q: "Wat als we al een datawarehouse of Power BI hebben?", a: "Dan bouwen we daarop verder. We gebruiken wat er staat en voegen toe wat ontbreekt, zoals vaste definities en de koppeling met AI-tools." },
-      { q: "Waar staat mijn data?", a: "In je eigen cloudomgeving. Wij bouwen het platform daarin, jij bent eigenaar. Je kiest zelf in welke regio de data staat." },
+      { q: "Waar staat mijn data?", a: "Dat kies je zelf. In je eigen cloudomgeving, waar jij eigenaar bent van data en code. Of in onze omgeving, als dienst: dan regelen wij het beheer. In beide gevallen ziet niemand meer dan jij toestaat." },
       { q: "Moet ik alle toepassingen afnemen?", a: "Nee. Het platform is de basis. Je kiest zelf wat je erop wilt: chat, prognoses, rapportages of een eigen app. Dat kan ook later." },
       { q: "Wat kost het?", a: "Dat hangt af van je bronnen en vragen. Na de intake krijg je een voorstel: welke bronnen, welke vragen en wat het kost." },
     ],
@@ -75,16 +74,16 @@ export const platformPages: readonly PlatformPage[] = [
     card: "Stel je vragen in ChatGPT, Copilot of Claude en krijg antwoord uit je eigen cijfers.",
     metaTitle: "Chat met je bedrijfsdata in ChatGPT, Copilot of Claude | DC Data",
     metaDescription:
-      "Stel vragen over je eigen bedrijfsdata in ChatGPT, Microsoft Copilot of Claude. Via MCP, met rechten per rol en je data in je eigen cloud.",
+      "Stel vragen over je eigen bedrijfsdata in ChatGPT, Microsoft Copilot of Claude. Via MCP, met rechten per rol en je data onder jouw controle.",
     hero: {
       eyebrow: "Chat met je data",
       heading: "Vraag het gewoon in ChatGPT, Copilot of Claude.",
       subheading:
         "Je AI-tool krijgt via MCP toegang tot je dataplatform. Je stelt je vraag in gewone taal en krijgt antwoord uit je eigen cijfers, met de bron erbij. Alleen wat jij toestaat.",
     },
-    demo: hero.chat,
+    demo: { ...hero.chat, examples: pick("Marge per kanaal", "Kosten", "Bestelling opzoeken", "Advertenties") },
     problems: {
-      heading: "Herkenbaar?",
+      heading: "Waarom niet een losse koppeling?",
       items: [
         "Voor elke vraag moet iemand een export maken of een rapport bouwen.",
         "Een losse AI-koppeling ziet maar één systeem.",
@@ -193,45 +192,6 @@ export const platformPages: readonly PlatformPage[] = [
       subheading:
         "Elke maandag om 8 uur de omzet per kanaal in je mailbox. Elke ochtend de wachtende orders in Teams. Een seintje als de marge zakt. Je hoeft er niet om te vragen.",
     },
-    demo: {
-      label: "Voorbeeld",
-      hint: "Kies een rapport",
-      examples: [
-        {
-          short: "Weekrapport",
-          question: "Elke maandag om 8 uur: de omzet per kanaal van vorige week.",
-          rows: [
-            { label: "Webshop", value: "€ 48.300", delta: "+6%" },
-            { label: "Zakelijke klanten", value: "€ 31.900", delta: "−3%" },
-            { label: "Marketplaces", value: "€ 12.100", delta: "+11%" },
-          ],
-          conclusion: "Komt elke maandag om 8:00 in de mailbox van de directie, met een link naar de details.",
-          source: "ERP en webshop",
-        },
-        {
-          short: "Melding in Teams",
-          question: "Elke ochtend in Teams: orders die langer dan 5 dagen op voorraad wachten.",
-          rows: [
-            { label: "Order 100-48177", value: "6 dagen", delta: "hoodie" },
-            { label: "Order 100-48190", value: "5 dagen", delta: "jas" },
-            { label: "Order 100-48204", value: "5 dagen", delta: "jas" },
-          ],
-          conclusion: "Komt elke ochtend om 9:00 in het inkoopkanaal. Geen wachtende orders, dan geen bericht.",
-          source: "ERP · orders en voorraad",
-        },
-        {
-          short: "Maandafsluiting",
-          question: "Eerste werkdag van de maand: wat staat er nog open voor de afsluiting?",
-          rows: [
-            { label: "Verzonden, niet geboekt", value: "14", delta: "€ 6.240" },
-            { label: "Open inkoopfacturen", value: "9", delta: "€ 18.900" },
-            { label: "Verschil ERP en boekhouding", value: "€ 312", delta: "" },
-          ],
-          conclusion: "Komt op de eerste werkdag van elke maand bij finance binnen.",
-          source: "ERP en boekhouding",
-        },
-      ],
-    },
     problems: {
       heading: "Herkenbaar?",
       items: [
@@ -276,34 +236,6 @@ export const platformPages: readonly PlatformPage[] = [
       subheading:
         "Met Claude Code of Lovable bouwt een collega zo een orderbord of klantoverzicht. Het lastige is de data. Via een API op je dataplatform krijgt elke app dezelfde, actuele cijfers. Wij bouwen het voor je, of je team doet het zelf.",
     },
-    demo: {
-      label: "Voorbeeld",
-      hint: "Kies een app",
-      examples: [
-        {
-          short: "Klantoverzicht",
-          question: "Een pagina per klant met omzet, marge en openstaande facturen.",
-          rows: [
-            { label: "Omzet dit jaar", value: "€ 128.400", delta: "+14%" },
-            { label: "Brutomarge", value: "38%", delta: "−2 pt" },
-            { label: "Open facturen", value: "€ 6.210", delta: "1 te laat" },
-          ],
-          conclusion: "Sales opent de pagina voor een klantbezoek. Finance ziet dezelfde cijfers.",
-          source: "API · dataplatform",
-        },
-        {
-          short: "Doelenbord",
-          question: "Een scherm op kantoor met de omzet per team tegenover het doel van deze maand.",
-          rows: [
-            { label: "Webshop", value: "€ 162.000", delta: "92% van doel" },
-            { label: "Zakelijk", value: "€ 118.500", delta: "104% van doel" },
-            { label: "Marketplaces", value: "€ 41.300", delta: "77% van doel" },
-          ],
-          conclusion: "Het scherm haalt de cijfers via de API, met een eigen sleutel die alleen omzet mag lezen.",
-          source: "API · dataplatform",
-        },
-      ],
-    },
     problems: {
       heading: "Het probleem met zelfgebouwde apps.",
       items: [
@@ -342,42 +274,14 @@ export const platformPages: readonly PlatformPage[] = [
     slug: "datawarehouse",
     navLabel: "Datawarehouse",
     card: "Het fundament: al je data gestructureerd op één plek. Ook los, bijvoorbeeld onder Power BI.",
-    metaTitle: "Datawarehouse bouwen in je eigen cloud | DC Data Consultancy",
+    metaTitle: "Datawarehouse bouwen voor je bedrijfsdata | DC Data Consultancy",
     metaDescription:
-      "Een datawarehouse dat al je bronnen samenbrengt met vaste definities en historie. In je eigen cloud, als basis voor Power BI, AI en rapportages.",
+      "Een datawarehouse dat al je bronnen samenbrengt met vaste definities en historie. In je eigen cloud of als dienst, als basis voor Power BI, AI en rapportages.",
     hero: {
       eyebrow: "Datawarehouse",
       heading: "Eén bron voor al je cijfers.",
       subheading:
         "Je ERP is gemaakt om orders te verwerken, niet om vragen te beantwoorden. Een datawarehouse zet al je bronnen netjes naast elkaar, met vaste definities en historie. De basis voor Power BI, AI en rapportages.",
-    },
-    demo: {
-      label: "Voorbeeld",
-      hint: "Kies een vraag",
-      examples: [
-        {
-          short: "Aansluiting",
-          question: "Klopt de omzet in ons ERP met de boekhouding?",
-          rows: [
-            { label: "Omzet ERP", value: "€ 412.300", delta: "" },
-            { label: "Omzet boekhouding", value: "€ 409.850", delta: "" },
-            { label: "Verschil", value: "€ 2.450", delta: "3 orders" },
-          ],
-          conclusion: "Drie orders zijn verzonden maar nog niet gefactureerd. In het ERP tellen ze al als omzet.",
-          source: "ERP en boekhouding · datawarehouse",
-        },
-        {
-          short: "Historie",
-          question: "Hoe doet dit kwartaal het tegenover hetzelfde kwartaal twee jaar geleden?",
-          rows: [
-            { label: "Omzet", value: "€ 1,24 mln", delta: "+18%" },
-            { label: "Brutomarge", value: "42%", delta: "+3 pt" },
-            { label: "Gemiddelde order", value: "€ 186", delta: "+9%" },
-          ],
-          conclusion: "Het warehouse bewaart de historie, ook als het ERP oude gegevens overschrijft.",
-          source: "Datawarehouse · historie sinds 2023",
-        },
-      ],
     },
     problems: {
       heading: "Herkenbaar?",
@@ -394,7 +298,7 @@ export const platformPages: readonly PlatformPage[] = [
         { title: "Vaste definities", text: "Omzet, marge en voorraad zijn één keer vastgelegd en getest." },
         { title: "Historie", text: "Vergelijk dit kwartaal met twee jaar geleden, ook als je bronsysteem dat niet bewaart." },
         { title: "Gangbare techniek", text: "Gebouwd met bijvoorbeeld Microsoft Fabric en dbt. Je eigen IT kan meekijken en meebeheren." },
-        { title: "In je eigen cloud", text: "Jij bent eigenaar van de data en de code. Je zit nergens aan vast." },
+        { title: "Jouw cloud of de onze", text: "In je eigen omgeving ben je eigenaar van data en code. Als dienst regelen wij het beheer. Overstappen kan altijd." },
       ],
     },
     steps: {
@@ -415,3 +319,93 @@ export const platformPages: readonly PlatformPage[] = [
 ];
 
 export const platformHref = (slug: string) => (slug ? `/platform/${slug}` : "/platform");
+
+export const getPlatformPage = (slug: string) => {
+  const page = platformPages.find((p) => p.slug === slug);
+  if (!page) throw new Error(`Unknown platform page: ${slug}`);
+  return page;
+};
+
+// Page-specific sections.
+
+export const hosting = {
+  eyebrow: "Twee manieren",
+  heading: "In jouw cloud, of als dienst bij ons.",
+  intro: "Je kiest zelf waar het platform draait. De toepassingen en de rechten per rol zijn in beide gevallen hetzelfde.",
+  options: [
+    {
+      title: "In jouw cloud",
+      text: "Wij bouwen het platform in je eigen cloudomgeving, bijvoorbeeld Microsoft Azure.",
+      points: [
+        "Jij bent eigenaar van data en code",
+        "Past binnen je eigen IT- en beveiligingsbeleid",
+        "Je IT kan meekijken en meebeheren",
+      ],
+    },
+    {
+      title: "Als dienst bij ons",
+      text: "Het platform draait in onze omgeving. Jij gebruikt het, wij regelen de rest.",
+      points: [
+        "Geen eigen cloudomgeving nodig",
+        "Beheer, updates en monitoring geregeld",
+        "Later naar je eigen cloud verhuizen kan",
+      ],
+    },
+  ],
+} as const;
+
+export const reportGroups = {
+  eyebrow: "Voorbeelden",
+  heading: "Welke rapporten teams vaak automatisch krijgen.",
+  groups: [
+    { team: "Directie", items: ["Omzet en marge per week", "Maandcijfers tegenover vorig jaar", "Signaal als de marge zakt"] },
+    { team: "Finance", items: ["Openstaande posten voor de afsluiting", "Debiteuren op ouderdom", "Aansluiting ERP en boekhouding"] },
+    { team: "Inkoop", items: ["Orders die op voorraad wachten", "Bestelvoorstel per artikel", "Leverbetrouwbaarheid per leverancier"] },
+    { team: "Sales", items: ["Omzet per klant deze maand", "Klanten die minder bestellen dan normaal", "Openstaande offertes"] },
+    { team: "Marketing", items: ["Opbrengst per advertentie-euro", "Retouren per product", "Nieuwe tegenover terugkerende klanten"] },
+  ],
+} as const;
+
+export const buildCompare = {
+  eyebrow: "Vergelijking",
+  heading: "Zelf in elkaar gezet, of gebouwd op het platform.",
+  without: {
+    title: "Zonder platform",
+    items: [
+      "Data als export in de app gebakken, na een week oud",
+      "Elke app rekent marge net anders",
+      "ERP-wachtwoord in de code",
+      "Iedereen met de link ziet alles",
+    ],
+  },
+  with: {
+    title: "Op het platform",
+    items: [
+      "Actuele data via de API",
+      "Dezelfde definities als je AI-tool en rapporten",
+      "Eigen sleutel per app, nooit een ERP-wachtwoord",
+      "Rechten per gebruiker of rol",
+    ],
+  },
+  ideas: [
+    "Orderbord voor het magazijn",
+    "Klantoverzicht voor sales",
+    "Doelenbord op kantoor",
+    "Voorraadscherm met minimumvoorraad",
+    "Debiteurenlijst voor finance",
+    "Projectcockpit met nacalculatie",
+  ],
+} as const;
+
+export const warehouseExplainer = {
+  eyebrow: "Uitleg",
+  heading: "Waarom niet gewoon rapporteren uit je ERP?",
+  left: {
+    title: "Je ERP",
+    text: "Gemaakt om het werk te doen: orders invoeren, voorraad bijhouden, facturen maken. Vragen over meerdere maanden of systemen maken het traag, en oude gegevens worden vaak overschreven.",
+  },
+  right: {
+    title: "Je datawarehouse",
+    text: "Gemaakt om vragen te beantwoorden. Alle bronnen staan netjes naast elkaar, de historie blijft bewaard en definities zijn één keer vastgelegd en getest.",
+  },
+} as const;
