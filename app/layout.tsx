@@ -27,27 +27,24 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default:
-      "DC Data Consultancy | Senior Data Engineering Consultancy Nederland",
+    default: "Chat met je bedrijfsdata in ChatGPT, Copilot en Claude | DC Data Consultancy",
     template: "%s | DC Data Consultancy",
   },
   description:
-    "Senior data engineering consultancy voor heel Nederland. Schaalbare pipelines en cloud dataplatforms als fundering voor BI, analytics en AI. Zonder betrouwbare data en vaste metrics hallucineren LLM's. Door Dennis van Burg, sinds 2016 in data.",
+    "Wij brengen je ERP, boekhouding, webshop en CRM samen in je eigen cloud, zodat je vragen kunt stellen in ChatGPT, Copilot of Claude. Volledig in eigen beheer. Live binnen 2 weken.",
   keywords: [
+    "chatten met je data",
+    "AI op eigen bedrijfsdata",
+    "ChatGPT koppelen aan ERP",
+    "Copilot bedrijfsdata",
+    "Claude bedrijfsdata",
+    "MCP server bedrijfsdata",
+    "Exact Online AI",
+    "dataplatform MKB",
+    "AI data analyse",
     "data engineering consultancy",
-    "data engineer Nederland",
     "freelance data engineer",
-    "interim data engineer Nederland",
-    "data consultancy Nederland",
-    "modern data stack consultant",
-    "data platform consultant",
-    "data analytics consultancy",
     "analytics engineering consultant",
-    "AI data engineering",
-    "LLM dataplatform",
-    "MCP consultant Nederland",
-    "semantic layer AI",
-    "AI readiness data",
   ],
   authors: [{ name: "Dennis van Burg", url: siteConfig.linkedin }],
   creator: "Dennis van Burg",
@@ -57,24 +54,23 @@ export const metadata: Metadata = {
     locale: "nl_NL",
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title:
-      "DC Data Consultancy | Senior Data Engineering Consultancy Nederland",
+    title: "Chat met je bedrijfsdata in ChatGPT, Copilot en Claude | DC Data Consultancy",
     description:
-      "Senior data engineering consultancy voor heel Nederland. Dataplatforms waar BI, analytics en AI op kunnen vertrouwen, omdat pipelines en metrics kloppen.",
+      "Al je bedrijfsdata op één plek, in je eigen cloud. Stel je vragen in ChatGPT, Copilot of Claude. Live binnen 2 weken.",
     images: [
       {
         url: "/images/og-default.png",
         width: 1200,
         height: 630,
-        alt: "DC Data Consultancy. Senior Data Engineering Consultancy.",
+        alt: "DC Data Consultancy. Chat met je bedrijfsdata.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "DC Data Consultancy | Senior Data Engineering Consultancy",
+    title: "Chat met je bedrijfsdata | DC Data Consultancy",
     description:
-      "Senior data engineering consultancy voor heel Nederland. Schaalbare dataplatforms als fundering voor BI, analytics en betrouwbare AI.",
+      "Al je bedrijfsdata op één plek, in je eigen cloud. Stel je vragen in ChatGPT, Copilot of Claude. Live binnen 2 weken.",
   },
   robots: {
     index: true,

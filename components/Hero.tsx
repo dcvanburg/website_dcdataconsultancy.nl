@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { hero } from "@/lib/site-content";
 import Reveal from "@/components/ui/Reveal";
-import StackDiagram from "@/components/ui/StackDiagram";
+import ChatMockup from "@/components/ui/ChatMockup";
 
 export default function Hero() {
   return (
@@ -60,14 +60,14 @@ export default function Hero() {
           </div>
 
           <Reveal delay={260} className="lg:col-span-5">
-            <StackDiagram />
+            <ChatMockup />
           </Reveal>
         </div>
 
         <Reveal delay={120} className="mt-16 md:mt-24 border-t border-white/8 pt-8">
           <p className="eyebrow text-night-muted-ink mb-5">{hero.trustBar.label}</p>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
-            {hero.trustBar.clients.map((c) => (
+            {hero.trustBar.items.map((c) => (
               <span
                 key={c}
                 className="font-display font-medium text-night-soft-ink/80 text-sm sm:text-base tracking-tight"

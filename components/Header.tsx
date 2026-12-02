@@ -7,7 +7,8 @@ import { siteConfig, footerNav } from "@/lib/site-content";
 import { Menu, X, ChevronDown, ArrowRight } from "lucide-react";
 
 const topNav = [
-  { label: "Diensten", href: "/diensten", dropdown: footerNav.diensten },
+  { label: "Voorbeelden", href: "/voorbeelden" },
+  { label: "Inhuren", href: "/diensten", dropdown: footerNav.diensten },
   { label: "Over Dennis", href: "/over-dennis" },
 ] as const;
 
@@ -119,7 +120,7 @@ export default function Header() {
                   : "bg-white/10 text-night-ink border border-white/15 hover:bg-white/15"
               }`}
             >
-              Plan kennismaking
+              Plan een intake
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
             </Link>
           </nav>
@@ -170,7 +171,7 @@ export default function Header() {
               className="mt-4 w-full text-center px-5 py-3 bg-brand text-brand-ink font-display font-semibold rounded-lg"
               onClick={closeMobile}
             >
-              Plan een kennismaking
+              Plan een intake
             </Link>
           </nav>
         </div>
