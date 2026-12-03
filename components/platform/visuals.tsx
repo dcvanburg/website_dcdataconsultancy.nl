@@ -410,7 +410,7 @@ export function HubDiagram({
         <p className={label}>Jouw systemen</p>
         <span />
         <span />
-        <p className={`${label} text-center text-brand-bright`}>MCP</p>
+        <span />
         <p className={label}>Je AI-tool</p>
       </div>
       <div className={`grid grid-cols-1 ${cols} items-start text-brand-bright`}>
@@ -440,7 +440,7 @@ export function HubDiagram({
           <div className="lg:h-[396px]" />
         </div>
         <div className="hidden lg:block"><Connectors ys={aiY} side="right" spread={detailed ? 0.35 : 0.18} /></div>
-        <p className={`${label} mb-3 lg:hidden`}>Je AI-tool <span className="text-brand-bright">via MCP</span></p>
+        <p className={`${label} mb-3 lg:hidden`}>Je AI-tool</p>
         <ul className="grid grid-cols-2 lg:grid-cols-1 gap-3 lg:pt-[var(--ai-top)]" style={{ "--ai-top": `${AI_TOP}px` } as React.CSSProperties}>
           {aiTools.map((t) => (
             <li key={t.name} className="h-14 flex items-center gap-3 rounded-xl bg-white px-2.5 shadow-lg shadow-black/20">
