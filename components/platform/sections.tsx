@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, X } from "lucide-react";
+import { ArrowRight, X } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ContactSection from "@/components/ContactSection";
@@ -259,38 +259,3 @@ export function PlatformCards({ pages }: { pages: readonly PlatformPage[] }) {
   );
 }
 
-/** Two columns side by side: a "without" list and a "with" list. */
-export function CompareColumns({
-  without,
-  with: withList,
-}: {
-  without: { title: string; items: readonly string[] };
-  with: { title: string; items: readonly string[] };
-}) {
-  return (
-    <div className="grid md:grid-cols-2 gap-4">
-      <Reveal className="rounded-2xl border border-rule bg-canvas p-7">
-        <p className="font-display font-bold text-lg text-ink mb-5">{without.title}</p>
-        <ul className="space-y-3.5">
-          {without.items.map((i) => (
-            <li key={i} className="flex items-start gap-3 text-ink-soft">
-              <X className="w-5 h-5 text-ink-muted shrink-0 mt-0.5" aria-hidden="true" />
-              {i}
-            </li>
-          ))}
-        </ul>
-      </Reveal>
-      <Reveal delay={80} className="rounded-2xl border border-brand/30 bg-brand-soft/40 p-7">
-        <p className="font-display font-bold text-lg text-ink mb-5">{withList.title}</p>
-        <ul className="space-y-3.5">
-          {withList.items.map((i) => (
-            <li key={i} className="flex items-start gap-3 text-ink">
-              <Check className="w-5 h-5 text-brand shrink-0 mt-0.5" aria-hidden="true" />
-              {i}
-            </li>
-          ))}
-        </ul>
-      </Reveal>
-    </div>
-  );
-}

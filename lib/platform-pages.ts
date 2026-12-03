@@ -366,36 +366,14 @@ export const reportGroups = {
   ],
 } as const;
 
-export const buildCompare = {
-  eyebrow: "Vergelijking",
-  heading: "Zelf in elkaar gezet, of gebouwd op het platform.",
-  without: {
-    title: "Zonder platform",
-    items: [
-      "Data als export in de app gebakken, na een week oud",
-      "Elke app rekent marge net anders",
-      "ERP-wachtwoord in de code",
-      "Iedereen met de link ziet alles",
-    ],
-  },
-  with: {
-    title: "Op het platform",
-    items: [
-      "Actuele data via de API",
-      "Dezelfde definities als je AI-tool en rapporten",
-      "Eigen sleutel per app, nooit een ERP-wachtwoord",
-      "Rechten per gebruiker of rol",
-    ],
-  },
-  ideas: [
-    "Orderbord voor het magazijn",
-    "Klantoverzicht voor sales",
-    "Doelenbord op kantoor",
-    "Voorraadscherm met minimumvoorraad",
-    "Debiteurenlijst voor finance",
-    "Projectcockpit met nacalculatie",
-  ],
-} as const;
+export const buildIdeas = [
+  "Orderbord voor het magazijn",
+  "Klantoverzicht voor sales",
+  "Doelenbord op kantoor",
+  "Voorraadscherm met minimumvoorraad",
+  "Debiteurenlijst voor finance",
+  "Projectcockpit met nacalculatie",
+] as const;
 
 export const warehouseExplainer = {
   eyebrow: "Uitleg",
