@@ -58,6 +58,13 @@ export default function Hero() {
                 <ArrowRight className="w-4 h-4 text-brand-bright group-hover:translate-x-1 transition-transform" />
               </Link>
             </Reveal>
+
+            <Reveal delay={260} className="mt-8">
+              <Link href="/platform" className="group inline-flex items-center gap-2 font-display font-semibold text-night-ink hover:text-brand-bright transition-colors">
+                Meer over het dataplatform
+                <ArrowRight className="w-4 h-4 text-brand-bright group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </Reveal>
           </div>
 
           <Reveal delay={260} className="xl:col-span-7">

@@ -407,14 +407,14 @@ export function HubDiagram({
   return (
     <div>
       <div className={`hidden lg:grid ${cols} mb-4`}>
-        <p className={label}>Je systemen</p>
+        <p className={label}>Jouw systemen</p>
         <span />
         <span />
         <p className={`${label} text-center text-brand-bright`}>MCP</p>
         <p className={label}>Je AI-tool</p>
       </div>
       <div className={`grid grid-cols-1 ${cols} items-start text-brand-bright`}>
-        <p className={`${label} mb-3 lg:hidden`}>Je systemen</p>
+        <p className={`${label} mb-3 lg:hidden`}>Jouw systemen</p>
         <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
           {SOURCES.map(({ name, system, logo, more }) => (
             <li key={name} className="h-14 flex items-center gap-3 rounded-xl bg-white px-2.5 shadow-lg shadow-black/20">
