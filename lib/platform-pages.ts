@@ -174,7 +174,7 @@ export const platformPages: readonly PlatformPage[] = [
       ],
     },
     faqs: [
-      { q: "Hoeveel historie is nodig?", a: "Liefst een jaar, zodat seizoenen zichtbaar zijn. Met minder kan ook, dan is de prognose minder scherp." },
+      { q: "Hoeveel historie is nodig?", a: "Liefst twee jaar, zodat seizoenen en trend zichtbaar zijn. Met minder kan ook, dan is de prognose minder scherp." },
       { q: "Hoe nauwkeurig is het?", a: "Dat verschilt per artikel. We testen de prognose op de afgelopen maanden en laten zien hoe groot de afwijking was. Zo weet je hoeveel je erop kunt bouwen." },
       { q: "Heb ik het dataplatform nodig?", a: "Ja. De prognoses rekenen met de data uit het platform. Daardoor kloppen ze met de rest van je cijfers." },
     ],
