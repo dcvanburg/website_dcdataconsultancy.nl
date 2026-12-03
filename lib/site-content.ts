@@ -69,7 +69,7 @@ export const hero = {
   badge: "AI OP JE EIGEN BEDRIJFSDATA",
   heading: "Jouw systemen, jouw platform, jouw AI-tool.",
   subheading:
-    "Wij koppelen je ERP, boekhouding, webshop en CRM aan één dataplatform, in jouw cloud of de onze. Je AI-tool praat met dat platform via MCP, de open standaard voor AI-koppelingen. Zo stel je je vragen gewoon in ChatGPT, Copilot of Claude. Live binnen 2 weken.",
+    "Wij koppelen je ERP, boekhouding, webshop en CRM aan één dataplatform, in jouw cloud of de onze. Je AI-tool praat met dat platform. Zo stel je je vragen gewoon in ChatGPT, Copilot of Claude. Live binnen 2 weken.",
   primaryCta: { label: "Plan een intake", href: "/#contact" },
   secondaryCta: { label: "Bekijk voorbeeldvragen", href: "/voorbeelden" },
   // Clickable chat demo in the hero. Labelled as example; figures are not client data.
