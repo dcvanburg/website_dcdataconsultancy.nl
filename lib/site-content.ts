@@ -329,7 +329,7 @@ export const productHome = {
         a: "Dat hangt af van het aantal bronnen en wat er al staat. Na de intake krijg je een voorstel met de prijs voor de bouw en een inschatting van de maandelijkse kosten.",
       },
       {
-        q: "Is live binnen 2 weken realistisch?",
+        q: "Zijn eerste werkende producten binnen 2 weken realistisch?",
         a: "Ja, voor de eerste versie met je belangrijkste bronnen. Korte iteraties met snel resultaat naar werkende onderdelen.",
       },
     ],
@@ -342,7 +342,7 @@ export const productHome = {
   cta: {
     heading: "Sneller betere keuzes, op basis van je eigen data.",
     subheading:
-      "Een intake van 30 minuten: welke bronnen, welke vragen, en wat er binnen 2 weken live kan staan.",
+      "Een intake van 30 minuten: welke bronnen, welke vragen, en wat er binnen 2 weken werkend kan staan.",
     cta: { label: "Plan een intake", href: "/#contact" },
   },
 } as const;

@@ -58,7 +58,7 @@ export const platformPages: readonly PlatformPage[] = [
       items: [
         { title: "Intake", text: "We bespreken je bronnen, je belangrijkste vragen en wie wat mag zien. Daarna krijg je een voorstel met de prijs." },
         { title: "Bouwen", text: "We koppelen de bronnen, leggen de definities vast en zetten de rechten goed." },
-        { title: "Live binnen 2 weken", text: "Je stelt je eerste vragen. Daarna breiden we uit met meer bronnen en toepassingen." },
+        { title: "Eerste werkende producten binnen 2 weken", text: "Je stelt je eerste vragen. Daarna breiden we uit met meer bronnen en toepassingen." },
       ],
     },
     faqs: [
