@@ -19,17 +19,12 @@ export default function Hero() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 md:pt-44 pb-20 md:pb-28">
         {/* Diagram needs ~700px: side by side from xl, stacked below. */}
-        <div className="grid xl:grid-cols-12 gap-14 xl:gap-12 items-center">
+        <div className="grid xl:grid-cols-12 gap-14 xl:gap-10 items-center">
           <div className="xl:col-span-5">
-            <Reveal as="p" className="chip border-white/10 bg-white/5 text-night-soft-ink mb-7">
-              <span className="h-1.5 w-1.5 rounded-full bg-brand-bright" />
-              {hero.badge}
-            </Reveal>
-
             <Reveal
               as="h1"
               delay={60}
-              className="font-display font-extrabold tracking-tight text-night-ink text-4xl sm:text-5xl lg:text-6xl leading-[1.02] mb-7 text-balance"
+              className="font-display font-bold tracking-tight text-night-ink text-4xl sm:text-5xl xl:text-[2.75rem] leading-[1.1] mb-6 text-balance"
             >
               {hero.heading}
             </Reveal>
@@ -67,7 +62,7 @@ export default function Hero() {
             </Reveal>
           </div>
 
-          <Reveal delay={260} className="xl:col-span-7">
+          <Reveal delay={260} className="xl:col-span-7 rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-7">
             <HubDiagram platform={productHome.howItWorks.platform} />
           </Reveal>
         </div>

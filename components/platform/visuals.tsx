@@ -284,16 +284,23 @@ export function ConnectMock() {
   );
 }
 
-// Hub diagram geometry (lg+): cards are h-14 (56px) with gap-3 (12px), so row centres sit 68px apart.
-const HUB_H = 396;
-const HUB_Y = HUB_H / 2;
-const ROW = 68;
-const AI_TOP = (HUB_H - (aiTools.length * ROW - 12)) / 2;
-const srcY = SOURCES.map((_, i) => 28 + i * ROW);
-const aiY = aiTools.map((_, i) => AI_TOP + 28 + i * ROW);
+// Hub diagram geometry (lg+): card height + gap-3 (12px) = row pitch. Full: h-14 cards (68px), compact: h-11 (56px).
+function hubGeometry(row: number) {
+  const h = SOURCES.length * row - 12;
+  const aiTop = (h - (aiTools.length * row - 12)) / 2;
+  const mid = (row - 12) / 2;
+  return {
+    h,
+    y: h / 2,
+    aiTop,
+    srcY: SOURCES.map((_, i) => mid + i * row),
+    aiY: aiTools.map((_, i) => aiTop + mid + i * row),
+  };
+}
 
 /** Curved connectors between a card column and the hub. Stretches horizontally; strokes stay crisp. */
-function Connectors({ ys, side, spread }: { ys: number[]; side: "left" | "right"; spread: number }) {
+function Connectors({ ys, side, spread, h }: { ys: number[]; side: "left" | "right"; spread: number; h: number }) {
+  const HUB_Y = h / 2;
   const hubEnd = (y: number) => HUB_Y + (y - HUB_Y) * spread;
   const paths = ys.map((y) =>
     side === "left"
@@ -301,7 +308,7 @@ function Connectors({ ys, side, spread }: { ys: number[]; side: "left" | "right"
       : { d: `M0 ${hubEnd(y)} C55 ${hubEnd(y)}, 45 ${y}, 100 ${y}`, a: [0, hubEnd(y)], b: [100, y] },
   );
   return (
-    <svg viewBox={`0 0 100 ${HUB_H}`} preserveAspectRatio="none" className="w-full" style={{ height: HUB_H }} aria-hidden="true">
+    <svg viewBox={`0 0 100 ${h}`} preserveAspectRatio="none" className="w-full" style={{ height: h }} aria-hidden="true">
       {paths.map(({ d, a, b }) => (
         <g key={d}>
           <path d={d} fill="none" stroke="currentColor" strokeOpacity={0.35} strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
@@ -315,9 +322,9 @@ function Connectors({ ys, side, spread }: { ys: number[]; side: "left" | "right"
   );
 }
 
-function LogoTile({ src }: { src: string }) {
+function LogoTile({ src, small = false }: { src: string; small?: boolean }) {
   return (
-    <span className="w-9 h-9 shrink-0 rounded-lg bg-white border border-rule p-1.5 flex items-center justify-center">
+    <span className={`${small ? "w-7 h-7 p-1" : "w-9 h-9 p-1.5"} shrink-0 rounded-lg bg-white border border-rule flex items-center justify-center`}>
       {/* eslint-disable-next-line @next/next/no-img-element -- tiny static logo */}
       <img src={src} alt="" className="w-full h-full object-contain" />
     </span>
@@ -340,19 +347,19 @@ function PlatformMark({ className }: { className: string }) {
   );
 }
 
-function HubCore({ title, subtitle }: { title: string; subtitle: string }) {
+function HubCore({ title, subtitle, y }: { title: string; subtitle: string; y: number }) {
   return (
     <>
-      <div className="lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2" style={{ top: HUB_Y }}>
-        <div className="w-32 h-32 lg:w-40 lg:h-40 rounded-full bg-brand/10 ring-1 ring-brand-bright/25 flex items-center justify-center shadow-[0_0_80px_-10px] shadow-brand/60">
-          <div className="w-24 h-24 lg:w-28 lg:h-28 rounded-full bg-brand/20 ring-1 ring-brand-bright/40 flex items-center justify-center">
-            <PlatformMark className="w-16 h-16 lg:w-20 lg:h-20" />
+      <div className="lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2" style={{ top: y }}>
+        <div className="w-32 h-32 rounded-full bg-brand/10 ring-1 ring-brand-bright/25 flex items-center justify-center shadow-[0_0_80px_-10px] shadow-brand/60">
+          <div className="w-24 h-24 rounded-full bg-brand/20 ring-1 ring-brand-bright/40 flex items-center justify-center">
+            <PlatformMark className="w-16 h-16" />
           </div>
         </div>
       </div>
-      <div className="mt-4 text-center lg:absolute lg:inset-x-0 lg:mt-0" style={{ top: HUB_Y + 96 }}>
-        <p className="font-display font-bold text-lg text-night-ink tracking-tight">{title}</p>
-        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-brand-bright mt-1">{subtitle}</p>
+      <div className="mt-4 text-center lg:absolute lg:inset-x-0 lg:mt-0" style={{ top: y + 80 }}>
+        <p className="font-display font-bold text-base text-night-ink tracking-tight whitespace-nowrap">{title}</p>
+        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-brand-bright mt-1 whitespace-nowrap">{subtitle}</p>
       </div>
     </>
   );
@@ -392,7 +399,7 @@ function HubCard({ title }: { title: string }) {
   );
 }
 
-/** Sources → hub → AI tools, with curved connectors. For dark sections. `detailed` shows the platform layers (for /platform). */
+/** Sources → hub → AI tools, with curved connectors. For dark sections. `detailed` shows the platform layers (for /platform); otherwise a compact version (homepage hero). */
 export function HubDiagram({
   platform,
   detailed = false,
@@ -402,8 +409,10 @@ export function HubDiagram({
 }) {
   const cols = detailed
     ? "lg:grid-cols-[minmax(0,17.5rem)_minmax(3rem,1fr)_19rem_minmax(3rem,1fr)_minmax(0,13rem)]"
-    : "lg:grid-cols-[minmax(0,17.5rem)_minmax(3rem,1fr)_13rem_minmax(3rem,1fr)_minmax(0,13rem)]";
+    : "lg:grid-cols-[minmax(0,15rem)_minmax(2.5rem,1fr)_9rem_minmax(2.5rem,1fr)_minmax(0,13rem)]";
   const label = "font-mono text-[11px] uppercase tracking-[0.18em] text-night-soft-ink";
+  const g = hubGeometry(detailed ? 68 : 56);
+  const card = `${detailed ? "h-14" : "h-11"} flex items-center gap-3 rounded-xl bg-white px-2.5 shadow-lg shadow-black/20`;
   return (
     <div>
       <div className={`hidden lg:grid ${cols} mb-4`}>
@@ -417,34 +426,38 @@ export function HubDiagram({
         <p className={`${label} mb-3 lg:hidden`}>Jouw systemen</p>
         <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
           {SOURCES.map(({ name, system, logo, more }) => (
-            <li key={name} className="h-14 flex items-center gap-3 rounded-xl bg-white px-2.5 shadow-lg shadow-black/20">
-              <LogoTile src={logo} />
+            <li key={name} className={card}>
+              <LogoTile src={logo} small={!detailed} />
               <span className="min-w-0">
-                <span className="block font-display font-semibold text-sm text-ink leading-tight">{name}</span>
-                <span className="block text-xs text-ink-muted truncate">
-                  <span className="text-ink-soft font-medium">{system}</span>, {more}
-                </span>
+                <span className="block font-display font-semibold text-sm text-ink leading-tight truncate">{name}</span>
+                {detailed ? (
+                  <span className="block text-xs text-ink-muted truncate">
+                    <span className="text-ink-soft font-medium">{system}</span>, {more}
+                  </span>
+                ) : null}
               </span>
             </li>
           ))}
-          <li className="sm:col-span-2 lg:col-span-1 flex items-center gap-2 px-1 pt-1 text-xs text-night-soft-ink">
-            <Plus className="w-3.5 h-3.5 text-brand-bright shrink-0" aria-hidden="true" />
-            En elk ander systeem met een API, database of export.
-          </li>
+          {detailed ? (
+            <li className="sm:col-span-2 lg:col-span-1 flex items-center gap-2 px-1 pt-1 text-xs text-night-soft-ink">
+              <Plus className="w-3.5 h-3.5 text-brand-bright shrink-0" aria-hidden="true" />
+              En elk ander systeem met een API, database of export.
+            </li>
+          ) : null}
         </ul>
-        <div className="hidden lg:block"><Connectors ys={srcY} side="left" spread={detailed ? 0.35 : 0.18} /></div>
+        <div className="hidden lg:block"><Connectors ys={g.srcY} h={g.h} side="left" spread={detailed ? 0.35 : 0.18} /></div>
         <div className="relative flex flex-col items-center lg:block">
           <span className="lg:hidden w-px h-10 my-2 bg-gradient-to-b from-transparent to-brand-bright/70" aria-hidden="true" />
-          {detailed ? <HubCard title={platform.title} /> : <HubCore title={platform.title} subtitle={platform.subtitle} />}
+          {detailed ? <HubCard title={platform.title} /> : <HubCore title={platform.title} subtitle={platform.subtitle} y={g.y} />}
           <span className="lg:hidden w-px h-10 my-2 bg-gradient-to-b from-brand-bright/70 to-transparent" aria-hidden="true" />
-          <div className="lg:h-[396px]" />
+          <div className="hidden lg:block" style={{ height: g.h }} />
         </div>
-        <div className="hidden lg:block"><Connectors ys={aiY} side="right" spread={detailed ? 0.35 : 0.18} /></div>
+        <div className="hidden lg:block"><Connectors ys={g.aiY} h={g.h} side="right" spread={detailed ? 0.35 : 0.18} /></div>
         <p className={`${label} mb-3 lg:hidden`}>Je AI-tool</p>
-        <ul className="grid grid-cols-2 lg:grid-cols-1 gap-3 lg:pt-[var(--ai-top)]" style={{ "--ai-top": `${AI_TOP}px` } as React.CSSProperties}>
+        <ul className="grid grid-cols-2 lg:grid-cols-1 gap-3 lg:pt-[var(--ai-top)]" style={{ "--ai-top": `${g.aiTop}px` } as React.CSSProperties}>
           {aiTools.map((t) => (
-            <li key={t.name} className="h-14 flex items-center gap-3 rounded-xl bg-white px-2.5 shadow-lg shadow-black/20">
-              <AiLogo name={t.name} logo={t.logo} />
+            <li key={t.name} className={card}>
+              <AiLogo name={t.name} logo={t.logo} size={detailed ? "md" : "sm"} />
               <span className="font-display font-semibold text-sm text-ink leading-tight">{t.name}</span>
             </li>
           ))}
@@ -469,16 +482,7 @@ export function HubDiagram({
             </Link>
           ))}
         </div>
-      ) : (
-        <ul className="mt-10 flex flex-wrap gap-2">
-          {platform.items.map((i) => (
-            <li key={i} className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-night-soft-ink">
-              <Check className="w-4 h-4 text-brand-bright" aria-hidden="true" />
-              {i}
-            </li>
-          ))}
-        </ul>
-      )}
+      ) : null}
     </div>
   );
 }

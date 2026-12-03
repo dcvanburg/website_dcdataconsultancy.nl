@@ -66,8 +66,7 @@ export type ChatExample = {
 export type ChatData = { label: string; hint: string; examples: readonly ChatExample[] };
 
 export const hero = {
-  badge: "AI OP JE EIGEN BEDRIJFSDATA",
-  heading: "Jouw systemen, jouw platform, jouw AI-tool.",
+  heading: "Het Data & AI platform voor betere en snellere beslissingen.",
   subheading:
     "Wij koppelen je ERP, boekhouding, webshop en CRM aan één dataplatform, in jouw cloud of de onze. Je AI-tool praat met dat platform. Zo stel je je vragen gewoon in ChatGPT, Copilot of Claude. Live binnen 2 weken.",
   primaryCta: { label: "Plan een intake", href: "/#contact" },
