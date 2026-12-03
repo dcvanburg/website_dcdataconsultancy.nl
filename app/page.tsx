@@ -1,6 +1,5 @@
 import Link from "next/link";
 import {
-  ArrowDown,
   ArrowRight,
   Check,
   X,
@@ -17,39 +16,13 @@ import Reveal from "@/components/ui/Reveal";
 import FaqList from "@/components/ui/FaqList";
 import QuestionList from "@/components/ui/QuestionList";
 import CtaBanner from "@/components/ui/CtaBanner";
-import { aiTools, productHome as p } from "@/lib/site-content";
-import { AiLogo } from "@/components/platform/visuals";
+import { productHome as p } from "@/lib/site-content";
+import { HubDiagram } from "@/components/platform/visuals";
 import { platformPages } from "@/lib/platform-pages";
 import { PlatformCards } from "@/components/platform/sections";
 
 const nv = p.nowVsWith;
 const hw = p.howItWorks;
-
-function DiagramBox({ title, items, logos }: { title: string; items: readonly string[]; logos?: Record<string, string> }) {
-  return (
-    <div className="rounded-2xl border border-rule bg-surface p-6">
-      <p className="font-display font-bold text-lg text-ink tracking-tight mb-5">{title}</p>
-      <ul className="flex flex-wrap gap-2">
-        {items.map((i) => (
-          <li key={i} className="inline-flex items-center gap-2 rounded-full border border-rule bg-surface-2 px-3 py-1.5 text-sm text-ink-soft">
-            {logos?.[i] ? <AiLogo name={i} logo={logos[i]} size="sm" /> : null}
-            {i}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-function DiagramArrow({ label }: { label?: string }) {
-  return (
-    <div className="flex lg:flex-col items-center justify-center gap-2 py-1 text-brand" aria-hidden="true">
-      {label ? <span className="font-mono text-xs font-semibold tracking-wider">{label}</span> : null}
-      <ArrowDown className="w-5 h-5 lg:hidden" />
-      <ArrowRight className="w-5 h-5 hidden lg:block" />
-    </div>
-  );
-}
 
 export default function Home() {
   return (
@@ -96,29 +69,14 @@ export default function Home() {
           </div>
         </SectionShell>
 
-        <SectionShell variant="canvas" eyebrow={hw.eyebrow} heading={hw.heading} intro={hw.intro}>
-          <Reveal className="grid lg:grid-cols-[1fr_auto_1.2fr_auto_1fr] items-stretch gap-4 lg:gap-3">
-            <DiagramBox title={hw.sources.title} items={hw.sources.items} />
-            <DiagramArrow />
-            <div className="rounded-2xl border border-brand/40 bg-surface p-6 shadow-lg shadow-brand/10">
-              <p className="font-display font-bold text-lg text-ink tracking-tight">{hw.platform.title}</p>
-              <p className="eyebrow eyebrow-brand mt-1 mb-5">{hw.platform.subtitle}</p>
-              <ul className="space-y-2.5">
-                {hw.platform.items.map((i) => (
-                  <li key={i} className="flex items-center gap-3 text-ink-soft">
-                    <Check className="w-4 h-4 text-brand shrink-0" aria-hidden="true" />
-                    {i}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <DiagramArrow label={hw.link} />
-            <DiagramBox title={hw.ai.title} items={aiTools.map((t) => t.name)} logos={Object.fromEntries(aiTools.map((t) => [t.name, t.logo]))} />
+        <SectionShell variant="night" eyebrow={hw.eyebrow} heading={hw.heading} intro={hw.intro}>
+          <Reveal>
+            <HubDiagram platform={hw.platform} />
           </Reveal>
           <Reveal className="mt-8">
-            <Link href="/platform" className="group inline-flex items-center gap-2 font-display font-semibold text-ink hover:text-brand transition-colors">
+            <Link href="/platform" className="group inline-flex items-center gap-2 font-display font-semibold text-night-ink hover:text-brand-bright transition-colors">
               Meer over het dataplatform
-              <ArrowRight className="w-4 h-4 text-brand group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="w-4 h-4 text-brand-bright group-hover:translate-x-1 transition-transform" />
             </Link>
           </Reveal>
         </SectionShell>

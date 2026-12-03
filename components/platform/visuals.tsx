@@ -1,3 +1,4 @@
+import type React from "react";
 import {
   ArrowDown,
   ArrowRight,
@@ -7,6 +8,7 @@ import {
   Boxes,
   Check,
   FileSpreadsheet,
+  Layers,
   LayoutDashboard,
   LineChart,
   Mail,
@@ -371,6 +373,105 @@ export function ConnectMock() {
           <span className="rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-brand-ink">Klaar</span>
         </div>
       </div>
+    </div>
+  );
+}
+
+// Hub diagram geometry (lg+): cards are h-14 (56px) with gap-3 (12px), so row centres sit 68px apart.
+const HUB_H = 396;
+const HUB_Y = HUB_H / 2;
+const ROW = 68;
+const srcY = SOURCES.map((_, i) => 28 + i * ROW);
+const AI_TOP = (HUB_H - (aiTools.length * ROW - 12)) / 2;
+const aiY = aiTools.map((_, i) => AI_TOP + 28 + i * ROW);
+
+/** Curved connectors between a card column and the hub. Stretches horizontally; strokes stay crisp. */
+function Connectors({ ys, side }: { ys: number[]; side: "left" | "right" }) {
+  const hubEnd = (y: number) => HUB_Y + (y - HUB_Y) * 0.18;
+  const paths = ys.map((y) =>
+    side === "left"
+      ? { d: `M0 ${y} C55 ${y}, 45 ${hubEnd(y)}, 100 ${hubEnd(y)}`, a: [0, y], b: [100, hubEnd(y)] }
+      : { d: `M0 ${hubEnd(y)} C55 ${hubEnd(y)}, 45 ${y}, 100 ${y}`, a: [0, hubEnd(y)], b: [100, y] },
+  );
+  return (
+    <svg viewBox={`0 0 100 ${HUB_H}`} preserveAspectRatio="none" className="w-full" style={{ height: HUB_H }} aria-hidden="true">
+      {paths.map(({ d, a, b }) => (
+        <g key={d}>
+          <path d={d} fill="none" stroke="currentColor" strokeOpacity={0.35} strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
+          <path d={d} fill="none" stroke="currentColor" strokeWidth={1.5} strokeDasharray="3 22" strokeLinecap="round" className="flow-dash" vectorEffect="non-scaling-stroke" />
+          {[a, b].map(([x, y]) => (
+            <path key={`${x}-${y}`} d={`M${x} ${y} l0 0`} stroke="currentColor" strokeWidth={7} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+          ))}
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/** Sources → hub → AI tools, with curved connectors. For dark sections. */
+export function HubDiagram({ platform }: { platform: { title: string; subtitle: string; items: readonly string[] } }) {
+  const cols = "lg:grid-cols-[minmax(0,17rem)_minmax(3rem,1fr)_13rem_minmax(3rem,1fr)_minmax(0,13rem)]";
+  const label = "font-mono text-[11px] uppercase tracking-[0.18em] text-night-soft-ink";
+  return (
+    <div>
+      <div className={`hidden lg:grid ${cols} mb-4`}>
+        <p className={label}>Je systemen</p>
+        <span />
+        <span />
+        <p className={`${label} text-center text-brand-bright`}>MCP</p>
+        <p className={label}>Je AI-tool</p>
+      </div>
+      <div className={`grid grid-cols-1 ${cols} items-start text-brand-bright`}>
+        <p className={`${label} mb-3 lg:hidden`}>Je systemen</p>
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+          {SOURCES.map(({ icon: Icon, name, examples }) => (
+            <li key={name} className="h-14 flex items-center gap-3 rounded-xl bg-white px-3 shadow-lg shadow-black/20">
+              <span className="w-8 h-8 shrink-0 rounded-lg bg-brand-soft flex items-center justify-center">
+                <Icon className="w-4 h-4 text-brand" aria-hidden="true" />
+              </span>
+              <span className="min-w-0">
+                <span className="block font-display font-semibold text-sm text-ink leading-tight">{name}</span>
+                <span className="block text-xs text-ink-muted truncate">{examples}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+        <div className="hidden lg:block"><Connectors ys={srcY} side="left" /></div>
+        <div className="relative flex flex-col items-center py-8 lg:py-0 lg:block">
+          <div className="lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2" style={{ top: HUB_Y }}>
+            <div className="relative w-40 h-40 rounded-full bg-brand/10 ring-1 ring-brand-bright/25 flex items-center justify-center shadow-[0_0_80px_-10px] shadow-brand/60">
+              <div className="w-28 h-28 rounded-full bg-brand/20 ring-1 ring-brand-bright/40 flex items-center justify-center">
+                <div className="w-16 h-16 rounded-2xl bg-brand flex items-center justify-center shadow-lg shadow-brand/50">
+                  <Layers className="w-7 h-7 text-white" aria-hidden="true" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="mt-5 text-center lg:absolute lg:inset-x-0 lg:mt-0" style={{ top: HUB_Y + 96 }}>
+            <p className="font-display font-bold text-lg text-night-ink tracking-tight">{platform.title}</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-brand-bright mt-1">{platform.subtitle}</p>
+          </div>
+          <div className="lg:h-[396px]" />
+        </div>
+        <div className="hidden lg:block"><Connectors ys={aiY} side="right" /></div>
+        <p className={`${label} mb-3 lg:hidden`}>Je AI-tool <span className="text-brand-bright">via MCP</span></p>
+        <ul className="grid grid-cols-2 lg:grid-cols-1 gap-3 lg:pt-[var(--ai-top)]" style={{ "--ai-top": `${AI_TOP}px` } as React.CSSProperties}>
+          {aiTools.map((t) => (
+            <li key={t.name} className="h-14 flex items-center gap-3 rounded-xl bg-white px-3 shadow-lg shadow-black/20">
+              <AiLogo name={t.name} logo={t.logo} />
+              <span className="font-display font-semibold text-sm text-ink truncate">{t.name}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <ul className="mt-10 flex flex-wrap gap-2">
+        {platform.items.map((i) => (
+          <li key={i} className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-night-soft-ink">
+            <Check className="w-4 h-4 text-brand-bright" aria-hidden="true" />
+            {i}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

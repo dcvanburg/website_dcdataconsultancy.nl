@@ -254,14 +254,11 @@ export const productHome = {
     heading: "Je systemen, jouw platform, jouw AI-tool.",
     intro:
       "Wij koppelen je systemen aan één dataplatform, in jouw cloud of de onze. Je AI-tool praat met dat platform via MCP, de open standaard voor AI-koppelingen.",
-    sources: { title: "Je systemen", items: ["ERP", "Boekhouding", "Webshop", "CRM", "Marketing", "Excel"] },
     platform: {
       title: "Jouw dataplatform",
       subtitle: "In jouw cloud of de onze",
       items: ["Alle bronnen gekoppeld", "Vaste definities", "Rechten per rol", "Automatisch ververst"],
     },
-    ai: { title: "Je AI-tool" },
-    link: "MCP",
   },
   examples: {
     eyebrow: "Uit de praktijk",

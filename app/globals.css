@@ -242,3 +242,8 @@
   }
   [data-reveal] { opacity: 1; transform: none; }
 }
+
+@keyframes flow {
+  to { stroke-dashoffset: -50; }
+}
+.flow-dash { animation: flow 2.2s linear infinite; }
