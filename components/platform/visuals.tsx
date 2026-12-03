@@ -8,7 +8,6 @@ import {
   Boxes,
   Check,
   FileSpreadsheet,
-  Layers,
   LayoutDashboard,
   LineChart,
   Mail,
@@ -441,8 +440,16 @@ export function HubDiagram({ platform }: { platform: { title: string; subtitle: 
           <div className="lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2" style={{ top: HUB_Y }}>
             <div className="relative w-40 h-40 rounded-full bg-brand/10 ring-1 ring-brand-bright/25 flex items-center justify-center shadow-[0_0_80px_-10px] shadow-brand/60">
               <div className="w-28 h-28 rounded-full bg-brand/20 ring-1 ring-brand-bright/40 flex items-center justify-center">
-                <div className="w-16 h-16 rounded-2xl bg-brand flex items-center justify-center shadow-lg shadow-brand/50">
-                  <Layers className="w-7 h-7 text-white" aria-hidden="true" />
+                {/* Platform mark: DC Data logo inside two hexagon shells (the platform layers). */}
+                <div className="w-20 h-20 rounded-2xl bg-night-elevated ring-1 ring-white/10 shadow-lg shadow-brand/40">
+                  <svg viewBox="0 0 200 200" className="w-full h-full" aria-hidden="true">
+                    <g fill="none" strokeLinejoin="round">
+                      <polygon points="100,26 164.1,63 164.1,137 100,174 35.9,137 35.9,63" stroke="#fff" strokeWidth="9" />
+                      <polygon points="100,44 148.5,72 148.5,128 100,156 51.5,128 51.5,72" stroke="var(--color-brand-bright)" strokeWidth="7" />
+                    </g>
+                    <polygon points="100,58 136.4,79 136.4,121 100,142 63.6,121 63.6,79" fill="var(--color-brand-faint)" />
+                    <image href="/logos/dc-mark.png" x="64" y="64" width="72" height="72" />
+                  </svg>
                 </div>
               </div>
             </div>
