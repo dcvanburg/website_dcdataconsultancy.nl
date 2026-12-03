@@ -98,7 +98,7 @@ export const platformPages: readonly PlatformPage[] = [
         { title: "Van vraag naar actie", text: "Laat het antwoord omzetten in een tabel, een grafiek, een presentatie of een conceptmail." },
         { title: "Rechten per rol", text: "Iedereen logt in met een eigen account en ziet alleen het deel van de data dat bij zijn rol hoort." },
         { title: "Standaard alleen lezen", text: "De AI-tool kan je data lezen, niet aanpassen." },
-        { title: "Elk AI-model met MCP", text: "ChatGPT, Microsoft Copilot, Claude, Gemini of Mistral. Wissel je van tool, dan blijft het platform hetzelfde." },
+        { title: "Elk AI-model met MCP", text: "ChatGPT, Microsoft Copilot, Claude of Gemini. Wissel je van tool, dan blijft het platform hetzelfde." },
       ],
     },
     steps: {
@@ -111,7 +111,7 @@ export const platformPages: readonly PlatformPage[] = [
     },
     faqs: [
       { q: "Wat is MCP?", a: "Model Context Protocol, een open standaard waarmee AI-tools veilig met andere systemen praten. De AI-tool ziet alleen de data en acties die wij vooraf openzetten." },
-      { q: "Welke AI-tools werken ermee?", a: "Elke tool die MCP ondersteunt, zoals ChatGPT, Microsoft Copilot, Claude, Gemini en Mistral. Sommige tools vragen een zakelijk abonnement voor eigen koppelingen." },
+      { q: "Welke AI-tools werken ermee?", a: "Elke tool die MCP ondersteunt, zoals ChatGPT, Microsoft Copilot, Claude en Gemini. Sommige tools vragen een zakelijk abonnement voor eigen koppelingen." },
       { q: "Hoe actueel zijn de antwoorden?", a: "Standaard wordt de data elke nacht ververst. Vaker kan ook." },
       { q: "Klopt wat de AI zegt?", a: "De AI rekent met de definities die jullie hebben vastgelegd en noemt bij elk antwoord de bron. Twijfel je, dan vraag je door naar de onderliggende cijfers." },
     ],

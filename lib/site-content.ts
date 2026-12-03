@@ -54,7 +54,6 @@ export const aiTools = [
   { name: "Microsoft Copilot", logo: "/logos/ai/copilot.svg" },
   { name: "Claude", logo: "/logos/ai/claude.svg" },
   { name: "Gemini", logo: "/logos/ai/gemini.svg" },
-  { name: "Mistral", logo: "/logos/ai/mistral.svg" },
 ] as const;
 
 export type ChatExample = {
@@ -68,7 +67,7 @@ export type ChatData = { label: string; hint: string; examples: readonly ChatExa
 
 export const hero = {
   badge: "AI OP JE EIGEN BEDRIJFSDATA",
-  heading: "Chat met al je bedrijfsdata.",
+  heading: "Chatten met je bedrijfsdata.",
   subheading:
     "Wij brengen je ERP, boekhouding, webshop en CRM samen op één plek, in je eigen cloud of bij ons. Daarna stel je je vragen gewoon in ChatGPT, Copilot of Claude. Zo maak je sneller betere keuzes. Live binnen 2 weken.",
   primaryCta: { label: "Plan een intake", href: "/#contact" },
@@ -319,7 +318,7 @@ export const productHome = {
       },
       {
         q: "Met welke AI-tools werkt het?",
-        a: "Met elk AI-model dat MCP ondersteunt, de open standaard om AI aan data te koppelen. Denk aan ChatGPT, Microsoft Copilot, Claude, Gemini en Mistral. Je zit dus niet vast aan één leverancier.",
+        a: "Met elk AI-model dat MCP ondersteunt, de open standaard om AI aan data te koppelen. Denk aan ChatGPT, Microsoft Copilot, Claude en Gemini. Je zit dus niet vast aan één leverancier.",
       },
       {
         q: "Krijgt de AI-leverancier al mijn data?",
