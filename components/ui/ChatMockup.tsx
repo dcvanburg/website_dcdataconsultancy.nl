@@ -1,18 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUp, Check } from "lucide-react";
+import { ArrowUp, Check, Sparkles } from "lucide-react";
 import { hero, type ChatData } from "@/lib/site-content";
 
 type Phase = "type" | "ask" | "think" | "rows" | "text" | "done";
 
-/* eslint-disable @next/next/no-img-element -- tiny static logo */
-const ClaudeMark = ({ className = "" }: { className?: string }) => (
-  <img src="/logos/ai/claude.svg" alt="" className={`w-5 h-5 shrink-0 ${className}`} />
+// Generic mark: the demo stands for any AI tool, not one brand.
+const AiMark = ({ className = "" }: { className?: string }) => (
+  <Sparkles className={`w-5 h-5 shrink-0 text-[#D97757] ${className}`} aria-hidden="true" />
 );
-/* eslint-enable @next/next/no-img-element */
 
-/** Hero visual: an example conversation styled like a Claude chat. Clicking a question replays it. Figures are fictitious. */
+/** Hero visual: an example conversation styled like an AI chat app. Clicking a question replays it. Figures are fictitious. */
 export default function ChatMockup({ data = hero.chat }: { data?: ChatData }) {
   const c = data;
   const [active, setActive] = useState(0);
@@ -55,8 +54,8 @@ export default function ChatMockup({ data = hero.chat }: { data?: ChatData }) {
     <figure className="relative rounded-2xl overflow-hidden bg-[#FAF9F5] text-[#3D3929] border border-[#DEDCD1] ring-[6px] ring-white/10 shadow-2xl shadow-black/40">
       <figcaption className="flex items-center justify-between gap-3 px-4 py-3 border-b border-[#E8E6DC]">
         <span className="flex items-center gap-2 text-sm font-medium">
-          <ClaudeMark />
-          Claude
+          <AiMark />
+          AI tool
         </span>
         <span className="text-[11px] uppercase tracking-[0.14em] text-[#8A887F]">{c.label}</span>
       </figcaption>
@@ -68,7 +67,7 @@ export default function ChatMockup({ data = hero.chat }: { data?: ChatData }) {
 
         {answering ? (
           <div className="mt-5 flex gap-3 animate-[fadeIn_250ms_ease-out]">
-            <ClaudeMark className={`mt-0.5 ${phase === "think" ? "animate-[spin_1.6s_linear_infinite]" : ""}`} />
+            <AiMark className={`mt-0.5 ${phase === "think" ? "animate-[spin_1.6s_linear_infinite]" : ""}`} />
             <div className="min-w-0 flex-1">
               <span className="inline-flex items-center gap-2 rounded-lg border border-[#E8E6DC] bg-white px-2.5 py-1 text-xs text-[#73726C] mb-3">
                 {phase === "think" ? (

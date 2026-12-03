@@ -30,6 +30,15 @@ export default function Home() {
         <FaqSchema items={[...p.faq.items]} />
         <Hero />
 
+        <SectionShell
+          variant="white"
+          eyebrow="Wat je ermee doet"
+          heading="Wat je met het platform doet."
+          intro="Een wisselende vraag stel je in de chat. Vooruitkijken doe je met een prognose. Een vast overzicht krijg je automatisch. Een eigen scherm bouw je op het platform. Alleen het fundament? Begin met het datawarehouse."
+        >
+          <PlatformCards pages={platformPages.filter((pg) => pg.slug)} />
+        </SectionShell>
+
         <SectionShell variant="white" eyebrow={nv.eyebrow} heading={nv.heading} intro={nv.intro}>
           <div className="grid lg:grid-cols-2 gap-6">
             <Reveal className="rounded-2xl border border-rule bg-canvas p-6 md:p-8">
@@ -65,15 +74,6 @@ export default function Home() {
               </p>
             </Reveal>
           </div>
-        </SectionShell>
-
-        <SectionShell
-          variant="white"
-          eyebrow="Wat je ermee doet"
-          heading="Wat je met het platform doet."
-          intro="Een wisselende vraag stel je in de chat. Vooruitkijken doe je met een prognose. Een vast overzicht krijg je automatisch. Een eigen scherm bouw je op het platform. Alleen het fundament? Begin met het datawarehouse."
-        >
-          <PlatformCards pages={platformPages.filter((pg) => pg.slug)} />
         </SectionShell>
 
         <SectionShell

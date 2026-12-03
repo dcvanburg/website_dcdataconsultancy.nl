@@ -27,7 +27,7 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: "Chat met je bedrijfsdata in ChatGPT, Copilot en Claude | DC Data Consultancy",
+    default: "Het Data & AI platform voor betere en snellere beslissingen | DC Data Consultancy",
     template: "%s | DC Data Consultancy",
   },
   description:
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     locale: "nl_NL",
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: "Chat met je bedrijfsdata in ChatGPT, Copilot en Claude | DC Data Consultancy",
+    title: "Het Data & AI platform voor betere en snellere beslissingen | DC Data Consultancy",
     description:
       "Al je bedrijfsdata op één plek, in je eigen cloud of als dienst. Stel je vragen in ChatGPT, Copilot of Claude. Live binnen 2 weken.",
     images: [
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Chat met je bedrijfsdata | DC Data Consultancy",
+    title: "Het Data & AI platform voor betere en snellere beslissingen | DC Data Consultancy",
     description:
       "Al je bedrijfsdata op één plek, in je eigen cloud of als dienst. Stel je vragen in ChatGPT, Copilot of Claude. Live binnen 2 weken.",
   },
