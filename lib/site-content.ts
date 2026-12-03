@@ -8,7 +8,7 @@ export const siteConfig = {
   shortName: "DC Data",
   tagline: "Senior Data Consultancy",
   proposition:
-    "Wij brengen al je bedrijfsdata samen op één plek, in je eigen cloud of bij ons, zodat je vragen kunt stellen in ChatGPT, Copilot of Claude. Live binnen 2 weken.",
+    "Wij brengen al je bedrijfsdata samen op één plek, in je eigen cloud of bij ons, zodat je vragen kunt stellen in ChatGPT, Copilot of Claude. Eerste werkende producten binnen 2 weken.",
   url: "https://www.dcdataconsultancy.nl",
   email: "dennis@dcdataconsultancy.nl",
   linkedin: "https://www.linkedin.com/in/dennisvanburg/",
@@ -68,7 +68,7 @@ export type ChatData = { label: string; hint: string; examples: readonly ChatExa
 export const hero = {
   heading: "Het Data & AI platform voor betere en snellere beslissingen.",
   subheading:
-    "Wij koppelen je ERP, boekhouding, webshop en CRM aan één dataplatform, in jouw cloud of de onze. Je AI-tool praat met dat platform. Zo stel je je vragen gewoon in ChatGPT, Copilot of Claude. Live binnen 2 weken.",
+    "Wij koppelen je ERP, boekhouding, webshop en CRM aan één dataplatform, in jouw cloud of de onze. Je AI-tool praat met dat platform. Zo stel je je vragen gewoon in ChatGPT, Copilot of Claude. Eerste werkende producten binnen 2 weken.",
   primaryCta: { label: "Plan een intake", href: "/#contact" },
   secondaryCta: { label: "Bekijk voorbeeldvragen", href: "/voorbeelden" },
   // Clickable chat demo in the hero. Labelled as example; figures are not client data.
