@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { aiTools, hero } from "@/lib/site-content";
-import { AiLogo } from "@/components/platform/visuals";
+import { hero, productHome } from "@/lib/site-content";
+import { HubDiagram } from "@/components/platform/visuals";
 import Reveal from "@/components/ui/Reveal";
-import ChatMockup from "@/components/ui/ChatMockup";
 
 export default function Hero() {
   return (
@@ -19,8 +18,9 @@ export default function Hero() {
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 md:pt-44 pb-20 md:pb-28">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          <div className="lg:col-span-7">
+        {/* Diagram needs ~700px: side by side from xl, stacked below. */}
+        <div className="grid xl:grid-cols-12 gap-14 xl:gap-12 items-center">
+          <div className="xl:col-span-5">
             <Reveal as="p" className="chip border-white/10 bg-white/5 text-night-soft-ink mb-7">
               <span className="h-1.5 w-1.5 rounded-full bg-brand-bright" />
               {hero.badge}
@@ -29,7 +29,7 @@ export default function Hero() {
             <Reveal
               as="h1"
               delay={60}
-              className="font-display font-extrabold tracking-tight text-night-ink text-5xl sm:text-6xl lg:text-7xl xl:text-[5.25rem] leading-[0.98] mb-7 text-balance"
+              className="font-display font-extrabold tracking-tight text-night-ink text-4xl sm:text-5xl lg:text-6xl leading-[1.02] mb-7 text-balance"
             >
               {hero.heading}
             </Reveal>
@@ -37,7 +37,7 @@ export default function Hero() {
             <Reveal
               as="p"
               delay={140}
-              className="text-lg md:text-xl text-night-soft-ink leading-relaxed max-w-2xl mb-9"
+              className="text-lg text-night-soft-ink leading-relaxed max-w-2xl mb-9"
             >
               {hero.subheading}
             </Reveal>
@@ -60,25 +60,10 @@ export default function Hero() {
             </Reveal>
           </div>
 
-          <Reveal delay={260} className="lg:col-span-5">
-            <ChatMockup />
+          <Reveal delay={260} className="xl:col-span-7">
+            <HubDiagram platform={productHome.howItWorks.platform} />
           </Reveal>
         </div>
-
-        <Reveal delay={120} className="mt-16 md:mt-24 border-t border-white/8 pt-8">
-          <p className="eyebrow text-night-muted-ink mb-5">{hero.trustBar.label}</p>
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
-            {aiTools.map((t) => (
-              <span
-                key={t.name}
-                className="inline-flex items-center gap-2.5 font-display font-medium text-night-soft-ink/80 text-sm sm:text-base tracking-tight"
-              >
-                <AiLogo {...t} size="sm" />
-                {t.name}
-              </span>
-            ))}
-          </div>
-        </Reveal>
       </div>
     </section>
   );

@@ -17,12 +17,10 @@ import FaqList from "@/components/ui/FaqList";
 import QuestionList from "@/components/ui/QuestionList";
 import CtaBanner from "@/components/ui/CtaBanner";
 import { productHome as p } from "@/lib/site-content";
-import { HubDiagram } from "@/components/platform/visuals";
 import { platformPages } from "@/lib/platform-pages";
 import { PlatformCards } from "@/components/platform/sections";
 
 const nv = p.nowVsWith;
-const hw = p.howItWorks;
 
 export default function Home() {
   return (
@@ -67,18 +65,6 @@ export default function Home() {
               </p>
             </Reveal>
           </div>
-        </SectionShell>
-
-        <SectionShell variant="night" eyebrow={hw.eyebrow} heading={hw.heading} intro={hw.intro}>
-          <Reveal>
-            <HubDiagram platform={hw.platform} />
-          </Reveal>
-          <Reveal className="mt-8">
-            <Link href="/platform" className="group inline-flex items-center gap-2 font-display font-semibold text-night-ink hover:text-brand-bright transition-colors">
-              Meer over het dataplatform
-              <ArrowRight className="w-4 h-4 text-brand-bright group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </Reveal>
         </SectionShell>
 
         <SectionShell

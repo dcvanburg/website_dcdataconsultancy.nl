@@ -81,7 +81,7 @@ export const platformPages: readonly PlatformPage[] = [
       subheading:
         "Je AI-tool krijgt via MCP toegang tot je dataplatform. Je stelt je vraag in gewone taal en krijgt antwoord uit je eigen cijfers, met de bron erbij. Alleen wat jij toestaat.",
     },
-    demo: { ...hero.chat, examples: pick("Marge per kanaal", "Kosten", "Bestelling opzoeken", "Advertenties") },
+    demo: hero.chat,
     problems: {
       heading: "Waarom niet een losse koppeling?",
       items: [

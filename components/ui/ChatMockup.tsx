@@ -52,7 +52,7 @@ export default function ChatMockup({ data = hero.chat }: { data?: ChatData }) {
   const text = done ? ex.conclusion : phase === "text" ? ex.conclusion.slice(0, chars) : "";
 
   return (
-    <figure className="relative rounded-2xl overflow-hidden bg-[#FAF9F5] text-[#3D3929] ring-1 ring-black/5 shadow-2xl shadow-black/40">
+    <figure className="relative rounded-2xl overflow-hidden bg-[#FAF9F5] text-[#3D3929] border border-[#DEDCD1] ring-[6px] ring-white/10 shadow-2xl shadow-black/40">
       <figcaption className="flex items-center justify-between gap-3 px-4 py-3 border-b border-[#E8E6DC]">
         <span className="flex items-center gap-2 text-sm font-medium">
           <ClaudeMark />

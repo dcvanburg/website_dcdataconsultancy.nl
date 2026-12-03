@@ -67,14 +67,11 @@ export type ChatData = { label: string; hint: string; examples: readonly ChatExa
 
 export const hero = {
   badge: "AI OP JE EIGEN BEDRIJFSDATA",
-  heading: "Chatten met je bedrijfsdata.",
+  heading: "Jouw systemen, jouw platform, jouw AI-tool.",
   subheading:
-    "Wij brengen je ERP, boekhouding, webshop en CRM samen op één plek, in je eigen cloud of bij ons. Daarna stel je je vragen gewoon in ChatGPT, Copilot of Claude. Zo maak je sneller betere keuzes. Live binnen 2 weken.",
+    "Wij koppelen je ERP, boekhouding, webshop en CRM aan één dataplatform, in jouw cloud of de onze. Je AI-tool praat met dat platform via MCP, de open standaard voor AI-koppelingen. Zo stel je je vragen gewoon in ChatGPT, Copilot of Claude. Live binnen 2 weken.",
   primaryCta: { label: "Plan een intake", href: "/#contact" },
   secondaryCta: { label: "Bekijk voorbeeldvragen", href: "/voorbeelden" },
-  trustBar: {
-    label: "Werkt in elk AI-model dat MCP ondersteunt",
-  },
   // Clickable chat demo in the hero. Labelled as example; figures are not client data.
   chat: {
     label: "Voorbeeld",
@@ -249,10 +246,6 @@ export const productHome = {
     },
   },
   howItWorks: {
-    eyebrow: "Zo werkt het",
-    heading: "Je systemen, jouw platform, jouw AI-tool.",
-    intro:
-      "Wij koppelen je systemen aan één dataplatform, in jouw cloud of de onze. Je AI-tool praat met dat platform via MCP, de open standaard voor AI-koppelingen.",
     platform: {
       title: "Jouw dataplatform",
       subtitle: "In jouw cloud of de onze",
