@@ -27,11 +27,11 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: "Chat met je bedrijfsdata in ChatGPT, Copilot en Claude | DC Data Consultancy",
+    default: "Het Data & AI platform voor betere en snellere beslissingen | DC Data Consultancy",
     template: "%s | DC Data Consultancy",
   },
   description:
-    "Wij brengen je ERP, boekhouding, webshop en CRM samen in je eigen cloud, zodat je vragen kunt stellen in ChatGPT, Copilot of Claude. Volledig in eigen beheer. Live binnen 2 weken.",
+    "Wij brengen je ERP, boekhouding, webshop en CRM samen op één plek, in je eigen cloud of als dienst, zodat je vragen stelt in ChatGPT, Copilot of Claude en sneller betere keuzes maakt. Eerste werkende producten binnen 2 weken.",
   keywords: [
     "chatten met je data",
     "AI op eigen bedrijfsdata",
@@ -54,9 +54,9 @@ export const metadata: Metadata = {
     locale: "nl_NL",
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: "Chat met je bedrijfsdata in ChatGPT, Copilot en Claude | DC Data Consultancy",
+    title: "Het Data & AI platform voor betere en snellere beslissingen | DC Data Consultancy",
     description:
-      "Al je bedrijfsdata op één plek, in je eigen cloud. Stel je vragen in ChatGPT, Copilot of Claude. Live binnen 2 weken.",
+      "Al je bedrijfsdata op één plek, in je eigen cloud of als dienst. Stel je vragen in ChatGPT, Copilot of Claude. Eerste werkende producten binnen 2 weken.",
     images: [
       {
         url: "/images/og-default.png",
@@ -68,9 +68,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Chat met je bedrijfsdata | DC Data Consultancy",
+    title: "Het Data & AI platform voor betere en snellere beslissingen | DC Data Consultancy",
     description:
-      "Al je bedrijfsdata op één plek, in je eigen cloud. Stel je vragen in ChatGPT, Copilot of Claude. Live binnen 2 weken.",
+      "Al je bedrijfsdata op één plek, in je eigen cloud of als dienst. Stel je vragen in ChatGPT, Copilot of Claude. Eerste werkende producten binnen 2 weken.",
   },
   robots: {
     index: true,

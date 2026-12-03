@@ -1,5 +1,6 @@
 import { contactSection, siteConfig } from "@/lib/site-content";
-import { Mail } from "lucide-react";
+import Image from "next/image";
+import { Check, Mail } from "lucide-react";
 
 function LinkedinIcon({ className }: { className?: string }) {
   return (
@@ -17,7 +18,21 @@ export default function ContactSection() {
         <h2 className="font-display font-bold text-3xl md:text-4xl lg:text-5xl leading-[1.05] tracking-tight text-balance text-ink mb-6">
           {contactSection.heading}
         </h2>
-        <p className="text-ink-soft text-lg leading-relaxed mb-12">{contactSection.intro}</p>
+        <p className="text-ink-soft text-lg leading-relaxed mb-10">{contactSection.intro}</p>
+
+        <div className="flex items-center justify-center gap-4 mb-10">
+          <Image
+            src={contactSection.person.image}
+            alt={contactSection.person.name}
+            width={72}
+            height={90}
+            className="w-16 h-16 rounded-full object-cover object-top border border-rule"
+          />
+          <div className="text-left">
+            <p className="font-display font-semibold text-ink">{contactSection.person.name}</p>
+            <p className="text-sm text-ink-muted">{contactSection.person.role}</p>
+          </div>
+        </div>
 
         <div className="flex flex-col sm:flex-row sm:flex-wrap justify-center gap-4 text-left">
           <a href={`mailto:${siteConfig.email}`} className="group flex items-center gap-4 rounded-xl border border-rule bg-surface px-6 py-5 whitespace-nowrap hover:border-brand/40 transition-colors">
@@ -29,6 +44,15 @@ export default function ContactSection() {
             <span className="text-sm text-ink-soft group-hover:text-brand transition-colors">LinkedIn</span>
           </a>
         </div>
+
+        <ul className="mt-10 inline-flex flex-col gap-3 text-left">
+          {contactSection.promises.map((p) => (
+            <li key={p} className="flex items-start gap-3 text-ink-soft">
+              <Check className="w-5 h-5 text-brand shrink-0 mt-0.5" aria-hidden="true" />
+              {p}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

@@ -129,7 +129,15 @@
   }
 
   /* Surfaces */
-  .surface-canvas { background-color: var(--color-canvas); color: var(--color-ink); }
+  /* Grey bands carry a faint blue grid so they read clearly apart from the white ones. */
+  .surface-canvas {
+    background-color: var(--color-canvas);
+    background-image:
+      linear-gradient(to right, rgba(11, 95, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(11, 95, 255, 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+    color: var(--color-ink);
+  }
   .surface-white  { background-color: var(--color-surface); color: var(--color-ink); }
   .surface-night  { background-color: var(--color-night); color: var(--color-night-ink); }
   .surface-brand  { background-color: var(--color-brand); color: var(--color-brand-ink); }
@@ -229,6 +237,11 @@
   to { transform: translate3d(0, -24px, 0); }
 }
 
+@keyframes fadeIn {
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+  to { opacity: 1; transform: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, [data-reveal] {
     animation-duration: 0.001ms !important;
@@ -236,4 +249,14 @@
     transition-duration: 0.001ms !important;
   }
   [data-reveal] { opacity: 1; transform: none; }
+}
+
+@keyframes flow {
+  to { stroke-dashoffset: -50; }
+}
+.flow-dash { animation: flow 2.2s linear infinite; }
+
+@keyframes popIn {
+  from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.94); }
+  to { opacity: 1; transform: none; }
 }

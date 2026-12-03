@@ -93,7 +93,7 @@ export function PersonSchema() {
     name: "Dennis van Burg",
     jobTitle: "AI/Data Engineering Consultant",
     worksFor: { "@id": `${siteConfig.url}/#organization` },
-    url: `${siteConfig.url}/over-dennis`,
+    url: `${siteConfig.url}/over-ons`,
     sameAs: [siteConfig.linkedin],
     knowsAbout: [
       "Data Engineering",

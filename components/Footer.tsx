@@ -6,7 +6,7 @@ export default function Footer() {
   return (
     <footer className="surface-night border-t border-night-rule">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-12">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-10 md:gap-12">
           <div className="col-span-2">
             <Link
               href="/"
@@ -51,7 +51,8 @@ export default function Footer() {
             </a>
           </div>
 
-          <FooterColumn title="Diensten" links={footerNav.diensten} />
+          <FooterColumn title="Platform" links={footerNav.platform} />
+          <FooterColumn title="Freelance" links={footerNav.freelance} />
           <FooterColumn title="Bedrijf" links={footerNav.bedrijf} />
         </div>
 

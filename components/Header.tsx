@@ -7,9 +7,10 @@ import { siteConfig, footerNav } from "@/lib/site-content";
 import { Menu, X, ChevronDown, ArrowRight } from "lucide-react";
 
 const topNav = [
+  { label: "Platform", href: "/platform", dropdown: footerNav.platform },
   { label: "Voorbeelden", href: "/voorbeelden" },
-  { label: "Inhuren", href: "/diensten", dropdown: footerNav.diensten },
-  { label: "Over Dennis", href: "/over-dennis" },
+  { label: "Freelance inhuren", href: "/inhuren", dropdown: footerNav.freelance },
+  { label: "Over ons", href: "/over-ons" },
 ] as const;
 
 export default function Header() {

@@ -1,16 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import {
-  AlertCircle,
   ArrowRight,
   Check,
-  Coins,
-  Database,
-  MessagesSquare,
-  Repeat,
-  ShieldCheck,
-  Timer,
-  type LucideIcon,
+  X,
 } from "lucide-react";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
@@ -25,8 +17,10 @@ import FaqList from "@/components/ui/FaqList";
 import QuestionList from "@/components/ui/QuestionList";
 import CtaBanner from "@/components/ui/CtaBanner";
 import { productHome as p } from "@/lib/site-content";
+import { platformPages } from "@/lib/platform-pages";
+import { PlatformCards } from "@/components/platform/sections";
 
-const ICONS: Record<string, LucideIcon> = { Database, MessagesSquare, ShieldCheck, Repeat, Coins, Timer };
+const nv = p.nowVsWith;
 
 export default function Home() {
   return (
@@ -36,32 +30,50 @@ export default function Home() {
         <FaqSchema items={[...p.faq.items]} />
         <Hero />
 
-        <SectionShell variant="white" eyebrow={p.problems.eyebrow} heading={p.problems.heading}>
-          <ul className="grid md:grid-cols-2 gap-x-12 gap-y-5 max-w-5xl">
-            {p.problems.items.map((item) => (
-              <Reveal as="li" key={item} className="flex items-start gap-4 border-t border-rule pt-5">
-                <AlertCircle className="w-5 h-5 text-brand shrink-0 mt-0.5" aria-hidden="true" />
-                <p className="text-ink-soft leading-relaxed">{item}</p>
-              </Reveal>
-            ))}
-          </ul>
+        <SectionShell
+          variant="white"
+          eyebrow="Wat je ermee doet"
+          heading="Wat je met het platform doet."
+          intro="Een wisselende vraag stel je in de chat. Vooruitkijken doe je met een prognose. Een vast overzicht krijg je automatisch. Een eigen scherm bouw je op het platform. Alleen het fundament? Begin met het datawarehouse."
+        >
+          <PlatformCards pages={platformPages.filter((pg) => pg.slug)} />
         </SectionShell>
 
-        <SectionShell variant="canvas" eyebrow={p.benefits.eyebrow} heading={p.benefits.heading}>
-          <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12">
-            {p.benefits.items.map((b, i) => {
-              const Icon = ICONS[b.icon];
-              return (
-                <Reveal as="li" key={b.title} delay={(i % 3) * 70} className="border-t border-rule pt-6">
-                  <div className="w-11 h-11 rounded-xl border border-rule bg-surface flex items-center justify-center mb-5">
-                    <Icon className="w-5 h-5 text-brand" aria-hidden="true" />
-                  </div>
-                  <h3 className="font-display font-bold text-xl text-ink mb-2 tracking-tight">{b.title}</h3>
-                  <p className="text-ink-soft leading-relaxed">{b.description}</p>
-                </Reveal>
-              );
-            })}
-          </ul>
+        <SectionShell variant="white" eyebrow={nv.eyebrow} heading={nv.heading} intro={nv.intro}>
+          <div className="grid lg:grid-cols-2 gap-6">
+            <Reveal className="rounded-2xl border border-rule bg-canvas p-6 md:p-8">
+              <p className="eyebrow text-ink-muted mb-5">{nv.now.label}</p>
+              <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-ink/90 px-4 py-3 text-surface mb-5">
+                {nv.question}
+              </p>
+              <ul className="space-y-3">
+                {nv.now.answers.map((a) => (
+                  <li key={a.who} className="max-w-[90%] rounded-2xl rounded-bl-md border border-rule bg-surface px-4 py-3">
+                    <span className="block text-xs font-semibold text-ink-muted mb-1">{a.who}</span>
+                    <span className="text-ink-soft">{a.text}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 flex items-start gap-3 text-ink-soft leading-relaxed">
+                <X className="w-5 h-5 text-ink-muted shrink-0 mt-0.5" aria-hidden="true" />
+                {nv.now.note}
+              </p>
+            </Reveal>
+            <Reveal delay={80} className="rounded-2xl border border-brand/30 bg-brand-soft/40 p-6 md:p-8">
+              <p className="eyebrow eyebrow-brand mb-5">{nv.with.label}</p>
+              <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-brand px-4 py-3 text-brand-ink mb-5">
+                {nv.question}
+              </p>
+              <div className="max-w-[90%] rounded-2xl rounded-bl-md border border-brand/20 bg-surface px-4 py-3">
+                <p className="text-ink leading-relaxed mb-2">{nv.with.answer}</p>
+                <p className="text-xs text-ink-muted">Bron: {nv.with.source}</p>
+              </div>
+              <p className="mt-6 flex items-start gap-3 text-ink-soft leading-relaxed">
+                <Check className="w-5 h-5 text-brand shrink-0 mt-0.5" aria-hidden="true" />
+                {nv.with.note}
+              </p>
+            </Reveal>
+          </div>
         </SectionShell>
 
         <SectionShell
@@ -92,10 +104,13 @@ export default function Home() {
                 </Reveal>
               ))}
             </ul>
-            <Reveal className="lg:col-span-4 rounded-2xl border border-rule bg-surface-2 aspect-[3/2] flex items-center justify-center p-8">
-              <div className="relative w-full max-w-[220px] aspect-[2/1]">
-                <Image src={p.case.logo} alt="DrWorker" fill className="object-contain" sizes="220px" />
-              </div>
+            <Reveal as="dl" className="lg:col-span-4 rounded-2xl border border-rule bg-surface-2 p-8 space-y-6">
+              {p.case.stats.map((s) => (
+                <div key={s.label} className="flex flex-col-reverse">
+                  <dt className="text-sm text-ink-muted">{s.label}</dt>
+                  <dd className="font-display font-bold text-3xl text-ink">{s.value}</dd>
+                </div>
+              ))}
             </Reveal>
           </div>
         </SectionShell>

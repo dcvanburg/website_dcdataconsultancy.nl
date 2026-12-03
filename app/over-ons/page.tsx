@@ -23,11 +23,11 @@ import { aboutPage, aboutSection, siteConfig } from "@/lib/site-content";
 export const metadata: Metadata = {
   title: aboutPage.metaTitle,
   description: aboutPage.metaDescription,
-  alternates: { canonical: `${siteConfig.url}/over-dennis` },
+  alternates: { canonical: `${siteConfig.url}/over-ons` },
   openGraph: {
     title: aboutPage.metaTitle,
     description: aboutPage.metaDescription,
-    url: `${siteConfig.url}/over-dennis`,
+    url: `${siteConfig.url}/over-ons`,
     type: "profile",
   },
 };
@@ -49,7 +49,7 @@ export default function OverDennisPage() {
         <BreadcrumbSchema
           items={[
             { name: "Home", url: siteConfig.url },
-            { name: "Over Dennis", url: `${siteConfig.url}/over-dennis` },
+            { name: "Over ons", url: `${siteConfig.url}/over-ons` },
           ]}
         />
 
@@ -65,7 +65,7 @@ export default function OverDennisPage() {
               tone="dark"
               items={[
                 { name: "Home", href: "/" },
-                { name: "Over Dennis", href: "/over-dennis" },
+                { name: "Over ons", href: "/over-ons" },
               ]}
             />
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
