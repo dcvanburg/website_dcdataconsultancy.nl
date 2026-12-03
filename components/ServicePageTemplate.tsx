@@ -47,13 +47,12 @@ export default function ServicePageTemplate({ data }: { data: ServicePageData })
         <FaqSchema items={data.faqs.map((f) => ({ q: f.q, a: f.a }))} />
 
         {/* Dark hero */}
-        <section className="relative isolate overflow-hidden bg-night-field text-night-ink">
+        <section className="relative isolate overflow-hidden bg-night-field text-night-ink fade-bottom">
           <div aria-hidden="true" className="absolute inset-0 text-night-ink grid-lines pointer-events-none" />
           <div
             aria-hidden="true"
             className="glow-brand absolute -top-24 right-0 w-[34rem] h-[28rem] opacity-50 pointer-events-none"
           />
-          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px rule-glow pointer-events-none" />
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 md:pt-44 pb-20 md:pb-24">
             <Breadcrumbs items={breadcrumbs} tone="dark" />
             <div className="max-w-4xl">

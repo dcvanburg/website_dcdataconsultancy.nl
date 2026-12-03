@@ -181,7 +181,7 @@ export function ForecastChart() {
   const stockOut = off + 3;
 
   return (
-    <figure className="rounded-2xl border border-white/10 bg-night-soft/80 p-5 md:p-6">
+    <figure className="rounded-2xl border border-white/10 bg-night p-5 md:p-6 shadow-xl shadow-night/20">
       <figcaption className="flex flex-wrap items-baseline justify-between gap-3 mb-4">
         <span className="font-display font-semibold text-night-ink">Hoodie zwart, verkoop per week</span>
         <span className="flex gap-4 text-xs text-night-soft-ink">
@@ -220,7 +220,7 @@ export function WarehouseVisual() {
     { label: "Vaste definities", sub: "omzet, marge, voorraad", alpha: 0.32 },
   ];
   return (
-    <div className="rounded-2xl border border-white/10 bg-night-soft/80 p-5 md:p-6">
+    <div className="rounded-2xl border border-white/10 bg-night p-5 md:p-6 shadow-xl shadow-night/20">
       <div className="flex flex-wrap gap-2 mb-5" aria-label="Bronnen">
         {SOURCES.slice(0, 5).map(({ icon: Icon, name }) => (
           <span key={name} className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-night-elevated px-3 py-1 text-xs text-night-soft-ink">

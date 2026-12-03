@@ -12,7 +12,7 @@ function LinkedinIcon({ className }: { className?: string }) {
 
 export default function ContactSection() {
   return (
-    <section id={contactSection.sectionId} className="py-24 md:py-32 surface-canvas border-t border-rule scroll-mt-20">
+    <section id={contactSection.sectionId} className="py-24 md:py-32 surface-canvas scroll-mt-20">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <p className="eyebrow eyebrow-brand mb-6">{contactSection.eyebrow}</p>
         <h2 className="font-display font-bold text-3xl md:text-4xl lg:text-5xl leading-[1.05] tracking-tight text-balance text-ink mb-6">

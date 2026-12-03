@@ -105,6 +105,10 @@
   }
   body {
     background-color: var(--color-canvas);
+    background-image:
+      linear-gradient(to right, rgba(11, 95, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(11, 95, 255, 0.035) 1px, transparent 1px);
+    background-size: 64px 64px;
     color: var(--color-ink);
     font-family: var(--font-sans), system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -129,8 +133,14 @@
   }
 
   /* Surfaces */
-  .surface-canvas { background-color: var(--color-canvas); color: var(--color-ink); }
-  .surface-white  { background-color: var(--color-surface); color: var(--color-ink); }
+  /* Light sections are transparent: the page background (canvas + faint grid) runs through them. */
+  .surface-canvas, .surface-white { color: var(--color-ink); }
+  :is(.surface-canvas, .surface-white) + :is(.surface-canvas, .surface-white) {
+    background-image: linear-gradient(90deg, transparent, var(--color-rule) 15%, var(--color-rule) 85%, transparent);
+    background-size: 100% 1px;
+    background-repeat: no-repeat;
+  }
+
   .surface-night  { background-color: var(--color-night); color: var(--color-night-ink); }
   .surface-brand  { background-color: var(--color-brand); color: var(--color-brand-ink); }
 
@@ -140,6 +150,41 @@
     background-image:
       radial-gradient(60% 55% at 18% 0%, rgba(76, 130, 255, 0.16), transparent 70%),
       radial-gradient(50% 50% at 100% 100%, rgba(11, 95, 255, 0.10), transparent 70%);
+  }
+
+  /* Soft edge where a dark band meets the light page: the dark field is painted
+     in a pseudo-element whose mask fades it out, so the page shows through. */
+  .fade-top, .fade-bottom {
+    background: transparent;
+    isolation: isolate;
+    --fade-t: 0px;
+    --fade-b: 0px;
+  }
+  .fade-top { --fade-t: 10rem; }
+  .fade-bottom { --fade-b: 10rem; }
+  .fade-top::before, .fade-bottom::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--color-night);
+    background-image:
+      radial-gradient(60% 55% at 18% 0%, rgba(76, 130, 255, 0.16), transparent 70%),
+      radial-gradient(50% 50% at 100% 100%, rgba(11, 95, 255, 0.10), transparent 70%);
+    --m: linear-gradient(to bottom,
+      transparent,
+      rgb(0 0 0 / 0.22) calc(var(--fade-t) * 0.3),
+      rgb(0 0 0 / 0.55) calc(var(--fade-t) * 0.5),
+      rgb(0 0 0 / 0.85) calc(var(--fade-t) * 0.72),
+      #000 var(--fade-t),
+      #000 calc(100% - var(--fade-b)),
+      rgb(0 0 0 / 0.85) calc(100% - var(--fade-b) * 0.72),
+      rgb(0 0 0 / 0.55) calc(100% - var(--fade-b) * 0.5),
+      rgb(0 0 0 / 0.22) calc(100% - var(--fade-b) * 0.3),
+      transparent);
+    -webkit-mask-image: var(--m);
+    mask-image: var(--m);
   }
 
   /* Soft brand glow blob, absolutely positioned behind content */
