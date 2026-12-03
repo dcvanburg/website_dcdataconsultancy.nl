@@ -4,7 +4,7 @@ import Reveal from "@/components/ui/Reveal";
 
 export default function ProjectsSection() {
   return (
-    <section id={projects.sectionId} className="py-24 md:py-32 surface-white">
+    <section id={projects.sectionId} className="py-24 md:py-32 surface-white border-t border-rule">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 md:mb-16">
           <div className="max-w-3xl">

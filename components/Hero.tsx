@@ -7,11 +7,15 @@ import ChatMockup from "@/components/ui/ChatMockup";
 
 export default function Hero() {
   return (
-    <section className="relative isolate overflow-hidden bg-night-field text-night-ink fade-bottom">
+    <section className="relative isolate overflow-hidden bg-night-field text-night-ink">
       <div aria-hidden="true" className="absolute inset-0 text-night-ink grid-lines pointer-events-none" />
       <div
         aria-hidden="true"
         className="glow-brand drift-slow absolute -top-24 -left-24 w-[36rem] h-[36rem] pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 h-px rule-glow pointer-events-none"
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 md:pt-44 pb-20 md:pb-28">

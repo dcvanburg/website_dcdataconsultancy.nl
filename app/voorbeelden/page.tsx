@@ -53,7 +53,7 @@ export default function VoorbeeldenPage() {
         ))}
 
         <SectionShell
-          variant="canvas"
+          variant="night"
           eyebrow={e.automation.eyebrow}
           heading={e.automation.heading}
           intro={e.automation.intro}
@@ -64,10 +64,10 @@ export default function VoorbeeldenPage() {
                 as="li"
                 key={item.when}
                 delay={i * 70}
-                className="rounded-xl border border-rule bg-surface p-6"
+                className="rounded-xl border border-white/10 bg-night-elevated p-6"
               >
-                <p className="font-mono text-xs uppercase tracking-[0.16em] text-brand mb-3">{item.when}</p>
-                <p className="text-ink leading-relaxed">{item.what}</p>
+                <p className="font-mono text-xs uppercase tracking-[0.16em] text-brand-bright mb-3">{item.when}</p>
+                <p className="text-night-ink leading-relaxed">{item.what}</p>
               </Reveal>
             ))}
           </ul>

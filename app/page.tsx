@@ -91,19 +91,19 @@ export default function Home() {
         </SectionShell>
 
         <SectionShell
-          variant="canvas"
+          variant="night"
           eyebrow={p.examples.eyebrow}
           heading={p.examples.heading}
           intro={p.examples.intro}
         >
-          <QuestionList questions={p.examples.questions} />
+          <QuestionList questions={p.examples.questions} tone="dark" />
           <Reveal className="mt-10">
             <Link
               href={p.examples.cta.href}
-              className="group inline-flex items-center gap-2 font-display font-semibold text-ink hover:text-brand transition-colors"
+              className="group inline-flex items-center gap-2 font-display font-semibold text-night-ink hover:text-brand-bright transition-colors"
             >
               {p.examples.cta.label}
-              <ArrowRight className="w-4 h-4 text-brand group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="w-4 h-4 text-brand-bright group-hover:translate-x-1 transition-transform" />
             </Link>
           </Reveal>
         </SectionShell>

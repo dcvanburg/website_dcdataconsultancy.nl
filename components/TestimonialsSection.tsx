@@ -3,7 +3,7 @@ import Reveal from "@/components/ui/Reveal";
 
 export default function TestimonialsSection() {
   return (
-    <section className="py-24 md:py-32 surface-canvas">
+    <section className="py-24 md:py-32 surface-canvas border-t border-rule">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mb-14 md:mb-20">
           <Reveal as="p" className="eyebrow eyebrow-brand mb-6">{testimonialsSection.eyebrow}</Reveal>

@@ -7,7 +7,7 @@ type CtaContent = { heading: string; subheading: string; cta: { label: string; h
 
 export default function CtaBanner({ content = finalCta }: { content?: CtaContent }) {
   return (
-    <section className="relative isolate overflow-hidden py-24 md:py-36 bg-night-field text-night-ink fade-top fade-bottom">
+    <section className="relative isolate overflow-hidden py-24 md:py-36 bg-night-field text-night-ink">
       <div aria-hidden="true" className="absolute inset-0 text-night-ink grid-lines pointer-events-none" />
       <div
         aria-hidden="true"

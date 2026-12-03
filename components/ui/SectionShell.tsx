@@ -14,7 +14,7 @@ type Props = {
 const variantClass = {
   canvas: "surface-canvas",
   white: "surface-white",
-  night: "bg-night-field text-night-ink fade-top fade-bottom",
+  night: "bg-night-field text-night-ink",
 } as const;
 
 export default function SectionShell({

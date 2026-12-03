@@ -6,7 +6,7 @@ import Reveal from "@/components/ui/Reveal";
 
 export default function AboutSection() {
   return (
-    <section id={aboutSection.sectionId} className="py-24 md:py-32 surface-white">
+    <section id={aboutSection.sectionId} className="py-24 md:py-32 surface-white border-t border-rule">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <Reveal className="lg:col-span-5">
