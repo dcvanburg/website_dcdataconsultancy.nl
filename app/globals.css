@@ -247,3 +247,8 @@
   to { stroke-dashoffset: -50; }
 }
 .flow-dash { animation: flow 2.2s linear infinite; }
+
+@keyframes popIn {
+  from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}

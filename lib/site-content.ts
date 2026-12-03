@@ -294,7 +294,7 @@ export const productHome = {
     intro:
       "Een groeiend kledingmerk verkoopt via de eigen webshop en aan zakelijke klanten. De cijfers zaten verspreid over het ERP, de boekhouding, de webshop, het retourplatform en de advertentiedata.",
     points: [
-      "Vijf bronnen gekoppeld: IT's Perfect, Exact Online, Shopify, Returnless en Triple Whale voor de advertentiekosten.",
+      "Vijf bronnen gekoppeld: IT's Perfect, Exact Online, Shopify, Returnless en Triple Whale.",
       "Directie en personeel stellen vragen in Claude, ieder met eigen rechten.",
       "Marge per kanaal, aansluiting tussen ERP en boekhouding en een voorraadprognose op één plek.",
       "Elke nacht ververst. Daarna gaat het platform weer uit, zodat de kosten laag blijven.",
@@ -339,7 +339,7 @@ export const productHome = {
       },
       {
         q: "Is live binnen 2 weken realistisch?",
-        a: "Ja, voor de eerste versie met je belangrijkste bronnen. We bouwen op een vaste basis die bij elke klant hetzelfde is. Alleen de koppelingen en definities zijn maatwerk. Daarna breiden we stap voor stap uit.",
+        a: "Ja, voor de eerste versie met je belangrijkste bronnen. Korte iteraties met snel resultaat naar werkende onderdelen.",
       },
     ],
   },

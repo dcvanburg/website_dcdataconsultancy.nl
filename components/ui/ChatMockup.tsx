@@ -1,57 +1,130 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { ArrowUp, Check } from "lucide-react";
 import { hero, type ChatData } from "@/lib/site-content";
 
-/** Hero visual: clickable example questions with the answer as it would look in an AI chat. */
+type Phase = "ask" | "think" | "rows" | "text" | "done";
+
+/* eslint-disable @next/next/no-img-element -- tiny static logo */
+const ClaudeMark = ({ className = "" }: { className?: string }) => (
+  <img src="/logos/ai/claude.svg" alt="" className={`w-5 h-5 shrink-0 ${className}`} />
+);
+/* eslint-enable @next/next/no-img-element */
+
+/** Hero visual: an example conversation styled like a Claude chat. Clicking a question replays it. Figures are fictitious. */
 export default function ChatMockup({ data = hero.chat }: { data?: ChatData }) {
   const c = data;
   const [active, setActive] = useState(0);
+  const [phase, setPhase] = useState<Phase>("done");
+  const [rows, setRows] = useState(0);
+  const [chars, setChars] = useState(0);
   const ex = c.examples[active];
 
+  function ask(i: number) {
+    setActive(i);
+    setRows(0);
+    setChars(0);
+    setPhase(window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "done" : "ask");
+  }
+
+  // Timeline: question pops in → tool call → rows one by one → conclusion streams in.
+  useEffect(() => {
+    if (phase === "done") return;
+    let next: () => void;
+    let ms: number;
+    if (phase === "ask") [next, ms] = [() => setPhase("think"), 450];
+    else if (phase === "think") [next, ms] = [() => setPhase("rows"), 1200];
+    else if (phase === "rows")
+      [next, ms] = rows < ex.rows.length ? [() => setRows((r) => r + 1), 170] : [() => setPhase("text"), 150];
+    else [next, ms] = chars < ex.conclusion.length ? [() => setChars((n) => n + 3), 18] : [() => setPhase("done"), 0];
+    const t = setTimeout(next, ms);
+    return () => clearTimeout(t);
+  }, [phase, rows, chars, ex]);
+
+  const done = phase === "done";
+  const answering = phase !== "ask";
+  const visibleRows = done ? ex.rows.length : phase === "rows" || phase === "text" ? rows : 0;
+  const text = done ? ex.conclusion : phase === "text" ? ex.conclusion.slice(0, chars) : "";
+
   return (
-    <figure className="relative rounded-2xl border border-white/10 bg-night-soft/80 p-5 md:p-6 shadow-2xl shadow-black/40">
-      <figcaption className="flex items-center justify-between gap-3 mb-4">
-        <span className="eyebrow text-night-muted-ink">{c.label}</span>
-        <span className="text-xs text-night-muted-ink">{c.hint}</span>
+    <figure className="relative rounded-2xl overflow-hidden bg-[#FAF9F5] text-[#3D3929] ring-1 ring-black/5 shadow-2xl shadow-black/40">
+      <figcaption className="flex items-center justify-between gap-3 px-4 py-3 border-b border-[#E8E6DC]">
+        <span className="flex items-center gap-2 text-sm font-medium">
+          <ClaudeMark />
+          Claude
+        </span>
+        <span className="text-[11px] uppercase tracking-[0.14em] text-[#8A887F]">{c.label}</span>
       </figcaption>
 
-      <div className="flex flex-wrap gap-2 mb-5">
-        {c.examples.map((e, i) => (
-          <button
-            key={e.short}
-            type="button"
-            onClick={() => setActive(i)}
-            aria-pressed={i === active}
-            className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
-              i === active
-                ? "border-brand-bright bg-brand-bright/15 text-night-ink"
-                : "border-white/10 text-night-soft-ink hover:border-white/25 hover:text-night-ink"
-            }`}
-          >
-            {e.short}
-          </button>
-        ))}
-      </div>
-
-      <div aria-live="polite" key={active} className="animate-[fadeIn_250ms_ease-out]">
-        <p className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-brand px-4 py-3 text-[15px] leading-relaxed text-brand-ink">
+      <div key={active} className="px-4 md:px-5 pt-5 pb-2 min-h-[21rem]" aria-live="polite" aria-busy={!done}>
+        <p className="ml-auto w-fit max-w-[85%] rounded-xl bg-[#F0EEE6] px-4 py-2.5 text-[15px] leading-relaxed animate-[popIn_350ms_cubic-bezier(.2,.9,.3,1.2)]">
           {ex.question}
         </p>
-        <div className="mt-4 max-w-[92%] rounded-2xl rounded-bl-md border border-white/10 bg-night-elevated px-4 py-4 text-[14px] leading-relaxed text-night-soft-ink">
-          <table className="w-full mb-3 font-mono text-[13px]">
-            <tbody>
-              {ex.rows.map((r) => (
-                <tr key={r.label} className="border-t border-white/8 first:border-t-0">
-                  <td className="py-1.5 pr-2 text-night-ink">{r.label}</td>
-                  <td className="py-1.5 text-right text-night-ink whitespace-nowrap">{r.value}</td>
-                  <td className="py-1.5 pl-3 text-right text-night-muted-ink whitespace-nowrap">{r.delta}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="mb-3">{ex.conclusion}</p>
-          <p className="text-xs text-night-muted-ink">Bron: {ex.source}</p>
+
+        {answering ? (
+          <div className="mt-5 flex gap-3 animate-[fadeIn_250ms_ease-out]">
+            <ClaudeMark className={`mt-0.5 ${phase === "think" ? "animate-[spin_1.6s_linear_infinite]" : ""}`} />
+            <div className="min-w-0 flex-1">
+              <span className="inline-flex items-center gap-2 rounded-lg border border-[#E8E6DC] bg-white px-2.5 py-1 text-xs text-[#73726C] mb-3">
+                {phase === "think" ? (
+                  <span className="w-3 h-3 rounded-full border-2 border-[#D97757] border-t-transparent animate-spin" aria-hidden="true" />
+                ) : (
+                  <Check className="w-3.5 h-3.5 text-[#D97757]" aria-hidden="true" />
+                )}
+                {phase === "think" ? "Je dataplatform bevragen…" : "Dataplatform bevraagd"}
+              </span>
+
+              {visibleRows > 0 ? (
+                <table className="w-full mb-3 text-[13px] tabular-nums">
+                  <tbody>
+                    {ex.rows.slice(0, visibleRows).map((r) => (
+                      <tr key={r.label} className="border-t border-[#E8E6DC] first:border-t-0 animate-[fadeIn_200ms_ease-out]">
+                        <td className="py-1.5 pr-2">{r.label}</td>
+                        <td className="py-1.5 text-right font-medium whitespace-nowrap">{r.value}</td>
+                        <td className="py-1.5 pl-3 text-right text-[#8A887F] whitespace-nowrap">{r.delta}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              ) : null}
+
+              {text ? (
+                <p className="font-serif text-[15px] leading-relaxed mb-2">
+                  {text}
+                  {!done ? <span className="inline-block w-1.5 h-4 ml-0.5 align-[-2px] bg-[#D97757] animate-pulse" aria-hidden="true" /> : null}
+                </p>
+              ) : null}
+              {done ? <p className="text-xs text-[#8A887F]">Bron: {ex.source}</p> : null}
+            </div>
+          </div>
+        ) : null}
+      </div>
+
+      <div className="px-4 pb-4">
+        <p className="text-[11px] uppercase tracking-[0.14em] text-[#8A887F] mb-2">{c.hint}</p>
+        <div className="flex flex-wrap gap-1.5 mb-3">
+          {c.examples.map((e, i) => (
+            <button
+              key={e.short}
+              type="button"
+              onClick={() => ask(i)}
+              aria-pressed={i === active}
+              className={`rounded-lg border px-2.5 py-1 text-xs transition-colors ${
+                i === active
+                  ? "border-[#D97757] bg-[#D97757]/10 text-[#3D3929]"
+                  : "border-[#E8E6DC] bg-white text-[#5E5D59] hover:border-[#C9C6B8]"
+              }`}
+            >
+              {e.short}
+            </button>
+          ))}
+        </div>
+        <div className="flex items-center gap-3 rounded-2xl border border-[#E8E6DC] bg-white pl-4 pr-2 py-2 shadow-sm" aria-hidden="true">
+          <span className="flex-1 text-sm text-[#A3A199]">Antwoord aan Claude…</span>
+          <span className="w-8 h-8 rounded-lg bg-[#D97757] flex items-center justify-center">
+            <ArrowUp className="w-4 h-4 text-white" />
+          </span>
         </div>
       </div>
     </figure>

@@ -4,7 +4,8 @@ import Reveal from "@/components/ui/Reveal";
 import {
   PlatformShell, PlatformHero, ProblemsSection, FeaturesSection, StepsSection, FaqSection, MoreOnPlatform, platformMetadata,
 } from "@/components/platform/sections";
-import { PlatformDiagram } from "@/components/platform/visuals";
+import { HubDiagram } from "@/components/platform/visuals";
+import { productHome } from "@/lib/site-content";
 import { getPlatformPage, hosting } from "@/lib/platform-pages";
 
 const page = getPlatformPage("");
@@ -13,7 +14,7 @@ export const metadata = platformMetadata(page);
 export default function PlatformPage() {
   return (
     <PlatformShell page={page}>
-      <PlatformHero page={page} layout="stacked" visual={<PlatformDiagram />} />
+      <PlatformHero page={page} layout="stacked" visual={<HubDiagram platform={productHome.howItWorks.platform} detailed />} />
       <ProblemsSection page={page} style="cards" variant="canvas" />
       <FeaturesSection page={page} variant="white" />
       <SectionShell variant="canvas" eyebrow={hosting.eyebrow} heading={hosting.heading} intro={hosting.intro}>

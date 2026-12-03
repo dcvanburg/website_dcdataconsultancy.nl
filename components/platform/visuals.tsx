@@ -1,13 +1,13 @@
 import type React from "react";
 import {
   ArrowDown,
-  ArrowRight,
   BarChart3,
   Bell,
   BookOpen,
   Boxes,
   Check,
   FileSpreadsheet,
+  Layers,
   LayoutDashboard,
   LineChart,
   Mail,
@@ -20,13 +20,13 @@ import { aiTools } from "@/lib/site-content";
 
 // Illustrations built in code. All names and figures are fictitious.
 
-const SOURCES: { icon: LucideIcon; name: string; examples: string }[] = [
-  { icon: Boxes, name: "ERP", examples: "IT's Perfect, AFAS, SAP" },
-  { icon: BookOpen, name: "Boekhouding", examples: "Exact Online, Twinfield" },
-  { icon: ShoppingCart, name: "Webshop", examples: "Shopify, WooCommerce" },
-  { icon: Users, name: "CRM", examples: "HubSpot, Salesforce" },
-  { icon: Megaphone, name: "Marketing", examples: "Google Ads, Meta, Triple Whale" },
-  { icon: FileSpreadsheet, name: "Excel en bestanden", examples: "SharePoint, OneDrive" },
+const SOURCES: { icon: LucideIcon; name: string; system: string; logo: string }[] = [
+  { icon: Boxes, name: "ERP", system: "AFAS", logo: "/logos/sources/afas.png" },
+  { icon: BookOpen, name: "Boekhouding", system: "Exact Online", logo: "/logos/sources/exact.svg" },
+  { icon: ShoppingCart, name: "Webshop", system: "Shopify", logo: "/logos/sources/shopify.svg" },
+  { icon: Users, name: "CRM", system: "Salesforce", logo: "/logos/sources/salesforce.svg" },
+  { icon: Megaphone, name: "Marketing", system: "Google Ads", logo: "/logos/sources/google-ads.svg" },
+  { icon: FileSpreadsheet, name: "Excel en bestanden", system: "SharePoint", logo: "/logos/sources/sharepoint.svg" },
 ];
 
 export function AiLogo({ name, logo, size = "md" }: { name: string; logo: string; size?: "sm" | "md" }) {
@@ -37,100 +37,6 @@ export function AiLogo({ name, logo, size = "md" }: { name: string; logo: string
       <img src={logo} alt="" className="w-full h-full" />
       <span className="sr-only">{name}</span>
     </span>
-  );
-}
-
-function FlowArrow() {
-  return (
-    <div aria-hidden="true" className="flex items-center justify-center text-brand-bright py-1 lg:py-0">
-      <ArrowDown className="w-5 h-5 lg:hidden" />
-      <div className="hidden lg:flex flex-col items-center gap-2">
-        <span className="h-16 w-px bg-gradient-to-b from-transparent via-brand-bright/60 to-transparent" />
-        <ArrowRight className="w-5 h-5" />
-        <span className="h-16 w-px bg-gradient-to-b from-transparent via-brand-bright/60 to-transparent" />
-      </div>
-    </div>
-  );
-}
-
-/** Sources → platform → AI tools and applications. Dark surfaces. */
-export function PlatformDiagram() {
-  return (
-    <div className="grid lg:grid-cols-[1fr_auto_1.15fr_auto_1fr] gap-4 lg:gap-5 items-stretch">
-      <div className="rounded-2xl border border-white/10 bg-night-soft/80 p-5">
-        <p className="eyebrow text-night-muted-ink mb-4">Je systemen</p>
-        <ul className="space-y-3">
-          {SOURCES.map(({ icon: Icon, name, examples }) => (
-            <li key={name} className="flex items-center gap-3">
-              <span className="w-9 h-9 shrink-0 rounded-lg border border-white/10 bg-night-elevated flex items-center justify-center">
-                <Icon className="w-4 h-4 text-brand-bright" aria-hidden="true" />
-              </span>
-              <span className="min-w-0">
-                <span className="block text-sm font-medium text-night-ink">{name}</span>
-                <span className="block text-xs text-night-muted-ink truncate">{examples}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <FlowArrow />
-
-      <div className="relative rounded-2xl border border-brand-bright/50 bg-night-elevated p-6 shadow-[0_0_60px_-10px] shadow-brand/50">
-        <p className="font-display font-bold text-xl text-night-ink tracking-tight">Jouw dataplatform</p>
-        <p className="eyebrow text-brand-bright mt-1 mb-5">Gebouwd door DC Data</p>
-        <div className="space-y-2 mb-6" aria-hidden="true">
-          {["Vaste definities", "Opgeschoond en gekoppeld", "Ruwe data uit je bronnen"].map((layer, i) => (
-            <div
-              key={layer}
-              className="rounded-lg border border-brand-bright/30 px-4 py-2.5 text-xs font-mono text-night-soft-ink"
-              style={{ background: `rgba(76,130,255,${0.22 - i * 0.07})` }}
-            >
-              {layer}
-            </div>
-          ))}
-        </div>
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-night-soft-ink">
-          {["Alle bronnen gekoppeld", "Rechten per rol", "Automatisch ververst", "Jouw cloud of de onze"].map((i) => (
-            <li key={i} className="flex items-start gap-2">
-              <Check className="w-4 h-4 text-brand-bright shrink-0 mt-0.5" aria-hidden="true" />
-              {i}
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <FlowArrow />
-
-      <div className="rounded-2xl border border-white/10 bg-night-soft/80 p-5 flex flex-col gap-5">
-        <div>
-          <p className="eyebrow text-night-muted-ink mb-4">Je AI-tool, via MCP</p>
-          <ul className="space-y-2.5">
-            {aiTools.map((t) => (
-              <li key={t.name} className="flex items-center gap-3 text-sm text-night-ink">
-                <AiLogo {...t} size="sm" />
-                {t.name}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="border-t border-white/10 pt-4">
-          <p className="eyebrow text-night-muted-ink mb-3">En verder</p>
-          <ul className="flex flex-wrap gap-2">
-            {[
-              { icon: LineChart, label: "Prognoses" },
-              { icon: Mail, label: "Rapportages" },
-              { icon: LayoutDashboard, label: "Eigen apps" },
-            ].map(({ icon: Icon, label }) => (
-              <li key={label} className="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-1 text-xs text-night-soft-ink">
-                <Icon className="w-3.5 h-3.5 text-brand-bright" aria-hidden="true" />
-                {label}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </div>
   );
 }
 
@@ -380,13 +286,13 @@ export function ConnectMock() {
 const HUB_H = 396;
 const HUB_Y = HUB_H / 2;
 const ROW = 68;
-const srcY = SOURCES.map((_, i) => 28 + i * ROW);
 const AI_TOP = (HUB_H - (aiTools.length * ROW - 12)) / 2;
+const srcY = SOURCES.map((_, i) => 28 + i * ROW);
 const aiY = aiTools.map((_, i) => AI_TOP + 28 + i * ROW);
 
 /** Curved connectors between a card column and the hub. Stretches horizontally; strokes stay crisp. */
-function Connectors({ ys, side }: { ys: number[]; side: "left" | "right" }) {
-  const hubEnd = (y: number) => HUB_Y + (y - HUB_Y) * 0.18;
+function Connectors({ ys, side, spread }: { ys: number[]; side: "left" | "right"; spread: number }) {
+  const hubEnd = (y: number) => HUB_Y + (y - HUB_Y) * spread;
   const paths = ys.map((y) =>
     side === "left"
       ? { d: `M0 ${y} C55 ${y}, 45 ${hubEnd(y)}, 100 ${hubEnd(y)}`, a: [0, y], b: [100, hubEnd(y)] }
@@ -407,9 +313,90 @@ function Connectors({ ys, side }: { ys: number[]; side: "left" | "right" }) {
   );
 }
 
-/** Sources → hub → AI tools, with curved connectors. For dark sections. */
-export function HubDiagram({ platform }: { platform: { title: string; subtitle: string; items: readonly string[] } }) {
-  const cols = "lg:grid-cols-[minmax(0,17rem)_minmax(3rem,1fr)_13rem_minmax(3rem,1fr)_minmax(0,13rem)]";
+function LogoTile({ src }: { src: string }) {
+  return (
+    <span className="w-9 h-9 shrink-0 rounded-lg bg-white border border-rule p-1.5 flex items-center justify-center">
+      {/* eslint-disable-next-line @next/next/no-img-element -- tiny static logo */}
+      <img src={src} alt="" className="w-full h-full object-contain" />
+    </span>
+  );
+}
+
+function HubCore({ title, subtitle }: { title: string; subtitle: string }) {
+  return (
+    <>
+      <div className="lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2" style={{ top: HUB_Y }}>
+        <div className="w-40 h-40 rounded-full bg-brand/10 ring-1 ring-brand-bright/25 flex items-center justify-center shadow-[0_0_80px_-10px] shadow-brand/60">
+          <div className="w-28 h-28 rounded-full bg-brand/20 ring-1 ring-brand-bright/40 flex items-center justify-center">
+            {/* Platform mark: DC Data logo inside two hexagon shells (the platform layers). */}
+            <div className="w-20 h-20 rounded-2xl bg-night-elevated ring-1 ring-white/10 shadow-lg shadow-brand/40">
+              <svg viewBox="0 0 200 200" className="w-full h-full" aria-hidden="true">
+                <g fill="none" strokeLinejoin="round">
+                  <polygon points="100,26 164.1,63 164.1,137 100,174 35.9,137 35.9,63" stroke="#fff" strokeWidth="9" />
+                  <polygon points="100,44 148.5,72 148.5,128 100,156 51.5,128 51.5,72" stroke="var(--color-brand-bright)" strokeWidth="7" />
+                </g>
+                <polygon points="100,58 136.4,79 136.4,121 100,142 63.6,121 63.6,79" fill="var(--color-brand-faint)" />
+                <image href="/logos/dc-mark.png" x="64" y="64" width="72" height="72" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="mt-5 text-center lg:absolute lg:inset-x-0 lg:mt-0" style={{ top: HUB_Y + 96 }}>
+        <p className="font-display font-bold text-lg text-night-ink tracking-tight">{title}</p>
+        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-brand-bright mt-1">{subtitle}</p>
+      </div>
+    </>
+  );
+}
+
+/** Platform card with its layers; replaces the round hub on /platform. */
+function HubCard({ title }: { title: string }) {
+  return (
+    <div className="w-full lg:absolute lg:inset-x-0 lg:top-1/2 lg:-translate-y-1/2 rounded-2xl border border-brand-bright/50 bg-night-elevated p-5 shadow-[0_0_80px_-10px] shadow-brand/60">
+      <div className="flex items-center gap-3 mb-4">
+        <span className="w-10 h-10 shrink-0 rounded-xl bg-brand flex items-center justify-center shadow-lg shadow-brand/50">
+          <Layers className="w-5 h-5 text-white" aria-hidden="true" />
+        </span>
+        <span>
+          <span className="block font-display font-bold text-lg text-night-ink tracking-tight leading-tight">{title}</span>
+          <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-brand-bright mt-0.5">Gebouwd door DC Data</span>
+        </span>
+      </div>
+      <div className="space-y-1.5 mb-4" aria-hidden="true">
+        {["Vaste definities", "Opgeschoond en gekoppeld", "Ruwe data uit je bronnen"].map((layer, i) => (
+          <div
+            key={layer}
+            className="rounded-lg border border-brand-bright/30 px-3 py-2 text-xs font-mono text-night-soft-ink"
+            style={{ background: `rgba(76,130,255,${0.22 - i * 0.07})` }}
+          >
+            {layer}
+          </div>
+        ))}
+      </div>
+      <ul className="grid grid-cols-2 gap-x-3 gap-y-2 text-xs text-night-soft-ink">
+        {["Rechten per rol", "Elke nacht ververst", "Jouw cloud of de onze", "Alle bronnen gekoppeld"].map((i) => (
+          <li key={i} className="flex items-start gap-1.5">
+            <Check className="w-3.5 h-3.5 text-brand-bright shrink-0 mt-px" aria-hidden="true" />
+            {i}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** Sources → hub → AI tools, with curved connectors. For dark sections. `detailed` shows the platform layers (for /platform). */
+export function HubDiagram({
+  platform,
+  detailed = false,
+}: {
+  platform: { title: string; subtitle: string; items: readonly string[] };
+  detailed?: boolean;
+}) {
+  const cols = detailed
+    ? "lg:grid-cols-[minmax(0,16rem)_minmax(3rem,1fr)_19rem_minmax(3rem,1fr)_minmax(0,13rem)]"
+    : "lg:grid-cols-[minmax(0,16rem)_minmax(3rem,1fr)_13rem_minmax(3rem,1fr)_minmax(0,13rem)]";
   const label = "font-mono text-[11px] uppercase tracking-[0.18em] text-night-soft-ink";
   return (
     <div>
@@ -423,62 +410,56 @@ export function HubDiagram({ platform }: { platform: { title: string; subtitle: 
       <div className={`grid grid-cols-1 ${cols} items-start text-brand-bright`}>
         <p className={`${label} mb-3 lg:hidden`}>Je systemen</p>
         <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
-          {SOURCES.map(({ icon: Icon, name, examples }) => (
-            <li key={name} className="h-14 flex items-center gap-3 rounded-xl bg-white px-3 shadow-lg shadow-black/20">
-              <span className="w-8 h-8 shrink-0 rounded-lg bg-brand-soft flex items-center justify-center">
-                <Icon className="w-4 h-4 text-brand" aria-hidden="true" />
-              </span>
+          {SOURCES.map(({ name, system, logo }) => (
+            <li key={name} className="h-14 flex items-center gap-3 rounded-xl bg-white px-2.5 shadow-lg shadow-black/20">
+              <LogoTile src={logo} />
               <span className="min-w-0">
                 <span className="block font-display font-semibold text-sm text-ink leading-tight">{name}</span>
-                <span className="block text-xs text-ink-muted truncate">{examples}</span>
+                <span className="block text-xs text-ink-muted truncate">{system}</span>
               </span>
             </li>
           ))}
         </ul>
-        <div className="hidden lg:block"><Connectors ys={srcY} side="left" /></div>
+        <div className="hidden lg:block"><Connectors ys={srcY} side="left" spread={detailed ? 0.35 : 0.18} /></div>
         <div className="relative flex flex-col items-center py-8 lg:py-0 lg:block">
-          <div className="lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2" style={{ top: HUB_Y }}>
-            <div className="relative w-40 h-40 rounded-full bg-brand/10 ring-1 ring-brand-bright/25 flex items-center justify-center shadow-[0_0_80px_-10px] shadow-brand/60">
-              <div className="w-28 h-28 rounded-full bg-brand/20 ring-1 ring-brand-bright/40 flex items-center justify-center">
-                {/* Platform mark: DC Data logo inside two hexagon shells (the platform layers). */}
-                <div className="w-20 h-20 rounded-2xl bg-night-elevated ring-1 ring-white/10 shadow-lg shadow-brand/40">
-                  <svg viewBox="0 0 200 200" className="w-full h-full" aria-hidden="true">
-                    <g fill="none" strokeLinejoin="round">
-                      <polygon points="100,26 164.1,63 164.1,137 100,174 35.9,137 35.9,63" stroke="#fff" strokeWidth="9" />
-                      <polygon points="100,44 148.5,72 148.5,128 100,156 51.5,128 51.5,72" stroke="var(--color-brand-bright)" strokeWidth="7" />
-                    </g>
-                    <polygon points="100,58 136.4,79 136.4,121 100,142 63.6,121 63.6,79" fill="var(--color-brand-faint)" />
-                    <image href="/logos/dc-mark.png" x="64" y="64" width="72" height="72" />
-                  </svg>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="mt-5 text-center lg:absolute lg:inset-x-0 lg:mt-0" style={{ top: HUB_Y + 96 }}>
-            <p className="font-display font-bold text-lg text-night-ink tracking-tight">{platform.title}</p>
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-brand-bright mt-1">{platform.subtitle}</p>
-          </div>
+          {detailed ? <HubCard title={platform.title} /> : <HubCore title={platform.title} subtitle={platform.subtitle} />}
           <div className="lg:h-[396px]" />
         </div>
-        <div className="hidden lg:block"><Connectors ys={aiY} side="right" /></div>
+        <div className="hidden lg:block"><Connectors ys={aiY} side="right" spread={detailed ? 0.35 : 0.18} /></div>
         <p className={`${label} mb-3 lg:hidden`}>Je AI-tool <span className="text-brand-bright">via MCP</span></p>
         <ul className="grid grid-cols-2 lg:grid-cols-1 gap-3 lg:pt-[var(--ai-top)]" style={{ "--ai-top": `${AI_TOP}px` } as React.CSSProperties}>
           {aiTools.map((t) => (
-            <li key={t.name} className="h-14 flex items-center gap-3 rounded-xl bg-white px-3 shadow-lg shadow-black/20">
+            <li key={t.name} className="h-14 flex items-center gap-3 rounded-xl bg-white px-2.5 shadow-lg shadow-black/20">
               <AiLogo name={t.name} logo={t.logo} />
               <span className="font-display font-semibold text-sm text-ink truncate">{t.name}</span>
             </li>
           ))}
         </ul>
       </div>
-      <ul className="mt-10 flex flex-wrap gap-2">
-        {platform.items.map((i) => (
-          <li key={i} className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-night-soft-ink">
-            <Check className="w-4 h-4 text-brand-bright" aria-hidden="true" />
-            {i}
-          </li>
-        ))}
-      </ul>
+      {detailed ? (
+        <div className="mt-10 flex flex-wrap items-center gap-2">
+          <span className={`${label} mr-2`}>En verder op het platform</span>
+          {[
+            { icon: LineChart, label: "Prognoses" },
+            { icon: Mail, label: "Rapportages" },
+            { icon: LayoutDashboard, label: "Eigen apps" },
+          ].map(({ icon: Icon, label: l }) => (
+            <span key={l} className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-night-soft-ink">
+              <Icon className="w-4 h-4 text-brand-bright" aria-hidden="true" />
+              {l}
+            </span>
+          ))}
+        </div>
+      ) : (
+        <ul className="mt-10 flex flex-wrap gap-2">
+          {platform.items.map((i) => (
+            <li key={i} className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-night-soft-ink">
+              <Check className="w-4 h-4 text-brand-bright" aria-hidden="true" />
+              {i}
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
