@@ -3,7 +3,7 @@ import ServicePageTemplate from "@/components/ServicePageTemplate";
 import { dataEngineeringPage, siteConfig } from "@/lib/site-content";
 
 export const metadata: Metadata = {
-  title: dataEngineeringPage.metaTitle,
+  title: { absolute: dataEngineeringPage.metaTitle },
   description: dataEngineeringPage.metaDescription,
   alternates: { canonical: `${siteConfig.url}/inhuren/data-engineer` },
   openGraph: {

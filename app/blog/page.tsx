@@ -135,6 +135,14 @@ export default function BlogIndexPage() {
                 </Link>
               </li>
             ))}
+            {/* Empty cells so a short last row doesn't show the grey grid background. */}
+            {Array.from({ length: Math.max(rest.length % 2, (3 - (rest.length % 3)) % 3) }, (_, j) => (
+              <li
+                key={`filler-${j}`}
+                aria-hidden="true"
+                className={`hidden bg-surface ${j < rest.length % 2 ? "md:block" : "md:hidden"} ${j < (3 - (rest.length % 3)) % 3 ? "lg:block" : "lg:hidden"}`}
+              />
+            ))}
           </ul>
         </SectionShell>
 

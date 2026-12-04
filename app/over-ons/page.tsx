@@ -21,7 +21,7 @@ import { BreadcrumbSchema } from "@/components/SchemaMarkup";
 import { aboutPage, aboutSection, siteConfig } from "@/lib/site-content";
 
 export const metadata: Metadata = {
-  title: aboutPage.metaTitle,
+  title: { absolute: aboutPage.metaTitle },
   description: aboutPage.metaDescription,
   alternates: { canonical: `${siteConfig.url}/over-ons` },
   openGraph: {

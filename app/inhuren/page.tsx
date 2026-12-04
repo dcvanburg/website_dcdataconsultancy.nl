@@ -10,7 +10,7 @@ import { BreadcrumbSchema } from "@/components/SchemaMarkup";
 import { siteConfig } from "@/lib/site-content";
 
 export const metadata: Metadata = {
-  title: "Freelance data engineer inhuren | DC Data Consultancy",
+  title: { absolute: "Freelance data engineer inhuren | DC Data Consultancy" },
   description:
     "Data engineering, analytics engineering, data analytics en de AI-interface (MCP, semantic layer, context engineering) door een senior consultant, voor heel Nederland.",
   alternates: { canonical: `${siteConfig.url}/inhuren` },
@@ -74,11 +74,11 @@ export default function DienstenPage() {
               >
                 <Link
                   href={`/inhuren/${s.slug}`}
-                  className="group block p-8 md:p-10 h-full"
+                  className="group flex flex-col p-8 md:p-10 h-full"
                 >
                   <p
-                    className={`font-mono text-[10px] uppercase tracking-[0.22em] mb-5 ${
-                      s.primary ? "text-brand-ink/70" : "text-brand"
+                    className={`font-mono text-[11px] uppercase tracking-[0.18em] mb-5 ${
+                      s.primary ? "text-brand-ink/85" : "text-brand"
                     }`}
                   >
                     {s.tagline}
@@ -91,7 +91,7 @@ export default function DienstenPage() {
                     {s.title}
                   </h2>
                   <p
-                    className={`leading-relaxed mb-6 ${
+                    className={`leading-relaxed mb-6 flex-1 ${
                       s.primary ? "text-brand-ink/85" : "text-ink-soft"
                     }`}
                   >

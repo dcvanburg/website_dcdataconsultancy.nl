@@ -13,6 +13,7 @@ import {
   FaqSchema,
 } from "@/components/SchemaMarkup";
 import { siteConfig } from "@/lib/site-content";
+import { fillSpan } from "@/components/platform/sections";
 
 type ServicePageData = {
   slug: string;
@@ -106,9 +107,9 @@ export default function ServicePageTemplate({ data }: { data: ServicePageData })
         </SectionShell>
 
         <SectionShell eyebrow="Wat ik concreet doe" heading="Waar ik mee help" variant="canvas">
-          <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10">
+          <ul className="grid md:grid-cols-2 lg:grid-cols-6 gap-x-10 gap-y-10">
             {data.capabilities.map((c, i) => (
-              <Reveal as="li" key={c.title} delay={(i % 3) * 60} className="border-t border-rule pt-5">
+              <Reveal as="li" key={c.title} delay={(i % 3) * 60} className={`border-t border-rule pt-5 ${fillSpan(i, data.capabilities.length)}`}>
                 <h3 className="font-display font-semibold text-ink text-lg mb-2 tracking-tight">{c.title}</h3>
                 <p className="text-ink-soft leading-relaxed text-base">{c.description}</p>
               </Reveal>
@@ -117,7 +118,7 @@ export default function ServicePageTemplate({ data }: { data: ServicePageData })
         </SectionShell>
 
         <SectionShell eyebrow="Aanpak" heading="Hoe een opdracht eruitziet" variant="white">
-          <ol className="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+          <ol className={`grid md:grid-cols-2 gap-10 ${data.process.length === 3 ? "md:grid-cols-3" : "lg:grid-cols-4"}`}>
             {data.process.map((step, i) => (
               <Reveal as="li" key={step.title} delay={i * 80}>
                 <div className="w-11 h-11 rounded-xl border border-rule bg-canvas flex items-center justify-center font-mono text-sm text-brand mb-5">

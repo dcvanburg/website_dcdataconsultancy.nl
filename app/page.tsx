@@ -31,7 +31,7 @@ export default function Home() {
         <Hero />
 
         <SectionShell
-          variant="white"
+          variant="canvas"
           eyebrow="Wat je ermee doet"
           heading="Wat je met het platform doet."
           intro="Een wisselende vraag stel je in de chat. Vooruitkijken doe je met een prognose. Een vast overzicht krijg je automatisch. Een eigen scherm bouw je op het platform. Alleen het fundament? Begin met het datawarehouse."
@@ -117,6 +117,8 @@ export default function Home() {
 
         <ProcessSection />
 
+        <ProjectsSection />
+
         <SectionShell variant="canvas" eyebrow={p.freelance.eyebrow} heading={p.freelance.heading} intro={p.freelance.text}>
           <Reveal className="flex flex-wrap items-center gap-3">
             {footerNav.freelance.map((r) => (
@@ -138,9 +140,7 @@ export default function Home() {
           </Reveal>
         </SectionShell>
 
-        <ProjectsSection />
-
-        <SectionShell variant="canvas" eyebrow={p.faq.eyebrow} heading={p.faq.heading}>
+        <SectionShell variant="white" eyebrow={p.faq.eyebrow} heading={p.faq.heading}>
           <div className="max-w-4xl">
             <FaqList items={p.faq.items} />
           </div>
