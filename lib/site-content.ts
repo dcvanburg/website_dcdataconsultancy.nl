@@ -324,8 +324,8 @@ export const productHome = {
   },
   freelance: {
     eyebrow: "Freelance inhuren",
-    heading: "Liever een data-specialist in je eigen team?",
-    text: "Naast het platform is Dennis in te huren voor freelance meewerkopdrachten. Hij draait mee in je team, op uurbasis, als data engineer, analytics engineer, data analist of AI engineer.",
+    heading: "Liever een data-specialist voor andere data-uitdagingen?",
+    text: "Naast het platform neemt Dennis freelance opdrachten aan: een afgebakende opdracht met een duidelijk resultaat, als data engineer, analytics engineer, data analist of AI engineer.",
     cta: { label: "Bekijk de mogelijkheden", href: "/inhuren" },
   },
   cta: {
