@@ -400,24 +400,27 @@ function HubCard({ title }: { title: string }) {
 
 /** Phone-sized hub diagram: same left-to-right picture, scaled down (homepage hero below lg). */
 function MiniHub({ title }: { title: string }) {
-  const g = hubGeometry(34, 6, 42); // sources h-7 + gap-1.5, AI tiles w-9 + gap-1.5
+  const g = hubGeometry(30, 6); // h-6 chips + gap-1.5, same on both sides
   const label = "font-mono text-[9px] uppercase tracking-[0.14em] text-night-soft-ink mb-2";
+  const chips = (items: readonly { name: string; logo: string }[], pad = 0) => (
+    <ul className="grid grid-cols-[minmax(0,1fr)] content-start gap-1.5 w-24 shrink-0" style={{ paddingTop: pad }}>
+      {items.map(({ name, logo }) => (
+        <li key={name} className="h-6 flex items-center gap-1 rounded-md bg-white px-1.5 shadow-md shadow-black/20">
+          {/* eslint-disable-next-line @next/next/no-img-element -- tiny static logo */}
+          <img src={logo} alt="" className="w-3.5 h-3.5 shrink-0 object-contain" />
+          <span className="font-display font-semibold text-[9.5px] leading-[1.1] tracking-tight text-ink">{name}</span>
+        </li>
+      ))}
+    </ul>
+  );
   return (
-    // Equal side columns keep the platform dead centre; connectors stretch to fill each side.
+    // Mirrored halves: platform dead centre, same chips and connector length left and right.
     <div className="lg:hidden max-w-md mx-auto grid grid-cols-[minmax(0,1fr)_4rem_minmax(0,1fr)] items-start text-brand-bright">
       <p className={label}>Jouw systemen</p>
       <span />
       <p className={`${label} text-right whitespace-nowrap`}>Je AI-tool</p>
       <div className="flex min-w-0">
-        <ul className="grid grid-cols-[minmax(0,1fr)] gap-1.5 w-[6.75rem] shrink-0">
-          {SOURCES.map(({ name, logo }) => (
-            <li key={name} className="h-7 flex items-center gap-1 rounded-md bg-white px-1.5 shadow-md shadow-black/20">
-              {/* eslint-disable-next-line @next/next/no-img-element -- tiny static logo */}
-              <img src={logo} alt="" className="w-4 h-4 shrink-0 object-contain" />
-              <span className="font-display font-semibold text-[10.5px] leading-[1.1] tracking-tight text-ink">{name}</span>
-            </li>
-          ))}
-        </ul>
+        {chips(SOURCES)}
         <div className="flex-1 min-w-3"><Connectors ys={g.srcY} h={g.h} side="left" spread={0.18} /></div>
       </div>
       <div className="relative" style={{ height: g.h }}>
@@ -432,11 +435,7 @@ function MiniHub({ title }: { title: string }) {
       </div>
       <div className="flex min-w-0">
         <div className="flex-1 min-w-3"><Connectors ys={g.aiY} h={g.h} side="right" spread={0.18} /></div>
-        <ul className="grid gap-1.5 shrink-0" style={{ paddingTop: g.aiTop }}>
-          {aiTools.map((t) => (
-            <li key={t.name}><AiLogo name={t.name} logo={t.logo} /></li>
-          ))}
-        </ul>
+        {chips(aiTools, g.aiTop)}
       </div>
     </div>
   );
