@@ -22,13 +22,13 @@ import { aiTools } from "@/lib/site-content";
 
 // Illustrations built in code. All names and figures are fictitious.
 
-const SOURCES: { icon: LucideIcon; name: string; system: string; logo: string; more: string }[] = [
+const SOURCES: { icon: LucideIcon; name: string; short?: string; system: string; logo: string; more: string }[] = [
   { icon: Boxes, name: "ERP", system: "AFAS", logo: "/logos/sources/afas.png", more: "SAP, IT's Perfect" },
   { icon: BookOpen, name: "Boekhouding", system: "Exact Online", logo: "/logos/sources/exact.svg", more: "Twinfield, Snelstart" },
   { icon: ShoppingCart, name: "Webshop", system: "Shopify", logo: "/logos/sources/shopify.svg", more: "WooCommerce, Magento" },
   { icon: Users, name: "CRM", system: "Salesforce", logo: "/logos/sources/salesforce.svg", more: "HubSpot, Dynamics" },
   { icon: Megaphone, name: "Marketing", system: "Google Ads", logo: "/logos/sources/google-ads.svg", more: "Meta, Triple Whale" },
-  { icon: FileSpreadsheet, name: "Excel en bestanden", system: "SharePoint", logo: "/logos/sources/sharepoint.svg", more: "OneDrive, Dropbox" },
+  { icon: FileSpreadsheet, name: "Excel en bestanden", short: "Excel", system: "SharePoint", logo: "/logos/sources/sharepoint.svg", more: "OneDrive, Dropbox" },
 ];
 
 export function AiLogo({ name, logo, size = "md" }: { name: string; logo: string; size?: "sm" | "md" }) {
@@ -321,9 +321,9 @@ function Connectors({ ys, side, spread, h }: { ys: number[]; side: "left" | "rig
   );
 }
 
-function LogoTile({ src, small = false }: { src: string; small?: boolean }) {
+function LogoTile({ src, small = false, size }: { src: string; small?: boolean; size?: string }) {
   return (
-    <span className={`${small ? "w-7 h-7 p-1" : "w-9 h-9 p-1.5"} shrink-0 rounded-lg bg-white border border-rule flex items-center justify-center`}>
+    <span className={`${size ?? (small ? "w-7 h-7 p-1" : "w-9 h-9 p-1.5")} shrink-0 rounded-lg bg-white border border-rule flex items-center justify-center`}>
       {/* eslint-disable-next-line @next/next/no-img-element -- tiny static logo */}
       <img src={src} alt="" className="w-full h-full object-contain" />
     </span>
@@ -481,7 +481,7 @@ export function HubDiagram({
     : "lg:grid-cols-[minmax(0,15rem)_minmax(2.5rem,1fr)_9rem_minmax(2.5rem,1fr)_minmax(0,13rem)]";
   const label = "font-mono text-[11px] uppercase tracking-[0.18em] text-night-soft-ink";
   const g = detailed ? hubGeometry(72, 24) : hubGeometry(56); // detailed: h-12 cards + gap-6, tall enough for the hub card
-  const card = `${detailed ? "h-12" : "h-11"} flex items-center gap-3 rounded-xl bg-white px-2.5 shadow-lg shadow-black/20`;
+  const card = `${detailed ? "h-12" : "h-11"} flex items-center gap-2 lg:gap-3 rounded-xl bg-white px-2.5 shadow-lg shadow-black/20`;
   return (
     <div>
       {detailed ? null : <MiniHub title={platform.title} />}
@@ -495,22 +495,26 @@ export function HubDiagram({
       </div>
       <div className={`grid grid-cols-1 ${cols} items-start text-brand-bright`}>
         <p className={`${label} mb-3 lg:hidden`}>Jouw systemen</p>
-        <ul className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 ${detailed ? "gap-3 lg:gap-6" : "gap-3"}`}>
-          {SOURCES.map(({ name, system, logo, more }) => (
+        <ul className={`grid grid-cols-2 lg:grid-cols-1 ${detailed ? "gap-2 lg:gap-6" : "gap-3"}`}>
+          {SOURCES.map(({ name, short, system, logo, more }) => (
             <li key={name} className={card}>
-              <LogoTile src={logo} small={!detailed} />
+              <LogoTile src={logo} small={!detailed} size={detailed ? "w-7 h-7 p-1 lg:w-9 lg:h-9 lg:p-1.5" : undefined} />
               <span className="min-w-0">
-                <span className="block font-display font-semibold text-sm text-ink leading-tight truncate">{name}</span>
+                <span className="block font-display font-semibold text-[13px] lg:text-sm text-ink leading-tight truncate">
+                  <span className="lg:hidden">{short ?? name}</span>
+                  <span className="hidden lg:inline">{name}</span>
+                </span>
                 {detailed ? (
                   <span className="block text-[11px] text-ink-muted truncate">
-                    <span className="text-ink-soft font-medium">{system}</span>, {more}
+                    <span className="text-ink-soft font-medium">{system}</span>
+                    <span className="hidden lg:inline">, {more}</span>
                   </span>
                 ) : null}
               </span>
             </li>
           ))}
           {detailed ? (
-            <li className="sm:col-span-2 lg:col-span-1 flex items-center gap-2 px-1 pt-1 text-xs text-night-soft-ink">
+            <li className="col-span-2 lg:col-span-1 flex items-center gap-2 px-1 pt-1 text-xs text-night-soft-ink">
               <Plus className="w-3.5 h-3.5 text-brand-bright shrink-0" aria-hidden="true" />
               En elk ander systeem met een API, database of export.
             </li>
