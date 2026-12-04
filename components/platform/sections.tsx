@@ -18,10 +18,17 @@ import { platformPages, platformHref, type PlatformPage } from "@/lib/platform-p
 
 type Variant = "white" | "canvas" | "night";
 
+/** lg span for item i of n in a 6-col grid: rows of 3, a short last row stretches to fill. */
+export function fillSpan(i: number, n: number) {
+  const rest = n % 3;
+  if (i < n - rest) return "lg:col-span-2";
+  return rest === 1 ? "lg:col-span-6" : "lg:col-span-3";
+}
+
 export function platformMetadata(page: PlatformPage): Metadata {
   const url = `${siteConfig.url}${platformHref(page.slug)}`;
   return {
-    title: page.metaTitle,
+    title: { absolute: page.metaTitle },
     description: page.metaDescription,
     alternates: { canonical: url },
     openGraph: { title: page.metaTitle, description: page.metaDescription, url, type: "website" },
@@ -137,7 +144,7 @@ export function ProblemsSection({
   return (
     <SectionShell variant={variant} eyebrow="Probleem" heading={page.problems.heading}>
       {style === "list" ? (
-        <ul className="grid md:grid-cols-2 gap-x-12 gap-y-5 max-w-4xl">
+        <ul className={`grid md:grid-cols-2 gap-x-12 gap-y-5 ${page.problems.items.length % 3 === 0 ? "lg:grid-cols-3" : "max-w-4xl"}`}>
           {page.problems.items.map((item) => (
             <Reveal as="li" key={item} className="flex items-start gap-4 border-t border-rule pt-5">
               <X className="w-5 h-5 text-ink-muted shrink-0 mt-0.5" aria-hidden="true" />
@@ -146,7 +153,7 @@ export function ProblemsSection({
           ))}
         </ul>
       ) : (
-        <ul className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <ul className={`grid md:grid-cols-2 gap-4 ${page.problems.items.length % 3 === 0 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
           {page.problems.items.map((item, i) => (
             <Reveal as="li" key={item} delay={i * 60} className="rounded-xl border border-rule bg-surface p-6">
               <p className="font-display text-3xl text-brand leading-none mb-3" aria-hidden="true">“</p>
@@ -172,9 +179,9 @@ export function FeaturesSection({
   const dark = variant === "night";
   return (
     <SectionShell variant={variant} eyebrow="Oplossing" heading={page.features.heading} intro={page.features.intro}>
-      <ul className={style === "grid" ? "grid md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10" : "grid md:grid-cols-2 gap-x-14 gap-y-10 max-w-5xl"}>
+      <ul className={style === "grid" ? `grid md:grid-cols-2 gap-x-10 gap-y-10 ${page.features.items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-6"}` : "grid md:grid-cols-2 gap-x-14 gap-y-10 max-w-5xl"}>
         {page.features.items.map((f, i) => (
-          <Reveal as="li" key={f.title} delay={(i % 3) * 60} className={`border-t pt-5 ${dark ? "border-white/10" : "border-rule"} ${style === "numbered" ? "flex gap-5" : ""}`}>
+          <Reveal as="li" key={f.title} delay={(i % 3) * 60} className={`border-t pt-5 ${dark ? "border-white/10" : "border-rule"} ${style === "numbered" ? "flex gap-5" : page.features.items.length === 4 ? "" : fillSpan(i, page.features.items.length)}`}>
             {style === "numbered" && (
               <span className={`font-mono text-sm shrink-0 ${dark ? "text-brand-bright" : "text-brand"}`}>{String(i + 1).padStart(2, "0")}</span>
             )}
@@ -199,7 +206,7 @@ export function StepsSection({ page, variant = "white", aside }: { page: Platfor
             {String(i + 1).padStart(2, "0")}
           </div>
           <div>
-            <h3 className="font-display font-bold text-xl text-ink mb-2 tracking-tight">{step.title}</h3>
+            <h3 className="font-display font-bold text-xl text-ink mb-2 tracking-tight text-balance">{step.title}</h3>
             <p className="text-ink-soft leading-relaxed">{step.text}</p>
           </div>
         </Reveal>
@@ -240,9 +247,15 @@ export function MoreOnPlatform({ page, variant = "canvas" }: { page: PlatformPag
 
 export function PlatformCards({ pages }: { pages: readonly PlatformPage[] }) {
   return (
-    <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+    // 6-col grid so a short last row stretches instead of leaving an empty slot.
+    <ul className="grid md:grid-cols-2 lg:grid-cols-6 gap-4">
       {pages.map((p, i) => (
-        <Reveal as="li" key={p.slug} delay={(i % 3) * 60} className="h-full">
+        <Reveal
+          as="li"
+          key={p.slug}
+          delay={(i % 3) * 60}
+          className={`h-full ${fillSpan(i, pages.length)} ${pages.length % 2 && i === pages.length - 1 ? "md:col-span-2" : ""}`}
+        >
           <Link href={platformHref(p.slug)} className="group flex flex-col h-full p-8 rounded-xl border border-rule bg-surface hover:border-brand/40 transition-colors">
             <h3 className="font-display font-bold text-xl text-ink mb-3 tracking-tight group-hover:text-brand transition-colors">
               {p.navLabel}

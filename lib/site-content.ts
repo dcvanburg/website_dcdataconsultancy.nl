@@ -70,7 +70,7 @@ export const hero = {
   subheading:
     "Wij koppelen je ERP, boekhouding, webshop en CRM aan één dataplatform, in jouw cloud of de onze. Je AI-tool praat met dat platform. Zo stel je je vragen gewoon in ChatGPT, Copilot of Claude. Eerste werkende producten binnen 2 weken.",
   primaryCta: { label: "Plan een intake", href: "/#contact" },
-  secondaryCta: { label: "Bekijk voorbeeldvragen", href: "/voorbeelden" },
+  secondaryCta: { label: "Meer over het dataplatform", href: "/platform" },
   // Clickable chat demo in the hero. Labelled as example; figures are not client data.
   chat: {
     label: "Voorbeeld",
@@ -267,18 +267,6 @@ export const productHome = {
     ],
     cta: { label: "Bekijk alle voorbeelden", href: "/voorbeelden" },
   },
-  comparison: {
-    eyebrow: "Vergelijking",
-    heading: "Waarom niet een losse koppeling of een dashboard?",
-    columns: ["Losse AI-koppeling", "BI-dashboard", "DC Data"],
-    rows: [
-      { label: "Bronnen", values: ["Eén systeem", "Meerdere", "Alle, gecombineerd"] },
-      { label: "Waar staat de data", values: ["Bij de leverancier", "Bij de leverancier", "Jij kiest: jouw cloud of de onze"] },
-      { label: "Nieuwe vraag", values: ["Kan, binnen één systeem", "Nieuw rapport bouwen", "Gewoon stellen"] },
-      { label: "Wie ziet wat", values: ["Per koppeling", "Per rapport", "Per rol, door jou bepaald"] },
-      { label: "AI-model", values: ["Vast lijstje", "Niet van toepassing", "Elk model met MCP"] },
-    ],
-  },
   case: {
     eyebrow: "Case",
     heading: "Groeiend kledingmerk: vijf systemen, één plek om vragen te stellen.",
@@ -335,8 +323,9 @@ export const productHome = {
     ],
   },
   freelance: {
-    heading: "Liever een data-specialist op uurbasis?",
-    text: "Naast het product zijn we in te huren als data engineer, analytics engineer, data analist of AI engineer.",
+    eyebrow: "Freelance inhuren",
+    heading: "Liever een data-specialist voor andere data-uitdagingen?",
+    text: "Naast het platform neemt Dennis freelance opdrachten aan: een afgebakende opdracht met een duidelijk resultaat, als data engineer, analytics engineer, data analist of AI engineer.",
     cta: { label: "Bekijk de mogelijkheden", href: "/inhuren" },
   },
   cta: {

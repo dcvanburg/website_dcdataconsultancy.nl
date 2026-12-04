@@ -37,32 +37,25 @@ export default function Hero() {
               {hero.subheading}
             </Reveal>
 
-            <Reveal delay={220} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <Reveal delay={220} className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
               <Link
                 href={hero.primaryCta.href}
-                className="group inline-flex items-center justify-center gap-2 px-7 py-4 bg-brand text-brand-ink font-display font-semibold text-base rounded-lg shadow-lg shadow-brand/30 hover:shadow-xl hover:shadow-brand/40 hover:-translate-y-0.5 transition-all"
+                className="group inline-flex items-center justify-center gap-2 whitespace-nowrap px-6 py-4 bg-brand text-brand-ink font-display font-semibold text-base rounded-lg shadow-lg shadow-brand/30 hover:shadow-xl hover:shadow-brand/40 hover:-translate-y-0.5 transition-all"
               >
                 {hero.primaryCta.label}
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link
                 href={hero.secondaryCta.href}
-                className="group inline-flex items-center justify-center gap-2 px-6 py-4 font-display font-semibold text-base text-night-ink border border-white/15 rounded-lg hover:bg-white/5 transition-colors"
+                className="group inline-flex items-center justify-center gap-2 whitespace-nowrap px-5 py-4 font-display font-semibold text-base text-night-ink border border-white/15 rounded-lg hover:bg-white/5 transition-colors"
               >
                 {hero.secondaryCta.label}
                 <ArrowRight className="w-4 h-4 text-brand-bright group-hover:translate-x-1 transition-transform" />
               </Link>
             </Reveal>
-
-            <Reveal delay={260} className="mt-8">
-              <Link href="/platform" className="group inline-flex items-center gap-2 font-display font-semibold text-night-ink hover:text-brand-bright transition-colors">
-                Meer over het dataplatform
-                <ArrowRight className="w-4 h-4 text-brand-bright group-hover:translate-x-1 transition-transform" />
-              </Link>
-            </Reveal>
           </div>
 
-          <Reveal delay={260} className="xl:col-span-7 rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-7">
+          <Reveal delay={260} className="xl:col-span-7 rounded-2xl border border-white/10 bg-white/[0.03] p-3 sm:p-7">
             <HubDiagram platform={productHome.howItWorks.platform} />
           </Reveal>
         </div>

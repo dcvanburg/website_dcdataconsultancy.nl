@@ -2,7 +2,6 @@ import type React from "react";
 import Link from "next/link";
 import {
   ArrowDown,
-  ArrowRight,
   BarChart3,
   Bell,
   BookOpen,
@@ -13,6 +12,7 @@ import {
   LineChart,
   Mail,
   Megaphone,
+  MessageSquare,
   Plus,
   ShoppingCart,
   Users,
@@ -22,13 +22,13 @@ import { aiTools } from "@/lib/site-content";
 
 // Illustrations built in code. All names and figures are fictitious.
 
-const SOURCES: { icon: LucideIcon; name: string; system: string; logo: string; more: string }[] = [
+const SOURCES: { icon: LucideIcon; name: string; short?: string; system: string; logo: string; more: string }[] = [
   { icon: Boxes, name: "ERP", system: "AFAS", logo: "/logos/sources/afas.png", more: "SAP, IT's Perfect" },
   { icon: BookOpen, name: "Boekhouding", system: "Exact Online", logo: "/logos/sources/exact.svg", more: "Twinfield, Snelstart" },
   { icon: ShoppingCart, name: "Webshop", system: "Shopify", logo: "/logos/sources/shopify.svg", more: "WooCommerce, Magento" },
   { icon: Users, name: "CRM", system: "Salesforce", logo: "/logos/sources/salesforce.svg", more: "HubSpot, Dynamics" },
   { icon: Megaphone, name: "Marketing", system: "Google Ads", logo: "/logos/sources/google-ads.svg", more: "Meta, Triple Whale" },
-  { icon: FileSpreadsheet, name: "Excel en bestanden", system: "SharePoint", logo: "/logos/sources/sharepoint.svg", more: "OneDrive, Dropbox" },
+  { icon: FileSpreadsheet, name: "Excel en bestanden", short: "Excel", system: "SharePoint", logo: "/logos/sources/sharepoint.svg", more: "OneDrive, Dropbox" },
 ];
 
 export function AiLogo({ name, logo, size = "md" }: { name: string; logo: string; size?: "sm" | "md" }) {
@@ -284,17 +284,16 @@ export function ConnectMock() {
   );
 }
 
-// Hub diagram geometry (lg+): card height + gap-3 (12px) = row pitch. Full: h-14 cards (68px), compact: h-11 (56px).
-function hubGeometry(row: number) {
-  const h = SOURCES.length * row - 12;
-  const aiTop = (h - (aiTools.length * row - 12)) / 2;
-  const mid = (row - 12) / 2;
+// Hub diagram geometry: row pitch = card height + gap. Full: h-14 cards (68px), compact: h-11 (56px), mini (mobile): own sizes.
+function hubGeometry(row: number, gap = 12, aiRow = row) {
+  const h = SOURCES.length * row - gap;
+  const aiTop = (h - (aiTools.length * aiRow - gap)) / 2;
   return {
     h,
     y: h / 2,
     aiTop,
-    srcY: SOURCES.map((_, i) => mid + i * row),
-    aiY: aiTools.map((_, i) => aiTop + mid + i * row),
+    srcY: SOURCES.map((_, i) => (row - gap) / 2 + i * row),
+    aiY: aiTools.map((_, i) => aiTop + (aiRow - gap) / 2 + i * aiRow),
   };
 }
 
@@ -322,9 +321,9 @@ function Connectors({ ys, side, spread, h }: { ys: number[]; side: "left" | "rig
   );
 }
 
-function LogoTile({ src, small = false }: { src: string; small?: boolean }) {
+function LogoTile({ src, small = false, size }: { src: string; small?: boolean; size?: string }) {
   return (
-    <span className={`${small ? "w-7 h-7 p-1" : "w-9 h-9 p-1.5"} shrink-0 rounded-lg bg-white border border-rule flex items-center justify-center`}>
+    <span className={`${size ?? (small ? "w-7 h-7 p-1" : "w-9 h-9 p-1.5")} shrink-0 rounded-lg bg-white border border-rule flex items-center justify-center`}>
       {/* eslint-disable-next-line @next/next/no-img-element -- tiny static logo */}
       <img src={src} alt="" className="w-full h-full object-contain" />
     </span>
@@ -365,8 +364,20 @@ function HubCore({ title, subtitle, y }: { title: string; subtitle: string; y: n
   );
 }
 
-/** Platform card with its layers; replaces the round hub on /platform. */
+/** Platform card with its layers, guarantees and the apps on top; replaces the round hub on /platform. */
 function HubCard({ title }: { title: string }) {
+  const layers = [
+    ["Vaste definities", "omzet, marge"],
+    ["Opgeschoond en gekoppeld", "klanten, orders"],
+    ["Ruwe data uit je bronnen", "met historie"],
+  ];
+  const checks = ["Rechten per rol", "Elke nacht ververst", "Jouw cloud of de onze", "Historie bewaard", "Cijfers getest", "Inloggen met Microsoft"];
+  const apps = [
+    { icon: MessageSquare, label: "Chat", href: "/platform/chat-met-je-data" },
+    { icon: LineChart, label: "Prognoses", href: "/platform/prognoses" },
+    { icon: Mail, label: "Rapportages", href: "/platform/rapportages" },
+    { icon: LayoutDashboard, label: "Eigen apps", href: "/platform/bouwen-op-je-data" },
+  ];
   return (
     <div className="w-full lg:absolute lg:inset-x-0 lg:top-1/2 lg:-translate-y-1/2 rounded-2xl border border-brand-bright/50 bg-night-elevated p-5 shadow-[0_0_80px_-10px] shadow-brand/60">
       <div className="flex items-center gap-3 mb-4">
@@ -377,24 +388,82 @@ function HubCard({ title }: { title: string }) {
         </span>
       </div>
       <div className="space-y-1.5 mb-4" aria-hidden="true">
-        {["Vaste definities", "Opgeschoond en gekoppeld", "Ruwe data uit je bronnen"].map((layer, i) => (
+        {layers.map(([layer, example], i) => (
           <div
             key={layer}
-            className="rounded-lg border border-brand-bright/30 px-3 py-2 text-xs font-mono text-night-soft-ink"
+            className="flex items-center justify-between gap-3 rounded-lg border border-brand-bright/30 px-3 py-2 text-xs font-mono text-night-soft-ink"
             style={{ background: `rgba(76,130,255,${0.22 - i * 0.07})` }}
           >
-            {layer}
+            <span>{layer}</span>
+            <span className="hidden sm:inline text-[10px] text-night-soft-ink/70 truncate">{example}</span>
           </div>
         ))}
       </div>
-      <ul className="grid grid-cols-2 lg:grid-cols-1 gap-x-3 gap-y-1.5 text-xs text-night-soft-ink">
-        {["Rechten per rol", "Elke nacht ververst", "Jouw cloud of de onze", "Alle bronnen gekoppeld"].map((i) => (
+      <ul className="grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs text-night-soft-ink mb-4">
+        {checks.map((i) => (
           <li key={i} className="flex items-start gap-1.5">
             <Check className="w-3.5 h-3.5 text-brand-bright shrink-0 mt-px" aria-hidden="true" />
             {i}
           </li>
         ))}
       </ul>
+      <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-night-soft-ink mb-2">Erop gebouwd</p>
+      <ul className="grid grid-cols-4 gap-1.5">
+        {apps.map(({ icon: Icon, label, href }) => (
+          <li key={label}>
+            <Link
+              href={href}
+              className="flex flex-col items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-1 py-2 text-[11px] text-night-soft-ink hover:border-brand-bright/60 hover:text-night-ink transition-colors"
+            >
+              <Icon className="w-4 h-4 text-brand-bright" aria-hidden="true" />
+              {label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** Phone-sized hub diagram: same left-to-right picture, scaled down (homepage hero below lg). */
+function MiniHub({ title }: { title: string }) {
+  const g = hubGeometry(30, 6); // h-6 chips + gap-1.5, same on both sides
+  const label = "font-mono text-[9px] uppercase tracking-[0.14em] text-night-soft-ink mb-2";
+  const chips = (items: readonly { name: string; logo: string }[], pad = 0) => (
+    <ul className="grid grid-cols-[minmax(0,1fr)] content-start gap-1.5 w-24 shrink-0" style={{ paddingTop: pad }}>
+      {items.map(({ name, logo }) => (
+        <li key={name} className="h-6 flex items-center gap-1 rounded-md bg-white px-1.5 shadow-md shadow-black/20">
+          {/* eslint-disable-next-line @next/next/no-img-element -- tiny static logo */}
+          <img src={logo} alt="" className="w-3.5 h-3.5 shrink-0 object-contain" />
+          <span className="font-display font-semibold text-[9.5px] leading-[1.1] tracking-tight text-ink">{name}</span>
+        </li>
+      ))}
+    </ul>
+  );
+  return (
+    // Mirrored halves: platform dead centre, same chips and connector length left and right.
+    <div className="lg:hidden max-w-md mx-auto grid grid-cols-[minmax(0,1fr)_4rem_minmax(0,1fr)] items-start text-brand-bright">
+      <p className={label}>Jouw systemen</p>
+      <span />
+      <p className={`${label} text-right whitespace-nowrap`}>Je AI-tool</p>
+      <div className="flex min-w-0">
+        {chips(SOURCES)}
+        <div className="flex-1 min-w-3"><Connectors ys={g.srcY} h={g.h} side="left" spread={0.18} /></div>
+      </div>
+      <div className="relative" style={{ height: g.h }}>
+        <div className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2" style={{ top: g.y }}>
+          <div className="w-16 h-16 rounded-full bg-brand/20 ring-1 ring-brand-bright/40 flex items-center justify-center shadow-[0_0_50px_-8px] shadow-brand/60">
+            <PlatformMark className="w-11 h-11" />
+          </div>
+        </div>
+        <p className="absolute -inset-x-2 text-center font-display font-bold text-[10px] leading-tight text-night-ink" style={{ top: g.y + 38 }}>
+          {title}
+        </p>
+      </div>
+      <div className="flex min-w-0">
+        <div className="flex-1 min-w-3"><Connectors ys={g.aiY} h={g.h} side="right" spread={0.18} /></div>
+        {chips(aiTools, g.aiTop)}
+      </div>
     </div>
   );
 }
@@ -408,13 +477,15 @@ export function HubDiagram({
   detailed?: boolean;
 }) {
   const cols = detailed
-    ? "lg:grid-cols-[minmax(0,17.5rem)_minmax(3rem,1fr)_19rem_minmax(3rem,1fr)_minmax(0,13rem)]"
+    ? "lg:grid-cols-[minmax(0,16rem)_minmax(2.5rem,1fr)_24rem_minmax(2.5rem,1fr)_minmax(0,11rem)]"
     : "lg:grid-cols-[minmax(0,15rem)_minmax(2.5rem,1fr)_9rem_minmax(2.5rem,1fr)_minmax(0,13rem)]";
   const label = "font-mono text-[11px] uppercase tracking-[0.18em] text-night-soft-ink";
-  const g = hubGeometry(detailed ? 68 : 56);
-  const card = `${detailed ? "h-14" : "h-11"} flex items-center gap-3 rounded-xl bg-white px-2.5 shadow-lg shadow-black/20`;
+  const g = detailed ? hubGeometry(72, 24) : hubGeometry(56); // detailed: h-12 cards + gap-6, tall enough for the hub card
+  const card = `${detailed ? "h-12" : "h-11"} flex items-center gap-2 lg:gap-3 rounded-xl bg-white px-2.5 shadow-lg shadow-black/20`;
   return (
     <div>
+      {detailed ? null : <MiniHub title={platform.title} />}
+      <div className={detailed ? "" : "hidden lg:block"}>
       <div className={`hidden lg:grid ${cols} mb-4`}>
         <p className={label}>Jouw systemen</p>
         <span />
@@ -424,22 +495,26 @@ export function HubDiagram({
       </div>
       <div className={`grid grid-cols-1 ${cols} items-start text-brand-bright`}>
         <p className={`${label} mb-3 lg:hidden`}>Jouw systemen</p>
-        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
-          {SOURCES.map(({ name, system, logo, more }) => (
+        <ul className={`grid grid-cols-2 lg:grid-cols-1 ${detailed ? "gap-2 lg:gap-6" : "gap-3"}`}>
+          {SOURCES.map(({ name, short, system, logo, more }) => (
             <li key={name} className={card}>
-              <LogoTile src={logo} small={!detailed} />
+              <LogoTile src={logo} small={!detailed} size={detailed ? "w-7 h-7 p-1 lg:w-9 lg:h-9 lg:p-1.5" : undefined} />
               <span className="min-w-0">
-                <span className="block font-display font-semibold text-sm text-ink leading-tight truncate">{name}</span>
+                <span className="block font-display font-semibold text-[13px] lg:text-sm text-ink leading-tight truncate">
+                  <span className="lg:hidden">{short ?? name}</span>
+                  <span className="hidden lg:inline">{name}</span>
+                </span>
                 {detailed ? (
-                  <span className="block text-xs text-ink-muted truncate">
-                    <span className="text-ink-soft font-medium">{system}</span>, {more}
+                  <span className="block text-[11px] text-ink-muted truncate">
+                    <span className="text-ink-soft font-medium">{system}</span>
+                    <span className="hidden lg:inline">, {more}</span>
                   </span>
                 ) : null}
               </span>
             </li>
           ))}
           {detailed ? (
-            <li className="sm:col-span-2 lg:col-span-1 flex items-center gap-2 px-1 pt-1 text-xs text-night-soft-ink">
+            <li className="col-span-2 lg:col-span-1 flex items-center gap-2 px-1 pt-1 text-xs text-night-soft-ink">
               <Plus className="w-3.5 h-3.5 text-brand-bright shrink-0" aria-hidden="true" />
               En elk ander systeem met een API, database of export.
             </li>
@@ -454,35 +529,16 @@ export function HubDiagram({
         </div>
         <div className="hidden lg:block"><Connectors ys={g.aiY} h={g.h} side="right" spread={detailed ? 0.35 : 0.18} /></div>
         <p className={`${label} mb-3 lg:hidden`}>Je AI-tool</p>
-        <ul className="grid grid-cols-2 lg:grid-cols-1 gap-3 lg:pt-[var(--ai-top)]" style={{ "--ai-top": `${g.aiTop}px` } as React.CSSProperties}>
+        <ul className={`grid grid-cols-2 lg:grid-cols-1 lg:pt-[var(--ai-top)] ${detailed ? "gap-3 lg:gap-6" : "gap-3"}`} style={{ "--ai-top": `${g.aiTop}px` } as React.CSSProperties}>
           {aiTools.map((t) => (
             <li key={t.name} className={card}>
-              <AiLogo name={t.name} logo={t.logo} size={detailed ? "md" : "sm"} />
+              <AiLogo name={t.name} logo={t.logo} size="sm" />
               <span className="font-display font-semibold text-sm text-ink leading-tight">{t.name}</span>
             </li>
           ))}
         </ul>
       </div>
-      {detailed ? (
-        <div className="mt-10 flex flex-wrap items-center gap-2">
-          <span className={`${label} mr-2`}>En verder op het platform</span>
-          {[
-            { icon: LineChart, label: "Prognoses", href: "/platform/prognoses" },
-            { icon: Mail, label: "Rapportages", href: "/platform/rapportages" },
-            { icon: LayoutDashboard, label: "Eigen apps", href: "/platform/bouwen-op-je-data" },
-          ].map(({ icon: Icon, label: l, href }) => (
-            <Link
-              key={l}
-              href={href}
-              className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-night-soft-ink hover:border-brand-bright/60 hover:text-night-ink transition-colors"
-            >
-              <Icon className="w-4 h-4 text-brand-bright" aria-hidden="true" />
-              {l}
-              <ArrowRight className="w-3.5 h-3.5 text-brand-bright group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
-            </Link>
-          ))}
-        </div>
-      ) : null}
+      </div>
     </div>
   );
 }

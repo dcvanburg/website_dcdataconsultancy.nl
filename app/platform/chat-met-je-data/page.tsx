@@ -16,9 +16,9 @@ export default function ChatPage() {
       <SectionShell variant="white" eyebrow="AI-tools" heading="Werkt in de AI-tool die je al gebruikt.">
         <AiLogoRow />
       </SectionShell>
-      <FeaturesSection page={page} variant="canvas" style="numbered" />
-      <StepsSection page={page} variant="white" aside={<ConnectMock />} />
       <ProblemsSection page={page} variant="canvas" />
+      <FeaturesSection page={page} variant="white" style="numbered" />
+      <StepsSection page={page} variant="canvas" aside={<ConnectMock />} />
       <FaqSection page={page} variant="white" />
       <MoreOnPlatform page={page} variant="canvas" />
     </PlatformShell>

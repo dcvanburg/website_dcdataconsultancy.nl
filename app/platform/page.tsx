@@ -14,7 +14,12 @@ export const metadata = platformMetadata(page);
 export default function PlatformPage() {
   return (
     <PlatformShell page={page}>
-      <PlatformHero page={page} layout="stacked" visual={<HubDiagram platform={productHome.howItWorks.platform} detailed />} />
+      <PlatformHero page={page} layout="stacked" visual={
+          // Framed like the homepage diagram, from desktop up; on phones the space goes to the cards.
+          <div className="lg:rounded-2xl lg:border lg:border-white/10 lg:bg-white/[0.03] lg:p-8">
+            <HubDiagram platform={productHome.howItWorks.platform} detailed />
+          </div>
+        } />
       <ProblemsSection page={page} style="cards" variant="canvas" />
       <FeaturesSection page={page} variant="white" />
       <SectionShell variant="canvas" eyebrow={hosting.eyebrow} heading={hosting.heading} intro={hosting.intro}>
