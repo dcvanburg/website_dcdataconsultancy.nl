@@ -284,17 +284,16 @@ export function ConnectMock() {
   );
 }
 
-// Hub diagram geometry (lg+): card height + gap-3 (12px) = row pitch. Full: h-14 cards (68px), compact: h-11 (56px).
-function hubGeometry(row: number) {
-  const h = SOURCES.length * row - 12;
-  const aiTop = (h - (aiTools.length * row - 12)) / 2;
-  const mid = (row - 12) / 2;
+// Hub diagram geometry: row pitch = card height + gap. Full: h-14 cards (68px), compact: h-11 (56px), mini (mobile): own sizes.
+function hubGeometry(row: number, gap = 12, aiRow = row) {
+  const h = SOURCES.length * row - gap;
+  const aiTop = (h - (aiTools.length * aiRow - gap)) / 2;
   return {
     h,
     y: h / 2,
     aiTop,
-    srcY: SOURCES.map((_, i) => mid + i * row),
-    aiY: aiTools.map((_, i) => aiTop + mid + i * row),
+    srcY: SOURCES.map((_, i) => (row - gap) / 2 + i * row),
+    aiY: aiTools.map((_, i) => aiTop + (aiRow - gap) / 2 + i * aiRow),
   };
 }
 
@@ -399,6 +398,44 @@ function HubCard({ title }: { title: string }) {
   );
 }
 
+/** Phone-sized hub diagram: same left-to-right picture, scaled down (homepage hero below lg). */
+function MiniHub({ title }: { title: string }) {
+  const g = hubGeometry(34, 6, 42); // sources h-7 + gap-1.5, AI tiles w-9 + gap-1.5
+  const label = "font-mono text-[9px] uppercase tracking-[0.14em] text-night-soft-ink mb-2";
+  return (
+    <div className="lg:hidden max-w-md mx-auto grid grid-cols-[minmax(0,9rem)_minmax(1rem,1fr)_4.5rem_minmax(1rem,1fr)_2.25rem] items-start text-brand-bright">
+      <p className={`${label} col-span-3`}>Jouw systemen</p>
+      <p className={`${label} col-span-2 text-right whitespace-nowrap`}>Je AI-tool</p>
+      <ul className="grid gap-1.5">
+        {SOURCES.map(({ name, logo }) => (
+          <li key={name} className="h-7 flex items-center gap-1.5 rounded-md bg-white px-1.5 shadow-md shadow-black/20">
+            {/* eslint-disable-next-line @next/next/no-img-element -- tiny static logo */}
+            <img src={logo} alt="" className="w-4 h-4 shrink-0 object-contain" />
+            <span className="font-display font-semibold text-[11px] text-ink truncate">{name}</span>
+          </li>
+        ))}
+      </ul>
+      <Connectors ys={g.srcY} h={g.h} side="left" spread={0.18} />
+      <div className="relative" style={{ height: g.h }}>
+        <div className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2" style={{ top: g.y }}>
+          <div className="w-16 h-16 rounded-full bg-brand/20 ring-1 ring-brand-bright/40 flex items-center justify-center shadow-[0_0_50px_-8px] shadow-brand/60">
+            <PlatformMark className="w-11 h-11" />
+          </div>
+        </div>
+        <p className="absolute -inset-x-2 text-center font-display font-bold text-[10px] leading-tight text-night-ink" style={{ top: g.y + 38 }}>
+          {title}
+        </p>
+      </div>
+      <Connectors ys={g.aiY} h={g.h} side="right" spread={0.18} />
+      <ul className="grid gap-1.5" style={{ paddingTop: g.aiTop }}>
+        {aiTools.map((t) => (
+          <li key={t.name}><AiLogo name={t.name} logo={t.logo} /></li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 /** Sources → hub → AI tools, with curved connectors. For dark sections. `detailed` shows the platform layers (for /platform); otherwise a compact version (homepage hero). */
 export function HubDiagram({
   platform,
@@ -415,6 +452,8 @@ export function HubDiagram({
   const card = `${detailed ? "h-14" : "h-11"} flex items-center gap-3 rounded-xl bg-white px-2.5 shadow-lg shadow-black/20`;
   return (
     <div>
+      {detailed ? null : <MiniHub title={platform.title} />}
+      <div className={detailed ? "" : "hidden lg:block"}>
       <div className={`hidden lg:grid ${cols} mb-4`}>
         <p className={label}>Jouw systemen</p>
         <span />
@@ -483,6 +522,7 @@ export function HubDiagram({
           ))}
         </div>
       ) : null}
+      </div>
     </div>
   );
 }

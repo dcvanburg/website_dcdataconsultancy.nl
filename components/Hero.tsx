@@ -62,7 +62,7 @@ export default function Hero() {
             </Reveal>
           </div>
 
-          <Reveal delay={260} className="xl:col-span-7 rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-7">
+          <Reveal delay={260} className="xl:col-span-7 rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-7">
             <HubDiagram platform={productHome.howItWorks.platform} />
           </Reveal>
         </div>
