@@ -45,18 +45,20 @@ export default function Hero() {
                 {hero.primaryCta.label}
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
-              <Link
-                href={hero.secondaryCta.href}
-                className="group inline-flex items-center justify-center gap-2 whitespace-nowrap px-5 py-4 font-display font-semibold text-base text-night-ink border border-white/15 rounded-lg hover:bg-white/5 transition-colors"
-              >
-                {hero.secondaryCta.label}
-                <ArrowRight className="w-4 h-4 text-brand-bright group-hover:translate-x-1 transition-transform" />
-              </Link>
             </Reveal>
           </div>
 
-          <Reveal delay={260} className="xl:col-span-7 rounded-2xl border border-white/10 bg-white/[0.03] p-3 sm:p-7">
-            <HubDiagram platform={productHome.howItWorks.platform} />
+          <Reveal delay={260} className="xl:col-span-7 flex flex-col items-center gap-6">
+            <div className="w-full rounded-2xl border border-white/10 bg-white/[0.03] p-3 sm:p-7">
+              <HubDiagram platform={productHome.howItWorks.platform} />
+            </div>
+            <Link
+              href={hero.secondaryCta.href}
+              className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 whitespace-nowrap px-5 py-4 font-display font-semibold text-base text-night-ink border border-white/15 rounded-lg hover:bg-white/5 transition-colors"
+            >
+              {hero.secondaryCta.label}
+              <ArrowRight className="w-4 h-4 text-brand-bright group-hover:translate-x-1 transition-transform" />
+            </Link>
           </Reveal>
         </div>
       </div>
