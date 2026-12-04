@@ -403,19 +403,23 @@ function MiniHub({ title }: { title: string }) {
   const g = hubGeometry(34, 6, 42); // sources h-7 + gap-1.5, AI tiles w-9 + gap-1.5
   const label = "font-mono text-[9px] uppercase tracking-[0.14em] text-night-soft-ink mb-2";
   return (
-    <div className="lg:hidden max-w-md mx-auto grid grid-cols-[minmax(0,9rem)_minmax(1rem,1fr)_4.5rem_minmax(1rem,1fr)_2.25rem] items-start text-brand-bright">
-      <p className={`${label} col-span-3`}>Jouw systemen</p>
-      <p className={`${label} col-span-2 text-right whitespace-nowrap`}>Je AI-tool</p>
-      <ul className="grid gap-1.5">
-        {SOURCES.map(({ name, logo }) => (
-          <li key={name} className="h-7 flex items-center gap-1.5 rounded-md bg-white px-1.5 shadow-md shadow-black/20">
-            {/* eslint-disable-next-line @next/next/no-img-element -- tiny static logo */}
-            <img src={logo} alt="" className="w-4 h-4 shrink-0 object-contain" />
-            <span className="font-display font-semibold text-[11px] text-ink truncate">{name}</span>
-          </li>
-        ))}
-      </ul>
-      <Connectors ys={g.srcY} h={g.h} side="left" spread={0.18} />
+    // Equal side columns keep the platform dead centre; connectors stretch to fill each side.
+    <div className="lg:hidden max-w-md mx-auto grid grid-cols-[minmax(0,1fr)_4rem_minmax(0,1fr)] items-start text-brand-bright">
+      <p className={label}>Jouw systemen</p>
+      <span />
+      <p className={`${label} text-right whitespace-nowrap`}>Je AI-tool</p>
+      <div className="flex min-w-0">
+        <ul className="grid grid-cols-[minmax(0,1fr)] gap-1.5 w-[6.75rem] shrink-0">
+          {SOURCES.map(({ name, logo }) => (
+            <li key={name} className="h-7 flex items-center gap-1 rounded-md bg-white px-1.5 shadow-md shadow-black/20">
+              {/* eslint-disable-next-line @next/next/no-img-element -- tiny static logo */}
+              <img src={logo} alt="" className="w-4 h-4 shrink-0 object-contain" />
+              <span className="font-display font-semibold text-[10.5px] leading-[1.1] tracking-tight text-ink">{name}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="flex-1 min-w-3"><Connectors ys={g.srcY} h={g.h} side="left" spread={0.18} /></div>
+      </div>
       <div className="relative" style={{ height: g.h }}>
         <div className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2" style={{ top: g.y }}>
           <div className="w-16 h-16 rounded-full bg-brand/20 ring-1 ring-brand-bright/40 flex items-center justify-center shadow-[0_0_50px_-8px] shadow-brand/60">
@@ -426,12 +430,14 @@ function MiniHub({ title }: { title: string }) {
           {title}
         </p>
       </div>
-      <Connectors ys={g.aiY} h={g.h} side="right" spread={0.18} />
-      <ul className="grid gap-1.5" style={{ paddingTop: g.aiTop }}>
-        {aiTools.map((t) => (
-          <li key={t.name}><AiLogo name={t.name} logo={t.logo} /></li>
-        ))}
-      </ul>
+      <div className="flex min-w-0">
+        <div className="flex-1 min-w-3"><Connectors ys={g.aiY} h={g.h} side="right" spread={0.18} /></div>
+        <ul className="grid gap-1.5 shrink-0" style={{ paddingTop: g.aiTop }}>
+          {aiTools.map((t) => (
+            <li key={t.name}><AiLogo name={t.name} logo={t.logo} /></li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }
