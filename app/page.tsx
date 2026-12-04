@@ -16,7 +16,7 @@ import Reveal from "@/components/ui/Reveal";
 import FaqList from "@/components/ui/FaqList";
 import QuestionList from "@/components/ui/QuestionList";
 import CtaBanner from "@/components/ui/CtaBanner";
-import { productHome as p } from "@/lib/site-content";
+import { footerNav, productHome as p } from "@/lib/site-content";
 import { platformPages } from "@/lib/platform-pages";
 import { PlatformCards } from "@/components/platform/sections";
 
@@ -117,39 +117,24 @@ export default function Home() {
 
         <ProcessSection />
 
-        <SectionShell variant="white" eyebrow={p.comparison.eyebrow} heading={p.comparison.heading}>
-          <Reveal className="overflow-x-auto rounded-xl border border-rule">
-            <table className="w-full min-w-[640px] text-left">
-              <thead>
-                <tr className="bg-surface-2">
-                  <th scope="col" className="px-5 py-4"><span className="sr-only">Kenmerk</span></th>
-                  {p.comparison.columns.map((c, i) => (
-                    <th
-                      key={c}
-                      scope="col"
-                      className={`px-5 py-4 font-display font-semibold ${i === 2 ? "text-brand" : "text-ink"}`}
-                    >
-                      {c}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {p.comparison.rows.map((r) => (
-                  <tr key={r.label} className="border-t border-rule">
-                    <th scope="row" className="px-5 py-4 font-medium text-ink">{r.label}</th>
-                    {r.values.map((v, i) => (
-                      <td
-                        key={v + i}
-                        className={`px-5 py-4 ${i === 2 ? "font-semibold text-ink bg-brand-soft/40" : "text-ink-soft"}`}
-                      >
-                        {v}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+        <SectionShell variant="canvas" eyebrow={p.freelance.eyebrow} heading={p.freelance.heading} intro={p.freelance.text}>
+          <Reveal className="flex flex-wrap items-center gap-3">
+            {footerNav.freelance.map((r) => (
+              <Link
+                key={r.href}
+                href={r.href}
+                className="rounded-full border border-rule bg-surface px-4 py-2 text-sm font-medium text-ink-soft hover:border-brand hover:text-ink transition-colors"
+              >
+                {r.label}
+              </Link>
+            ))}
+            <Link
+              href={p.freelance.cta.href}
+              className="group ml-1 inline-flex items-center gap-2 font-display font-semibold text-ink hover:text-brand transition-colors"
+            >
+              {p.freelance.cta.label}
+              <ArrowRight className="w-4 h-4 text-brand group-hover:translate-x-1 transition-transform" />
+            </Link>
           </Reveal>
         </SectionShell>
 
@@ -165,21 +150,6 @@ export default function Home() {
 
         <ContactSection />
 
-        <section className="surface-white border-t border-rule py-14">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-            <div>
-              <h2 className="font-display font-bold text-xl text-ink tracking-tight mb-1">{p.freelance.heading}</h2>
-              <p className="text-ink-soft leading-relaxed">{p.freelance.text}</p>
-            </div>
-            <Link
-              href={p.freelance.cta.href}
-              className="group inline-flex shrink-0 items-center gap-2 font-display font-semibold text-ink hover:text-brand transition-colors"
-            >
-              {p.freelance.cta.label}
-              <ArrowRight className="w-4 h-4 text-brand group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
-        </section>
       </main>
       <Footer />
     </>
