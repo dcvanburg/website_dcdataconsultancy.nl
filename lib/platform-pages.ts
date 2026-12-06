@@ -26,12 +26,12 @@ export const platformPages: readonly PlatformPage[] = [
     card: "Al je bronnen op één plek, in jouw cloud of de onze. De basis onder alles hieronder.",
     metaTitle: "AI-dataplatform voor je bedrijfsdata | DC Data Consultancy",
     metaDescription:
-      "Al je bedrijfsdata op één plek, in je eigen cloud of als dienst. Met vaste definities en rechten per rol. De basis voor chat met je data, prognoses, rapportages en eigen apps.",
+      "Al je bedrijfsdata op één plek, in je eigen cloud of als dienst. Met vaste definities en rechten per rol. De basis voor chat met je data, prognoses, rapportages, dashboards en eigen apps.",
     hero: {
       eyebrow: "Het dataplatform",
       heading: "Al je bedrijfsdata op één plek. Klaar voor AI.",
       subheading:
-        "Wij koppelen je ERP, boekhouding, webshop, CRM en andere bronnen aan één platform. Met vaste definities, rechten per rol en elke nacht verse data. Daarop bouwen we wat je nodig hebt: chat, prognoses, rapportages of een eigen app. Zodat je sneller betere keuzes maakt en je bedrijf stuurt op cijfers die kloppen.",
+        "Wij koppelen je ERP, boekhouding, webshop, CRM en andere bronnen aan één platform. Met vaste definities, rechten per rol en elke nacht verse data. Daarop bouwen we wat je nodig hebt: chat, prognoses, rapportages, een dashboard of een eigen app. Zodat je sneller betere keuzes maakt en je bedrijf stuurt op cijfers die kloppen.",
     },
     problems: {
       heading: "Herkenbaar?",
@@ -64,7 +64,7 @@ export const platformPages: readonly PlatformPage[] = [
     faqs: [
       { q: "Wat als we al een datawarehouse of Power BI hebben?", a: "Dan bouwen we daarop verder. We gebruiken wat er staat en voegen toe wat ontbreekt, zoals vaste definities en de koppeling met AI-tools." },
       { q: "Waar staat mijn data?", a: "Dat kies je zelf. In je eigen cloudomgeving, waar jij eigenaar bent van data en code. Of in onze omgeving, als dienst: dan regelen wij het beheer. In beide gevallen ziet niemand meer dan jij toestaat." },
-      { q: "Moet ik alle toepassingen afnemen?", a: "Nee. Het platform is de basis. Je kiest zelf wat je erop wilt: chat, prognoses, rapportages of een eigen app. Dat kan ook later." },
+      { q: "Moet ik alle toepassingen afnemen?", a: "Nee. Het platform is de basis. Je kiest zelf wat je erop wilt: chat, prognoses, rapportages, dashboards of een eigen app. Dat kan ook later." },
       { q: "Wat kost het?", a: "Dat hangt af van je bronnen en vragen. Na de intake krijg je een voorstel: welke bronnen, welke vragen en wat het kost." },
     ],
   },
@@ -226,48 +226,48 @@ export const platformPages: readonly PlatformPage[] = [
   {
     slug: "bouwen-op-je-data",
     navLabel: "Bouwen op je data",
-    card: "Een eigen app, bord of dashboard op dezelfde cijfers. Wij bouwen het, of je team doet het zelf.",
-    metaTitle: "Apps en dashboards bouwen op je eigen data | DC Data",
+    card: "Een eigen app of dashboard op dezelfde cijfers. Wij bouwen het, of je team doet het zelf.",
+    metaTitle: "Apps en dashboards op je eigen data | DC Data",
     metaDescription:
-      "Bouw eigen apps, borden en dashboards op betrouwbare bedrijfsdata. Via een API op je dataplatform, door ons gebouwd of door je eigen team met Claude Code of Lovable.",
+      "Eigen apps en dashboards, ook in Power BI, op betrouwbare bedrijfsdata. Door ons gebouwd of door je eigen team, op één dataplatform met vaste definities.",
     hero: {
       eyebrow: "Bouwen op je data",
-      heading: "Een eigen app in een middag. Met cijfers die kloppen.",
+      heading: "Eigen apps en dashboards. Met cijfers die kloppen.",
       subheading:
-        "Met Claude Code of Lovable bouwt een collega zo een orderbord of klantoverzicht. Het lastige is de data. Via een API op je dataplatform krijgt elke app dezelfde, actuele cijfers. Wij bouwen het voor je, of je team doet het zelf.",
+        "Een Power BI-dashboard voor de directie, een orderbord voor het magazijn of een klantoverzicht voor sales. Alles draait op hetzelfde dataplatform, dus overal dezelfde, actuele cijfers. Wij bouwen het voor je, of je team doet het zelf.",
     },
     problems: {
-      heading: "Het probleem met zelfgebouwde apps.",
+      heading: "Het probleem met losse dashboards en apps.",
       items: [
-        "De data zit als export in de app gebakken en is na een week oud.",
-        "Elke app rekent marge net anders, dus andere cijfers dan de rest.",
+        "De data zit als export in het dashboard of de app en is na een week oud.",
+        "Elk dashboard rekent marge net anders, dus overal andere cijfers.",
         "Inloggegevens van het ERP staan in de code, en iedereen ziet alles.",
       ],
     },
     features: {
       heading: "Bouwen op het platform.",
       intro:
-        "Wisselende vraag? Stel hem in de chat. Een vast scherm dat elke dag terugkomt? Bouw het op de API.",
+        "Wisselende vraag? Stel hem in de chat. Een vast dashboard of scherm dat elke dag terugkomt? Bouw het op het platform.",
       items: [
-        { title: "Actuele data via de API", text: "Elke app haalt zijn cijfers uit het platform, niet uit een export." },
-        { title: "Dezelfde definities", text: "De marge in je app is dezelfde marge als in je AI-tool en je rapporten." },
-        { title: "Eigen sleutel per app", text: "Elke app krijgt een eigen sleutel met eigen rechten. ERP-wachtwoorden komen nooit in de code." },
-        { title: "Wij bouwen, of jij", text: "We bouwen de app voor je, of we zetten de API klaar en helpen je team op weg met Claude Code, Cursor of Lovable." },
+        { title: "Dashboard of een eigen app", text: "Een dashboard, bijvoorbeeld in Power BI, leest direct uit het platform. Voor een eigen app zetten we een API klaar. Allebei met actuele data, geen exports." },
+        { title: "Dezelfde definities", text: "De marge in je dashboard is dezelfde marge als in je app, je AI-tool en je rapporten." },
+        { title: "Rechten per rol", text: "In een dashboard ziet iedereen alleen de cijfers die bij zijn rol horen. Elke app krijgt een eigen sleutel. ERP-wachtwoorden komen nooit in de code." },
+        { title: "Wij bouwen, of jij", text: "We bouwen het dashboard of de app voor je. Of je team maakt het zelf, en wij helpen op weg." },
       ],
     },
     steps: {
       heading: "Zo komt het er.",
       items: [
         { title: "Bespreek je idee", text: "Wat wil je zien, voor wie en hoe vaak?" },
-        { title: "API en data klaar", text: "We zetten de data klaar die de app nodig heeft, met de juiste rechten." },
+        { title: "Data klaar", text: "We zetten de data klaar die het dashboard of de app nodig heeft, met de juiste rechten." },
         { title: "Bouwen", text: "Wij bouwen het, of je team bouwt zelf met onze hulp." },
       ],
     },
     faqs: [
-      { q: "Moet ik kunnen programmeren?", a: "Nee. Wij kunnen het bouwen. Wil je team het zelf doen, dan komt een tool als Claude Code of Lovable een heel eind, en helpen wij bij de start." },
-      { q: "Wat is het verschil met chat met je data?", a: "Chat is voor vragen die vandaag opkomen. Een app is voor een vast scherm dat elke dag terugkomt, zoals een bord in het magazijn of een klantoverzicht." },
+      { q: "Moet ik kunnen programmeren?", a: "Nee. Wij kunnen het bouwen. Wil je team het zelf doen, dan komt een dashboardtool of Claude Code een heel eind. Wij helpen bij de start." },
+      { q: "Wat is het verschil met chat met je data?", a: "Chat is voor vragen die vandaag opkomen. Een dashboard of app is voor een vast scherm dat elke dag terugkomt, zoals een bord in het magazijn of een klantoverzicht." },
       { q: "Is het veilig?", a: "Elke app krijgt een eigen sleutel met alleen de data die hij nodig heeft. Je kunt een sleutel altijd intrekken." },
-      { q: "Kan ik ook een gewoon dashboard krijgen?", a: "Ja. Werk je met Power BI of wil je een eenvoudig dashboard, dan bouwen we dat op dezelfde data." },
+      { q: "We werken al met Power BI. Kan dat?", a: "Ja. Power BI sluit direct aan op het platform. Bestaande rapporten kunnen we overzetten naar dezelfde data. Nieuwe maak je zelf of bouwen wij." },
     ],
   },
   {
@@ -367,6 +367,8 @@ export const reportGroups = {
 } as const;
 
 export const buildIdeas = [
+  "Dashboard voor de directie",
+  "Margedashboard per kanaal",
   "Orderbord voor het magazijn",
   "Klantoverzicht voor sales",
   "Doelenbord op kantoor",
