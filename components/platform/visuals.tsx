@@ -8,13 +8,17 @@ import {
   Boxes,
   Check,
   FileSpreadsheet,
+  History,
+  KeyRound,
   LayoutDashboard,
   LineChart,
   Mail,
   Megaphone,
   MessageSquare,
   Plus,
+  ShieldCheck,
   ShoppingCart,
+  Trash2,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -213,6 +217,32 @@ export function ForecastChart() {
 }
 
 /** Sources flowing into three warehouse layers and out to tools. Dark surfaces. */
+/** Key safety facts of the hosted platform, on the dark hero. */
+export function TrustVisual() {
+  const facts = [
+    { icon: ShieldCheck, label: "Data in de EU", sub: "Microsoft Azure, Zweden of West-Europa" },
+    { icon: Boxes, label: "Eigen omgeving per klant", sub: "geen gedeelde database of server" },
+    { icon: KeyRound, label: "Alleen lezen", sub: "een AI-tool kan niets wijzigen" },
+    { icon: History, label: "Back-up die niemand kan wissen", sub: "90 dagen beschermd" },
+    { icon: Trash2, label: "Alles weg binnen 90 dagen", sub: "na het einde van de dienst" },
+  ];
+  return (
+    <ul className="rounded-2xl border border-white/10 bg-night-soft/80 p-5 md:p-6 space-y-2.5">
+      {facts.map(({ icon: Icon, label, sub }) => (
+        <li key={label} className="flex items-center gap-4 rounded-xl border border-white/10 bg-night-elevated px-4 py-3.5">
+          <span className="w-10 h-10 shrink-0 rounded-lg bg-brand-bright/15 flex items-center justify-center">
+            <Icon className="w-5 h-5 text-brand-bright" aria-hidden="true" />
+          </span>
+          <span>
+            <span className="block font-display font-semibold text-night-ink text-sm sm:text-base">{label}</span>
+            <span className="block text-xs text-night-soft-ink">{sub}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function WarehouseVisual() {
   const layers = [
     { label: "Ruwe data", sub: "kopie van elke bron, met historie", alpha: 0.1 },

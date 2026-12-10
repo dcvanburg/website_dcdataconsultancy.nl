@@ -30,6 +30,7 @@ export const footerNav = {
     { label: "Automatische rapportages", href: "/platform/rapportages" },
     { label: "Bouwen op je data", href: "/platform/bouwen-op-je-data" },
     { label: "Datawarehouse", href: "/platform/datawarehouse" },
+    { label: "Veiligheid en privacy", href: "/platform/veiligheid-en-privacy" },
   ],
   freelance: [
     { label: "Data engineer", href: "/inhuren/data-engineer" },
@@ -290,7 +291,7 @@ export const productHome = {
     items: [
       {
         q: "Waar staat mijn data?",
-        a: "Dat kies je zelf. In je eigen cloudomgeving, bijvoorbeeld Microsoft Azure: wij bouwen het platform daarin en jij bent eigenaar. Of je neemt het af als dienst: dan draait het in onze omgeving en regelen wij het beheer. In beide gevallen blijft de data van jou en ziet niemand meer dan jij toestaat.",
+        a: "Dat kies je zelf. In je eigen cloudomgeving, bijvoorbeeld Microsoft Azure: wij bouwen het platform daarin en jij bent eigenaar. Of je neemt het af als dienst: dan draait het in onze omgeving in de EU, afgeschermd van andere klanten, en regelen wij het beheer. In beide gevallen blijft de data van jou en ziet niemand meer dan jij toestaat.",
       },
       {
         q: "Wie kan wat zien?",

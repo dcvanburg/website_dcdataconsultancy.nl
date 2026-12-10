@@ -7,6 +7,7 @@ export type PlatformPage = {
   slug: string; // "" = /platform itself
   navLabel: string;
   card: string;
+  hideCard?: true; // not a product: left out of the platform cards
   metaTitle: string;
   metaDescription: string;
   hero: { eyebrow: string; heading: string; subheading: string };
@@ -63,7 +64,8 @@ export const platformPages: readonly PlatformPage[] = [
     },
     faqs: [
       { q: "Wat als we al een datawarehouse of Power BI hebben?", a: "Dan bouwen we daarop verder. We gebruiken wat er staat en voegen toe wat ontbreekt, zoals vaste definities en de koppeling met AI-tools." },
-      { q: "Waar staat mijn data?", a: "Dat kies je zelf. In je eigen cloudomgeving, waar jij eigenaar bent van data en code. Of in onze omgeving, als dienst: dan regelen wij het beheer. In beide gevallen ziet niemand meer dan jij toestaat." },
+      { q: "Waar staat mijn data?", a: "Dat kies je zelf. In je eigen cloudomgeving, waar jij eigenaar bent van data en code. Of in onze omgeving, als dienst: dan regelen wij het beheer. Als dienst staat je data alleen in datacenters in de EU, in een eigen afgeschermde omgeving die je met geen enkele andere klant deelt. In beide gevallen ziet niemand meer dan jij toestaat." },
+      { q: "Wat als we willen stoppen?", a: "Dat kan altijd. Je krijgt je data en de code van je platform mee, of we bouwen het platform opnieuw op in je eigen cloud. Binnen 90 dagen na het einde van de dienst is alles bij ons verwijderd, ook de back-ups. Dat bevestigen we schriftelijk." },
       { q: "Moet ik alle toepassingen afnemen?", a: "Nee. Het platform is de basis. Je kiest zelf wat je erop wilt: chat, prognoses, rapportages, dashboards of een eigen app. Dat kan ook later." },
       { q: "Wat kost het?", a: "Dat hangt af van je bronnen en vragen. Na de intake krijg je een voorstel: welke bronnen, welke vragen en wat het kost." },
     ],
@@ -114,6 +116,7 @@ export const platformPages: readonly PlatformPage[] = [
       { q: "Welke AI-tools werken ermee?", a: "Elke tool die MCP ondersteunt, zoals ChatGPT, Microsoft Copilot, Claude en Gemini. Sommige tools vragen een zakelijk abonnement voor eigen koppelingen." },
       { q: "Hoe actueel zijn de antwoorden?", a: "Standaard wordt de data elke nacht ververst. Vaker kan ook." },
       { q: "Klopt wat de AI zegt?", a: "De AI rekent met de definities die jullie hebben vastgelegd en noemt bij elk antwoord de bron. Twijfel je, dan vraag je door naar de onderliggende cijfers." },
+      { q: "Wordt bijgehouden wie wat vraagt?", a: "Ja. Bij elke vraag leggen we vast welke medewerker hem stelde, wanneer, de vraag zelf en de query die het platform uitvoerde. De antwoorden en cijfers loggen we niet. De vraag is zoals de AI-tool hem doorgeeft, dat kan iets anders geformuleerd zijn dan wat je typte. Als dienst bewaren we dit een jaar. In je eigen cloud bepaal je zelf of het aan staat en hoe lang." },
     ],
   },
   {
@@ -314,6 +317,71 @@ export const platformPages: readonly PlatformPage[] = [
       { q: "Kan ik het datawarehouse los afnemen?", a: "Ja, bijvoorbeeld als basis onder Power BI. Je kunt er later altijd AI aan koppelen." },
       { q: "Werkt het met ons ERP?", a: "Heeft je systeem een API, een database of een export, dan kunnen we het koppelen." },
       { q: "Kan onze IT het overnemen?", a: "Ja. Alles staat in je eigen omgeving, met documentatie. Je IT kan meebeheren of het helemaal overnemen." },
+      { q: "Zijn er back-ups?", a: "Ja. De ruwe data uit je bronnen gaat elke dag naar een aparte back-up. Een kopie kan 90 dagen lang door niemand worden gewijzigd of verwijderd, ook niet door een beheerder. Alle cijfers en rapportages kunnen we uit die data opnieuw opbouwen. In je eigen cloud bepaal je zelf of de back-up aan staat en hoe lang hij blijft." },
+    ],
+  },
+  {
+    slug: "veiligheid-en-privacy",
+    navLabel: "Veiligheid en privacy",
+    hideCard: true,
+    card: "Waar je data staat, wie erbij kan, wat we loggen en wat er gebeurt als je stopt.",
+    metaTitle: "Veiligheid en privacy van het dataplatform | DC Data",
+    metaDescription:
+      "Waar je data staat, wie erbij kan, wat we loggen, hoe de back-ups werken en wat er gebeurt als je stopt. Data in de EU, een eigen omgeving per klant en een verwerkersovereenkomst.",
+    hero: {
+      eyebrow: "Veiligheid en privacy",
+      heading: "Je data blijft van jou. Ook als hij bij ons staat.",
+      subheading:
+        "Neem je het platform af als dienst, dan staat je data in onze cloudomgeving. Hier lees je waar precies, wie erbij kan, wat we vastleggen en hoe je weer vertrekt. Draait het platform in je eigen cloud, dan beslist jouw IT over deze punten.",
+    },
+    problems: {
+      heading: "Wat je wilt weten voor je data uit handen geeft.",
+      items: [
+        "Staat mijn data in Europa, of ergens anders?",
+        "Kan een andere klant, of iemand bij jullie, mijn cijfers zien?",
+        "Wat doet ChatGPT, Copilot of Claude met mijn data?",
+        "Hoe kom ik er weer vanaf, en is mijn data dan echt weg?",
+      ],
+    },
+    features: {
+      heading: "Hoe we het regelen.",
+      intro: "Dit geldt voor het platform als dienst bij ons. De logging en de back-up zijn ook in je eigen cloud beschikbaar. Daar bepaal je zelf of ze aan staan en hoe lang ze blijven.",
+      items: [
+        { title: "Data in de EU", text: "Je data staat alleen in datacenters van Microsoft Azure in de EU, in Zweden of West-Europa. Ook de back-ups en de logbestanden." },
+        { title: "Eigen omgeving per klant", text: "Elke klant krijgt eigen opslag, eigen rekenkracht, een eigen kluis voor wachtwoorden en een eigen adres voor de AI-koppeling. Klanten delen geen database en geen server." },
+        { title: "Inloggen met je eigen werkaccount", text: "Je medewerkers loggen in met het account van jullie eigen organisatie, met jullie eigen tweestapsverificatie. Gaat iemand uit dienst en zet je zijn account uit, dan kan hij ook niet meer bij het platform." },
+        { title: "Alleen lezen", text: "De AI-tool kan je data lezen, niet wijzigen of verwijderen. Hij ziet alleen de bedrijfsklare cijfers, niet de ruwe data uit je bronnen." },
+        { title: "Beheer alleen door ons", text: "Alleen DC Data Consultancy beheert de omgeving, met een persoonlijk beheeraccount en tweestapsverificatie. Die omgeving staat los van onze mail en kantoorsystemen. Beheeracties worden vastgelegd." },
+        { title: "Wachtwoorden in een kluis", text: "Voor elke bron vragen we een sleutel die alleen mag lezen. Je deelt hem via een eenmalige, versleutelde link. Hij staat in de kluis van jouw omgeving en we vervangen hem elk jaar. Nooit in een mail of in code." },
+        { title: "Vastgelegd wie wat vraagt", text: "Bij elke vraag leggen we vast wie hem stelde, wanneer, de vraag en de query. Niet de antwoorden. We bewaren dit een jaar. Op verzoek krijg je een overzicht." },
+        { title: "Dagelijkse back-up die niemand kan wissen", text: "Elke dag gaat een kopie van je ruwe data naar een aparte back-up. Die kopie kan 90 dagen door niemand worden gewijzigd of verwijderd. Zo is je data veilig bij een fout of een aanval." },
+        { title: "Alles weg binnen 90 dagen", text: "Stop je, dan krijg je eerst je data en code mee. Binnen 90 dagen na het einde van de dienst is alles verwijderd, ook de back-ups en de logbestanden. Dat bevestigen we schriftelijk." },
+      ],
+    },
+    steps: {
+      heading: "Zo regelen we het met je.",
+      items: [
+        { title: "Afspraken op papier", text: "Bij het voorstel krijg je een verwerkersovereenkomst. Daarin staat wat we met je data doen en wat niet, volgens de AVG." },
+        { title: "Toegang per persoon", text: "Jij geeft aan wie toegang krijgt. Wij zetten die mensen erbij en halen ze weg als je dat vraagt. Intrekken werkt binnen een uur." },
+        { title: "Stoppen kan altijd", text: "Je krijgt je data en code mee, of we zetten het platform over naar je eigen cloud. Daarna verwijderen we alles binnen 90 dagen." },
+      ],
+    },
+    faqs: [
+      { q: "Waar staat mijn data?", a: "Alleen in datacenters van Microsoft Azure in de EU, in Zweden of West-Europa. Dat geldt ook voor de back-ups en de logbestanden." },
+      { q: "Kan een andere klant mijn data zien?", a: "Nee. Elke klant heeft een eigen afgeschermde omgeving met eigen opslag en een eigen AI-koppeling. Medewerkers van een andere klant zien niets van jou, ook geen namen van gebruikers." },
+      { q: "Wie bij DC Data Consultancy kan bij mijn data?", a: "Alleen de beheerder van het platform, met een persoonlijk beheeraccount en tweestapsverificatie. Beheeracties worden vastgelegd. We gebruiken je data alleen voor de dienst die je afneemt. Zo staat het ook in de verwerkersovereenkomst." },
+      { q: "Kan de AI-tool mijn data aanpassen?", a: "Nee. De koppeling is alleen lezen. Een AI-tool kan geen data wijzigen of verwijderen, en ziet alleen de bedrijfsklare cijfers." },
+      { q: "Gebruikt ChatGPT, Copilot of Claude mijn data om te trainen?", a: "De AI-tool valt onder jullie eigen contract met die leverancier, niet onder het onze. Hij krijgt alleen de antwoorden op de vragen die een medewerker stelt. Zakelijke abonnementen gebruiken die doorgaans niet om te trainen. Controleer dat bij je leverancier, het hangt af van je abonnement." },
+      { q: "Wat wordt er gelogd, en hoe lang?", a: "Per vraag: welke medewerker, wanneer, de vraag zoals de AI-tool hem doorgeeft en de query die het platform uitvoerde. De antwoorden en cijfers niet. Ook aanmeldingen en beheeracties worden gelogd. We bewaren het een jaar, daarna wordt het automatisch verwijderd. Een vraag kan persoonsgegevens bevatten, zoals de naam van een klant. Vertel je medewerkers daarom dat vragen worden vastgelegd." },
+      { q: "Wat gebeurt er als iemand uit dienst gaat?", a: "Zet je zijn werkaccount uit, dan kan hij niet meer bij het platform. Vraag ons ook om hem uit de toegang te halen. Dat werkt binnen een uur." },
+      { q: "Hoe bewaren jullie de wachtwoorden van mijn systemen?", a: "We vragen per bron een sleutel die alleen mag lezen. Je deelt hem via een eenmalige, versleutelde link. Hij staat in de kluis van jouw omgeving en we vervangen hem elk jaar. Nooit in mail of in code." },
+      { q: "Wat als er iets misgaat?", a: "Elke dag gaat een kopie van je ruwe data naar een aparte back-up die 90 dagen door niemand kan worden gewijzigd of verwijderd. Daaruit bouwen we alles opnieuw op." },
+      { q: "Wat als er een datalek is?", a: "Dan hoor je het binnen 24 uur nadat we het ontdekken. Zo heb je genoeg tijd voor je eigen melding aan de Autoriteit Persoonsgegevens, die binnen 72 uur moet." },
+      { q: "Wat als we willen stoppen of naar onze eigen cloud willen?", a: "Dat kan altijd. Je krijgt je data en de code van je platform mee, of we bouwen het platform opnieuw op in je eigen cloud. Het is dezelfde techniek." },
+      { q: "Hoe snel is mijn data weg als we stoppen?", a: "Binnen 90 dagen na het einde van de dienst is alles verwijderd: de omgeving, de data, de back-ups en de logbestanden. Na het einde maken we geen nieuwe back-ups meer. Je krijgt een schriftelijke bevestiging." },
+      { q: "Wat als er een storing is?", a: "Storingen pakken we op werkdagen binnen 1 werkdag op. Bij elk antwoord in je AI-tool staat hoe actueel de data is, zodat je ziet als iets niet is ververst." },
+      { q: "Krijgen we een verwerkersovereenkomst?", a: "Ja, altijd. Bij de dienst zijn wij verwerker en jullie verwerkingsverantwoordelijke volgens de AVG. De overeenkomst krijg je bij het voorstel. Wil je hem eerder zien, vraag hem dan op." },
+      { q: "Wie zijn jullie subverwerkers?", a: "Microsoft, voor de cloudomgeving: Azure, Microsoft Fabric en het inloggen. Met de data in de EU. Wijzigt dat, dan laten we het je vooraf weten." },
     ],
   },
 ];
@@ -347,11 +415,14 @@ export const hosting = {
       text: "Het platform draait in onze omgeving. Jij gebruikt het, wij regelen de rest.",
       points: [
         "Geen eigen cloudomgeving nodig",
+        "Eigen afgeschermde omgeving per klant",
+        "Data in de EU",
         "Beheer, updates en monitoring geregeld",
         "Later naar je eigen cloud verhuizen kan",
       ],
     },
   ],
+  link: { label: "Lees hoe we je data beveiligen", href: "/platform/veiligheid-en-privacy" },
 } as const;
 
 export const reportGroups = {

@@ -1,4 +1,5 @@
-import { Check, Building2, Cloud } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Check, Building2, Cloud } from "lucide-react";
 import SectionShell from "@/components/ui/SectionShell";
 import Reveal from "@/components/ui/Reveal";
 import {
@@ -45,6 +46,10 @@ export default function PlatformPage() {
             );
           })}
         </div>
+        <Link href={hosting.link.href} className="group mt-8 inline-flex items-center gap-1.5 font-display font-semibold text-ink hover:text-brand transition-colors">
+          {hosting.link.label}
+          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+        </Link>
       </SectionShell>
       <MoreOnPlatform page={page} variant="white" />
       <StepsSection page={page} variant="canvas" />
