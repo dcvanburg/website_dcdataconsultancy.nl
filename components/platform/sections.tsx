@@ -240,7 +240,7 @@ export function FaqSection({ page, variant = "white" }: { page: PlatformPage; va
 export function MoreOnPlatform({ page, variant = "canvas" }: { page: PlatformPage; variant?: Variant }) {
   return (
     <SectionShell variant={variant} eyebrow="Platform" heading={page.slug ? "Meer op het platform." : "Wat je met het platform doet."}>
-      <PlatformCards pages={platformPages.filter((p) => p.slug !== page.slug)} />
+      <PlatformCards pages={platformPages.filter((p) => p.slug !== page.slug && !p.hideCard)} />
     </SectionShell>
   );
 }
