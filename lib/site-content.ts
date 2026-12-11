@@ -43,6 +43,7 @@ export const footerNav = {
     { label: "Over ons", href: "/over-ons" },
     { label: "Insights", href: "/blog" },
     { label: "Contact", href: "/#contact" },
+    { label: "Privacyverklaring", href: "/privacy" },
   ],
 } as const;
 

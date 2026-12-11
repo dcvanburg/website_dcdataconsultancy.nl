@@ -15,6 +15,7 @@ const staticPages = [
   { path: "/platform/datawarehouse", priority: 0.85, changeFrequency: "monthly" as const },
   { path: "/platform/veiligheid-en-privacy", priority: 0.8, changeFrequency: "monthly" as const },
   { path: "/inhuren", priority: 0.8, changeFrequency: "monthly" as const },
+  { path: "/privacy", priority: 0.3, changeFrequency: "yearly" as const },
   { path: "/inhuren/data-engineer", priority: 0.7, changeFrequency: "monthly" as const },
   { path: "/inhuren/data-analist", priority: 0.7, changeFrequency: "monthly" as const },
   { path: "/inhuren/analytics-engineer", priority: 0.7, changeFrequency: "monthly" as const },
