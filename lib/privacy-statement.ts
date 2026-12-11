@@ -1,19 +1,9 @@
 // Privacyverklaring (art. 13 en 14 AVG). Legal text: change only together with the source
 // docs in lakeforge-hosting docs/legal, and update `updated` on every change.
+import type { LegalDoc } from "@/components/LegalPage";
 
-export type Purpose = {
-  title: string;
-  data: string;
-  why: string;
-  basis: string;
-  retention: string;
-};
-
-export type PrivacyBlock = { p: string } | { list: string[] } | { purpose: Purpose };
-
-export type PrivacySection = { heading: string; blocks: PrivacyBlock[] };
-
-export const privacyStatement = {
+export const privacyStatement: LegalDoc = {
+  path: "/privacy",
   metaTitle: "Privacyverklaring | DC Data Consultancy",
   metaDescription:
     "Welke persoonsgegevens DC Data Consultancy verwerkt, waarom, hoe lang we ze bewaren en welke rechten je hebt. Geen cookies en geen tracking op deze website.",
@@ -34,39 +24,39 @@ export const privacyStatement = {
       heading: "Waar deze verklaring niet over gaat",
       blocks: [
         {
-          p: "Bouwen of beheren we een dataplatform voor je werkgever of opdrachtgever, dan verwerken we de gegevens in dat platform in opdracht van die organisatie. Denk aan gegevens uit het ERP of de boekhouding, je werkaccount en de vragen die je via je AI-tool stelt. Die organisatie is daarvoor verantwoordelijk en heeft met ons een verwerkersovereenkomst. Met vragen over die gegevens ga je eerst naar die organisatie. Hoe we het platform beveiligen, lees je op de pagina Veiligheid en privacy.",
+          p: "Bouwen of beheren we een dataplatform voor je werkgever of opdrachtgever, dan verwerken we de gegevens in dat platform in opdracht van die organisatie. Denk aan gegevens uit het ERP of de boekhouding, je werkaccount en de vragen die je via je AI-tool stelt. Die organisatie is daarvoor verantwoordelijk en heeft met ons een verwerkersovereenkomst. Met vragen over die gegevens ga je eerst naar die organisatie. Hoe we het platform beveiligen, lees je op de pagina Veiligheid.",
         },
       ],
     },
     {
       heading: "Welke gegevens we verwerken en waarom",
       blocks: [
+        { h3: "Je bezoekt deze website" },
         {
-          purpose: {
-            title: "Je bezoekt deze website",
-            data: "Je IP-adres, het type browser en apparaat, de pagina die je opvraagt en het tijdstip. Je browser stuurt die gegevens mee met elk verzoek.",
-            why: "Om de website te tonen, storingen op te sporen en misbruik zoals aanvallen tegen te gaan.",
-            basis: "Ons gerechtvaardigd belang bij een veilige en werkende website (art. 6 lid 1 sub f AVG).",
-            retention: "In ons overzicht zijn ze na hoogstens een dag weg. Vercel bewaart ze volgens zijn eigen beleid niet langer dan nodig. We bekijken ze alleen bij een storing of aanval.",
-          },
+          list: [
+            "Welke gegevens: Je IP-adres, het type browser en apparaat, de pagina die je opvraagt en het tijdstip. Je browser stuurt die gegevens mee met elk verzoek.",
+            "Waarvoor: Om de website te tonen, storingen op te sporen en misbruik zoals aanvallen tegen te gaan.",
+            "Grondslag: Ons gerechtvaardigd belang bij een veilige en werkende website (art. 6 lid 1 sub f AVG).",
+            "Hoe lang: In ons overzicht zijn ze na hoogstens een dag weg. Vercel bewaart ze volgens zijn eigen beleid niet langer dan nodig. We bekijken ze alleen bij een storing of aanval.",
+          ],
         },
+        { h3: "Je neemt contact met ons op" },
         {
-          purpose: {
-            title: "Je neemt contact met ons op",
-            data: "Je naam, e-mailadres, eventueel je telefoonnummer, bedrijf en functie, en de inhoud van je bericht.",
-            why: "Om je vraag te beantwoorden en, als je dat wilt, een kennismaking of offerte te plannen.",
-            basis: "Ons gerechtvaardigd belang om vragen te beantwoorden, of stappen op jouw verzoek voordat we een overeenkomst sluiten (art. 6 lid 1 sub b en f AVG).",
-            retention: "Tot 2 jaar na het laatste contact. Wordt het een opdracht, dan geldt de termijn hieronder.",
-          },
+          list: [
+            "Welke gegevens: Je naam, e-mailadres, eventueel je telefoonnummer, bedrijf en functie, en de inhoud van je bericht.",
+            "Waarvoor: Om je vraag te beantwoorden en, als je dat wilt, een kennismaking of offerte te plannen.",
+            "Grondslag: Ons gerechtvaardigd belang om vragen te beantwoorden, of stappen op jouw verzoek voordat we een overeenkomst sluiten (art. 6 lid 1 sub b en f AVG).",
+            "Hoe lang: Tot 2 jaar na het laatste contact. Wordt het een opdracht, dan geldt de termijn hieronder.",
+          ],
         },
+        { h3: "Je organisatie is klant of opdrachtgever" },
         {
-          purpose: {
-            title: "Je organisatie is klant of opdrachtgever",
-            data: "Naam, functie en zakelijke contactgegevens van contactpersonen, offertes, overeenkomsten, urenregistraties, facturen en betalingen.",
-            why: "Om de opdracht uit te voeren, te factureren en onze administratie bij te houden.",
-            basis: "De uitvoering van de overeenkomst en onze wettelijke bewaarplicht (art. 6 lid 1 sub b en c AVG). Ben je contactpersoon van een klant, dan is de grondslag ons gerechtvaardigd belang om met je organisatie samen te werken (art. 6 lid 1 sub f AVG).",
-            retention: "Administratie en facturen 7 jaar, omdat de wet dat eist. Overige gegevens tot 2 jaar na het einde van de samenwerking.",
-          },
+          list: [
+            "Welke gegevens: Naam, functie en zakelijke contactgegevens van contactpersonen, offertes, overeenkomsten, urenregistraties, facturen en betalingen.",
+            "Waarvoor: Om de opdracht uit te voeren, te factureren en onze administratie bij te houden.",
+            "Grondslag: De uitvoering van de overeenkomst en onze wettelijke bewaarplicht (art. 6 lid 1 sub b en c AVG). Ben je contactpersoon van een klant, dan is de grondslag ons gerechtvaardigd belang om met je organisatie samen te werken (art. 6 lid 1 sub f AVG).",
+            "Hoe lang: Administratie en facturen 7 jaar, omdat de wet dat eist. Overige gegevens tot 2 jaar na het einde van de samenwerking.",
+          ],
         },
       ],
     },
@@ -150,5 +140,5 @@ export const privacyStatement = {
         },
       ],
     },
-  ] satisfies PrivacySection[],
+  ],
 };

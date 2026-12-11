@@ -58,6 +58,13 @@ export default function Footer() {
 
         <div className="mt-14 pt-8 border-t border-night-rule flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-night-muted-ink text-xs">
           <p className="font-mono">{footer.copyright}</p>
+          <nav className="flex flex-wrap gap-x-5 gap-y-2">
+            {footerNav.legal.map((link) => (
+              <Link key={link.href} href={link.href} className="hover:text-brand-bright transition-colors">
+                {link.label}
+              </Link>
+            ))}
+          </nav>
           <p className="font-mono">
             Sinds {siteConfig.foundedYear} · Ervaring sinds {siteConfig.experienceSince}
           </p>

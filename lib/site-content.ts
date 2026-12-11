@@ -30,7 +30,6 @@ export const footerNav = {
     { label: "Automatische rapportages", href: "/platform/rapportages" },
     { label: "Bouwen op je data", href: "/platform/bouwen-op-je-data" },
     { label: "Datawarehouse", href: "/platform/datawarehouse" },
-    { label: "Veiligheid en privacy", href: "/platform/veiligheid-en-privacy" },
   ],
   freelance: [
     { label: "Data engineer", href: "/inhuren/data-engineer" },
@@ -43,7 +42,11 @@ export const footerNav = {
     { label: "Over ons", href: "/over-ons" },
     { label: "Insights", href: "/blog" },
     { label: "Contact", href: "/#contact" },
+  ],
+  legal: [
     { label: "Privacyverklaring", href: "/privacy" },
+    { label: "Veiligheid", href: "/veiligheid" },
+    { label: "Algemene voorwaarden", href: "/algemene-voorwaarden" },
   ],
 } as const;
 

@@ -36,7 +36,7 @@ export default function Home() {
           heading="Wat je met het platform doet."
           intro="Een wisselende vraag stel je in de chat. Vooruitkijken doe je met een prognose. Een vast overzicht krijg je automatisch. Een eigen scherm bouw je op het platform. Alleen het fundament? Begin met het datawarehouse."
         >
-          <PlatformCards pages={platformPages.filter((pg) => pg.slug && !pg.hideCard)} />
+          <PlatformCards pages={platformPages.filter((pg) => pg.slug)} />
         </SectionShell>
 
         <SectionShell variant="white" eyebrow={nv.eyebrow} heading={nv.heading} intro={nv.intro}>
