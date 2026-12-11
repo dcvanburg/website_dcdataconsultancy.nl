@@ -17,7 +17,7 @@ export const termsPage: LegalDoc = {
           "h3": "A.1 Begrippen"
         },
         {
-          "p": "DC: DC Data Consultancy, [rechtsvorm], gevestigd te Breda, KvK [nummer]."
+          "p": "DC: DC Data B.V., handelend onder de naam DC Data Consultancy, gevestigd aan de Zuilenstraat 82, 4813 AC Breda, KvK 85170518."
         },
         {
           "p": "Klant: de onderneming of organisatie die met DC een Overeenkomst sluit."
@@ -244,7 +244,7 @@ export const termsPage: LegalDoc = {
         },
         {
           "list": [
-            "het bedrag dat de aansprakelijkheidsverzekering van DC in het betreffende geval uitkeert, vermeerderd met het eigen risico;",
+            "het bedrag dat de aansprakelijkheidsverzekeringen van DC in het betreffende geval uitkeren, vermeerderd met het eigen risico;",
             "keert de verzekering niet uit: het bedrag dat Klant in de 6 maanden vóór de schadeveroorzakende gebeurtenis voor de betreffende Dienst heeft betaald, exclusief btw, met een maximum van € 25.000 per gebeurtenis en € 50.000 per kalenderjaar."
           ]
         },
@@ -472,13 +472,13 @@ export const termsPage: LegalDoc = {
           ]
         },
         {
-          "p": "D.4 Gebruikers. Klant wijst de gebruikers aan en meldt wie moet worden toegevoegd of verwijderd. DC verwerkt een verwijdering op dezelfde Werkdag; de toegang vervalt binnen een uur daarna. Zet Klant het werkaccount van een gebruiker uit, dan vervalt de toegang al via het account van Klant. Klant zorgt dat gebruikers hun account niet delen en is verantwoordelijk voor hun handelen."
+          "p": "D.4 Gebruikers. Klant wijst de gebruikers aan en meldt wie moet worden toegevoegd of verwijderd. DC verwerkt een verwijdering op dezelfde Werkdag; de toegang vervalt binnen een uur daarna. Zet Klant het werkaccount van een gebruiker uit, dan meldt hij dat ook aan DC als verwijdering. Klant zorgt dat gebruikers hun account niet delen en is verantwoordelijk voor hun handelen."
         },
         {
           "p": "D.5 AI-tools. De AI-tool die een gebruiker gebruikt, valt onder het contract tussen Klant en die leverancier en niet onder de Dienst. Klant kiest de AI-tool en de instellingen daarvan, zoals of gesprekken voor training worden gebruikt. Wat de AI-tool met vragen en antwoorden doet, valt buiten de verantwoordelijkheid van DC. Antwoorden van een AI-tool kunnen fouten bevatten; Klant controleert ze voordat hij erop handelt."
         },
         {
-          "p": "D.6 Beveiliging en back-ups. De maatregelen staan in bijlage III van de verwerkersovereenkomst. DC maakt dagelijks een back-up van de opgehaalde brongegevens die 90 dagen door niemand kan worden gewijzigd of verwijderd. Bij herstel kunnen gegevens van na de laatste back-up verloren gaan; die haalt DC zo mogelijk opnieuw op uit de Bronsystemen."
+          "p": "D.6 Beveiliging en back-ups. De maatregelen staan in bijlage III van de verwerkersovereenkomst. DC maakt dagelijks een back-up van de opgehaalde brongegevens. Elke versie kan tot 90 dagen na aanmaak door niemand worden gewijzigd of verwijderd. Bij herstel kunnen gegevens van na de laatste back-up verloren gaan; die haalt DC zo mogelijk opnieuw op uit de Bronsystemen."
         },
         {
           "p": "D.7 Duur en opzegging. De Overeenkomst loopt voor onbepaalde tijd, zonder minimale looptijd. Klant kan opzeggen met een termijn van 1 maand, tegen het einde van een kalendermaand. DC kan opzeggen met een termijn van 3 maanden. Voor de opzegging, de overgang en de export door Klant geldt D.9. Vooruitbetaalde maandbedragen over de periode tot het einde worden niet terugbetaald."

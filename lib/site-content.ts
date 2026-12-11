@@ -18,7 +18,7 @@ export const siteConfig = {
   postalCode: "4811",
   foundedYear: 2021,
   experienceSince: 2016,
-  copyright: `© ${new Date().getFullYear()} DC Data Consultancy. KvK Breda.`,
+  copyright: `© ${new Date().getFullYear()} DC Data B.V., handelend als DC Data Consultancy · Zuilenstraat 82, 4813 AC Breda · KvK 85170518 · btw NL863533681B01`,
 } as const;
 
 export const footerNav = {
@@ -295,11 +295,11 @@ export const productHome = {
     items: [
       {
         q: "Waar staat mijn data?",
-        a: "Dat kies je zelf. In je eigen cloudomgeving, bijvoorbeeld Microsoft Azure: wij bouwen het platform daarin en jij bent eigenaar. Of je neemt het af als dienst: dan draait het in onze omgeving in de EU, afgeschermd van andere klanten, en regelen wij het beheer. In beide gevallen blijft de data van jou en ziet niemand meer dan jij toestaat.",
+        a: "Dat kies je zelf. In je eigen cloudomgeving, bijvoorbeeld Microsoft Azure: wij bouwen het platform daarin en jij bent eigenaar. Of je neemt het af als dienst: dan draait het in onze omgeving in de EU, afgeschermd van andere klanten, en regelen wij het beheer. In beide gevallen blijft de data van jou en bepaal jij wie toegang krijgt.",
       },
       {
         q: "Wie kan wat zien?",
-        a: "Dat bepaal je per groep gebruikers. Bijvoorbeeld: de directie ziet de boekhouding en marges, het personeel alleen orders en voorraad. Inloggen gaat met je bestaande Microsoft-account.",
+        a: "Dat bepaal je zelf. Moeten groepen verschillende data zien, bijvoorbeeld de directie ook de boekhouding en het personeel alleen orders en voorraad, dan richten we per groep een eigen toegang in. Inloggen gaat met je eigen werkaccount.",
       },
       {
         q: "Met welke AI-tools werkt het?",
@@ -323,7 +323,7 @@ export const productHome = {
       },
       {
         q: "Zijn eerste werkende producten binnen 2 weken realistisch?",
-        a: "Ja, voor de eerste versie met je belangrijkste bronnen. Korte iteraties met snel resultaat naar werkende onderdelen.",
+        a: "Ja, voor de eerste versie met je belangrijkste bronnen, als die een werkende API of export hebben en we snel toegang krijgen. Daarna bouwen we in korte stappen verder.",
       },
     ],
   },

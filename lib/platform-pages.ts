@@ -63,8 +63,8 @@ export const platformPages: readonly PlatformPage[] = [
     },
     faqs: [
       { q: "Wat als we al een datawarehouse of Power BI hebben?", a: "Dan bouwen we daarop verder. We gebruiken wat er staat en voegen toe wat ontbreekt, zoals vaste definities en de koppeling met AI-tools." },
-      { q: "Waar staat mijn data?", a: "Dat kies je zelf. In je eigen cloudomgeving, waar jij eigenaar bent van data en code. Of in onze omgeving, als dienst: dan regelen wij het beheer. Als dienst staat je data alleen in datacenters in de EU, in een eigen afgeschermde omgeving die je met geen enkele andere klant deelt. In beide gevallen ziet niemand meer dan jij toestaat." },
-      { q: "Wat als we willen stoppen?", a: "Dat kan altijd. Je krijgt je data en de code van je platform mee, of we bouwen het platform opnieuw op in je eigen cloud. Binnen 90 dagen na het einde van de dienst is alles bij ons verwijderd, ook de back-ups. Dat bevestigen we schriftelijk." },
+      { q: "Waar staat mijn data?", a: "Dat kies je zelf. In je eigen cloudomgeving, waar jij eigenaar bent van data en code. Of in onze omgeving, als dienst: dan regelen wij het beheer. Als dienst staat je data in datacenters van Microsoft in de EU, in een eigen afgeschermde Azure-omgeving met eigen opslag en sleutels. In beide gevallen bepaal jij wie toegang krijgt." },
+      { q: "Wat als we willen stoppen?", a: "Dat kan per maand. Je krijgt je data en de code van je platform mee, zonder kosten. Wil je dat we het platform opnieuw opbouwen in je eigen cloud, dan doen we daarvoor een voorstel. Uiterlijk 90 dagen na het einde van de dienst is alles bij ons verwijderd, ook de back-ups. Dat bevestigen we schriftelijk." },
       { q: "Moet ik alle toepassingen afnemen?", a: "Nee. Het platform is de basis. Je kiest zelf wat je erop wilt: chat, prognoses, rapportages, dashboards of een eigen app. Dat kan ook later." },
       { q: "Wat kost het?", a: "Dat hangt af van je bronnen en vragen. Na de intake krijg je een voorstel: welke bronnen, welke vragen en wat het kost." },
     ],
@@ -307,7 +307,7 @@ export const platformPages: readonly PlatformPage[] = [
       heading: "Zo komt het er.",
       items: [
         { title: "Inventarisatie", text: "Welke bronnen, welke vragen en welke definities." },
-        { title: "Bouwen", text: "Koppelingen, datamodel en tests. De eerste versie staat binnen 2 weken." },
+        { title: "Bouwen", text: "Koppelingen, datamodel en tests. De eerste versie staat meestal binnen 2 weken." },
         { title: "Beheer", text: "Verandert er iets in een bronsysteem, dan passen wij het warehouse aan." },
       ],
     },

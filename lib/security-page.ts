@@ -11,13 +11,13 @@ export const securityPage: LegalDoc = {
     "Zo beschermen we je data als je het dataplatform als dienst afneemt. Draait het in je eigen cloud, dan beslist je eigen IT hierover.",
   updated: "11 december 2026",
   sections: [
-    { heading: "Waar je data staat", blocks: [{ p: "In de EU, bij Microsoft Azure. Elke klant heeft een eigen, afgeschermde omgeving." }] },
+    { heading: "Waar je data staat", blocks: [{ p: "In de EU, in datacenters van Microsoft Azure in Zweden of Nederland. Wij zijn een Nederlands bedrijf. Elke klant heeft een eigen, afgeschermde Azure-omgeving." }] },
     {
       heading: "Wie erbij kan",
-      blocks: [{ p: "Alleen onze beheerder, met tweestapsverificatie. Beheeracties worden vastgelegd. AI-tools kunnen alleen lezen." }],
+      blocks: [{ p: "Jouw gebruikers, met de rechten die jij kiest. Bij ons alleen de beheerder, met tweestapsverificatie. Beheeracties worden vastgelegd. AI-tools kunnen alleen lezen." }],
     },
-    { heading: "Back-up", blocks: [{ p: "Elke dag, in een back-up die niemand kan wijzigen of wissen." }] },
-    { heading: "Datalekken", blocks: [{ p: "Een datalek melden we je binnen 24 uur." }] },
+    { heading: "Back-up", blocks: [{ p: "Elke dag. Elke back-up is 90 dagen beschermd: niemand kan hem wijzigen of wissen, ook wij niet." }] },
+    { heading: "Datalekken", blocks: [{ p: "Een datalek melden we je binnen 24 uur nadat we ervan weten." }] },
     {
       heading: "Overheden buiten de EU",
       blocks: [
@@ -28,8 +28,8 @@ export const securityPage: LegalDoc = {
     },
     {
       heading: "Stoppen",
-      blocks: [{ p: "Je krijgt je data in open formaten en de code van je platform mee. Daarna verwijderen we alles binnen 90 dagen." }],
+      blocks: [{ p: "Je krijgt je data in open formaten en de code van je platform mee, zonder kosten. Uiterlijk 90 dagen na het einde van de dienst is alles verwijderd, ook de back-ups." }],
     },
-    { heading: "Afspraken", blocks: [{ p: "Alles staat in de verwerkersovereenkomst. Die krijg je bij elk voorstel." }] },
+    { heading: "Afspraken", blocks: [{ p: "Alles staat in de verwerkersovereenkomst en de algemene voorwaarden. Die krijg je bij elk voorstel." }] },
   ],
 };

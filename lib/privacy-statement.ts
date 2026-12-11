@@ -16,7 +16,7 @@ export const privacyStatement: LegalDoc = {
       heading: "Wie wij zijn",
       blocks: [
         {
-          p: "DC Data Consultancy, gevestigd in Breda, is verantwoordelijk voor de verwerkingen in deze verklaring. Vragen over privacy stel je aan Dennis van Burg via dennis@dcdataconsultancy.nl.",
+          p: "DC Data B.V., handelend onder de naam DC Data Consultancy, is verantwoordelijk voor de verwerkingen in deze verklaring. Ons adres is Zuilenstraat 82, 4813 AC Breda, KvK 85170518. Vragen over privacy stel je aan Dennis van Burg via dennis@dcdataconsultancy.nl.",
         },
       ],
     },
@@ -37,7 +37,7 @@ export const privacyStatement: LegalDoc = {
             "Welke gegevens: Je IP-adres, het type browser en apparaat, de pagina die je opvraagt en het tijdstip. Je browser stuurt die gegevens mee met elk verzoek.",
             "Waarvoor: Om de website te tonen, storingen op te sporen en misbruik zoals aanvallen tegen te gaan.",
             "Grondslag: Ons gerechtvaardigd belang bij een veilige en werkende website (art. 6 lid 1 sub f AVG).",
-            "Hoe lang: In ons overzicht zijn ze na hoogstens een dag weg. Vercel bewaart ze volgens zijn eigen beleid niet langer dan nodig. We bekijken ze alleen bij een storing of aanval.",
+            "Hoe lang: In ons overzicht zijn ze na hoogstens een dag weg. Vercel noemt voor zijn eigen beveiligingslogs geen vaste termijn en bewaart ze volgens zijn privacyverklaring niet langer dan nodig voor zijn wettelijke en contractuele plichten. We bekijken ze alleen bij een storing of aanval.",
           ],
         },
         { h3: "Je neemt contact met ons op" },
@@ -56,7 +56,11 @@ export const privacyStatement: LegalDoc = {
             "Waarvoor: Om de opdracht uit te voeren, te factureren en onze administratie bij te houden.",
             "Grondslag: De uitvoering van de overeenkomst en onze wettelijke bewaarplicht (art. 6 lid 1 sub b en c AVG). Ben je contactpersoon van een klant, dan is de grondslag ons gerechtvaardigd belang om met je organisatie samen te werken (art. 6 lid 1 sub f AVG).",
             "Hoe lang: Administratie en facturen 7 jaar, omdat de wet dat eist. Overige gegevens tot 2 jaar na het einde van de samenwerking.",
+            "Herkomst: Krijgen we je gegevens niet van jou zelf, dan komen ze van je organisatie, bijvoorbeeld omdat een collega je als contactpersoon opgeeft.",
           ],
+        },
+        {
+          p: "Je bent niet verplicht ons gegevens te geven. Zonder contactgegevens kunnen we je vraag niet beantwoorden, en zonder factuurgegevens kunnen we geen opdracht uitvoeren.",
         },
       ],
     },
@@ -82,7 +86,7 @@ export const privacyStatement: LegalDoc = {
           ],
         },
         {
-          p: "Daarnaast kan onze boekhouder of accountant onze administratie inzien, en geven we gegevens aan de Belastingdienst of een andere instantie als de wet ons daartoe verplicht.",
+          p: "Daarnaast kan onze boekhouder of accountant onze administratie inzien, en geven we gegevens aan de Belastingdienst of een andere instantie als de wet ons daartoe verplicht. Stuur je ons een bericht via LinkedIn, dan verwerkt LinkedIn dat bericht onder zijn eigen privacyverklaring.",
         },
       ],
     },
@@ -90,7 +94,7 @@ export const privacyStatement: LegalDoc = {
       heading: "Gegevens buiten de EU",
       blocks: [
         {
-          p: "Vercel en Google zijn Amerikaanse bedrijven. Daardoor kunnen gegevens in de Verenigde Staten worden verwerkt. Beide bedrijven zijn aangesloten bij het EU-VS Data Privacy Framework. Voor dat kader heeft de Europese Commissie besloten dat de bescherming passend is. Daarnaast gelden de standaardcontractbepalingen van de Europese Commissie. Voor e-mail is onze contractpartij Google Cloud EMEA in Ierland. e-Boekhouden.nl verwerkt onze administratie binnen de EU.",
+          p: "Vercel en Google zijn Amerikaanse bedrijven. Daardoor kunnen gegevens in de Verenigde Staten worden verwerkt. Beide bedrijven zijn aangesloten bij het EU-VS Data Privacy Framework. Voor dat kader heeft de Europese Commissie besloten dat de bescherming passend is. Daarnaast gelden de standaardcontractbepalingen van de Europese Commissie. Een kopie daarvan kun je bij ons opvragen. Voor e-mail is onze contractpartij Google Cloud EMEA in Ierland. e-Boekhouden.nl verwerkt onze administratie binnen de EU.",
         },
       ],
     },
