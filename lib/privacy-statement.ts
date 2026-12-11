@@ -82,6 +82,7 @@ export const privacyStatement: LegalDoc = {
           list: [
             "Vercel, voor het hosten van deze website.",
             "Google, voor onze e-mail en agenda (Google Workspace).",
+            "Anthropic, voor de AI-assistent Claude, die we bij ons werk gebruiken, ook bij e-mail, agenda en administratie. We gebruiken een zakelijk abonnement: Anthropic gebruikt die gegevens niet om modellen te trainen.",
             "e-Boekhouden.nl, voor onze boekhouding en facturen.",
           ],
         },
@@ -94,7 +95,7 @@ export const privacyStatement: LegalDoc = {
       heading: "Gegevens buiten de EU",
       blocks: [
         {
-          p: "Vercel en Google zijn Amerikaanse bedrijven. Daardoor kunnen gegevens in de Verenigde Staten worden verwerkt. Beide bedrijven zijn aangesloten bij het EU-VS Data Privacy Framework. Voor dat kader heeft de Europese Commissie besloten dat de bescherming passend is. Daarnaast gelden de standaardcontractbepalingen van de Europese Commissie. Een kopie daarvan kun je bij ons opvragen. Voor e-mail is onze contractpartij Google Cloud EMEA in Ierland. e-Boekhouden.nl verwerkt onze administratie binnen de EU.",
+          p: "Vercel en Google zijn Amerikaanse bedrijven. Daardoor kunnen gegevens in de Verenigde Staten worden verwerkt. Beide bedrijven zijn aangesloten bij het EU-VS Data Privacy Framework. Voor dat kader heeft de Europese Commissie besloten dat de bescherming passend is. Daarnaast gelden de standaardcontractbepalingen van de Europese Commissie. Een kopie daarvan kun je bij ons opvragen. Voor e-mail is onze contractpartij Google Cloud EMEA in Ierland. Anthropic is ook een Amerikaans bedrijf. Onze contractpartij is Anthropic Ireland. Voor doorgifte naar de Verenigde Staten gelden de standaardcontractbepalingen. e-Boekhouden.nl verwerkt onze administratie binnen de EU.",
         },
       ],
     },

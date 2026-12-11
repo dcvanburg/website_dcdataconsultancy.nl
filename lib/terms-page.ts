@@ -192,7 +192,7 @@ export const termsPage: LegalDoc = {
           "p": "A.8.2 Klantdata blijft van Klant. DC gebruikt Klantdata alleen voor de Dienst. DC gebruikt Klantdata niet voor eigen doeleinden en niet om AI-modellen te trainen, en verkoopt of deelt haar niet."
         },
         {
-          "p": "A.8.3 DC gebruikt AI-hulpmiddelen bij het schrijven en controleren van code. DC voert daarin geen persoonsgegevens of andere Klantdata in, tenzij de verwerkersovereenkomst of een Schriftelijke afspraak met Klant dat toestaat. Code en datamodellen zonder Klantdata vallen hier niet onder."
+          "p": "A.8.3 DC gebruikt AI-hulpmiddelen, waaronder Claude van Anthropic, bij het schrijven en controleren van code en bij beheer, storingen en analyse. Verwerkt DC daarbij persoonsgegevens of andere Klantdata, dan alleen met een zakelijk abonnement waarbij de leverancier die gegevens niet gebruikt om modellen te trainen, en alleen met een leverancier die als subverwerker in de verwerkersovereenkomst staat. Andere AI-hulpmiddelen krijgen geen Klantdata."
         },
         {
           "p": "A.8.4 DC mag technische gegevens over de werking van de Dienst gebruiken om zijn diensten te beheren en te verbeteren, zoals looptijden, foutmeldingen, aantallen en kosten. Die gegevens bevatten geen persoonsgegevens en geen inhoud van Klantdata."
@@ -472,7 +472,7 @@ export const termsPage: LegalDoc = {
           ]
         },
         {
-          "p": "D.4 Gebruikers. Klant wijst de gebruikers aan en meldt wie moet worden toegevoegd of verwijderd. DC verwerkt een verwijdering op dezelfde Werkdag; de toegang vervalt binnen een uur daarna. Zet Klant het werkaccount van een gebruiker uit, dan meldt hij dat ook aan DC als verwijdering. Klant zorgt dat gebruikers hun account niet delen en is verantwoordelijk voor hun handelen."
+          "p": "D.4 Gebruikers. Klant wijst de gebruikers aan en meldt wie moet worden toegevoegd of verwijderd. Klant bepaalt welke gebruikers welke gegevens zien; DC richt die toegang in zoals in de offerte staat. DC verwerkt een verwijdering op dezelfde Werkdag; de toegang vervalt binnen een uur daarna. Zet Klant het werkaccount van een gebruiker uit, dan meldt hij dat ook aan DC als verwijdering. Klant zorgt dat gebruikers hun account niet delen en is verantwoordelijk voor hun handelen."
         },
         {
           "p": "D.5 AI-tools. De AI-tool die een gebruiker gebruikt, valt onder het contract tussen Klant en die leverancier en niet onder de Dienst. Klant kiest de AI-tool en de instellingen daarvan, zoals of gesprekken voor training worden gebruikt. Wat de AI-tool met vragen en antwoorden doet, valt buiten de verantwoordelijkheid van DC. Antwoorden van een AI-tool kunnen fouten bevatten; Klant controleert ze voordat hij erop handelt."
